@@ -46,6 +46,12 @@ The portfolio is a static, single-page layout with no animation or runtime JavaS
   license files remain in `public/fonts/`.
 - **Docs**: `AGENTS.md` and `README.md` updated for the static phase, content rules,
   placeholder rules, responsive breakpoints, and font-subset caveat.
+- **Deployment fixed (2026-12-23)**: GitHub Pages was still on legacy branch publishing
+  with no custom domain. Repository Pages settings were updated via API to
+  `build_type: workflow` and `cname: taturag.me` (HTTPS enforced, certificate approved for
+  `taturag.me` and `www.taturag.me`). The static rewrite was committed and pushed to
+  `main`; workflow run `51305598031` built and deployed it successfully. The stale
+  Copilot draft PR #1 was closed as resolved.
 
 ## Verified
 
@@ -72,6 +78,15 @@ The portfolio is a static, single-page layout with no animation or runtime JavaS
   - Visual review of full-page and per-section screenshots at 1440, 1024, 768, 390, and
     320 widths; mobile hero, cards, timeline, skills, contact placeholders, and footer
     wordmark all checked.
+- Live deployment verified against `https://taturag.me/`:
+  - `https://taturag.me/` returns `200` with title `Tanvin Adnan Turag — Backend developer`;
+    both `http://taturag.me/` and `https://www.taturag.me/` return `301` to
+    `https://taturag.me/`; `https://calius17.github.io/Porfolio/` redirects to the custom
+    domain.
+  - Live Chromium check at 1440px and 390px: zero console/page errors, zero failed requests,
+    CSS/fonts/favicon all `200`, fonts `loaded` including the Japanese subtitle glyphs, no
+    horizontal overflow, zero scripts/animations, and all sections, subtitles, placeholders,
+    and links render as expected.
 
 ## Still broken / blocked / open
 
@@ -81,9 +96,10 @@ The portfolio is a static, single-page layout with no animation or runtime JavaS
 - **Skills list has no separate owner-supplied inventory.** The five groups are derived
   from the supplied projects, roles, and education. If the owner wants a specific skills
   list, add only those facts.
-- **Live hosting not verified from this environment.** GitHub Pages Source must be set to
-  **GitHub Actions**, and `taturag.me` DNS must point at GitHub Pages. `public/CNAME`,
-  `site`, and the deploy workflow are ready; the current changes have not been pushed.
+- **Live hosting verified (2026-12-23).** GitHub Pages source is **GitHub Actions** and the
+  custom domain `taturag.me` is configured with HTTPS enforced; DNS A records and `www`
+  CNAME already point to GitHub Pages. Workflow run `51305598031` on commit `95283fc`
+  completed successfully. Future pushes to `main` deploy automatically.
 - **Font subset coverage.** Any new Japanese or special glyph beyond the current subset
   needs regenerated woff2 files (keep OFL licenses). See `AGENTS.md`.
 - **npm audit advisories.** 5 advisories (3 moderate, 2 high) remain in transitive Astro
