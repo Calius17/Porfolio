@@ -126,60 +126,13 @@ main:focus {
   transform: translateY(0);
 }
 
-/* Backdrop layers (static) */
+/* Page shell and fixed-backdrop stacking */
 
 .site {
   position: relative;
+  z-index: 2;
   isolation: isolate;
   overflow: clip;
-}
-
-.ambient {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(120% 80% at 82% 4%, rgba(52, 58, 134, 0.62) 0%, rgba(52, 58, 134, 0.18) 38%, rgba(18, 19, 56, 0) 64%),
-    radial-gradient(70% 60% at 8% 58%, rgba(52, 58, 134, 0.28) 0%, rgba(18, 19, 56, 0) 64%),
-    radial-gradient(95% 70% at 50% 108%, rgba(52, 58, 134, 0.4) 0%, rgba(18, 19, 56, 0) 68%),
-    linear-gradient(180deg, #090a22 0%, #0f1032 18%, var(--night) 42%, #101132 72%, var(--ink-soft) 100%);
-}
-
-.ambient::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(1.4px 1.4px at 7% 14%, rgba(243, 241, 255, 0.85) 50%, transparent 55%),
-    radial-gradient(1px 1px at 15% 32%, rgba(180, 196, 255, 0.6) 50%, transparent 55%),
-    radial-gradient(1.2px 1.2px at 22% 9%, rgba(220, 200, 255, 0.6) 50%, transparent 55%),
-    radial-gradient(1px 1px at 29% 46%, rgba(243, 241, 255, 0.5) 50%, transparent 55%),
-    radial-gradient(1.5px 1.5px at 36% 21%, rgba(180, 196, 255, 0.7) 50%, transparent 55%),
-    radial-gradient(1px 1px at 43% 62%, rgba(243, 241, 255, 0.45) 50%, transparent 55%),
-    radial-gradient(1.2px 1.2px at 51% 11%, rgba(220, 200, 255, 0.65) 50%, transparent 55%),
-    radial-gradient(1px 1px at 56% 38%, rgba(180, 196, 255, 0.5) 50%, transparent 55%),
-    radial-gradient(1.4px 1.4px at 63% 72%, rgba(243, 241, 255, 0.5) 50%, transparent 55%),
-    radial-gradient(1px 1px at 69% 18%, rgba(180, 196, 255, 0.62) 50%, transparent 55%),
-    radial-gradient(1.3px 1.3px at 74% 49%, rgba(220, 200, 255, 0.52) 50%, transparent 55%),
-    radial-gradient(1px 1px at 81% 27%, rgba(243, 241, 255, 0.6) 50%, transparent 55%),
-    radial-gradient(1.2px 1.2px at 87% 61%, rgba(180, 196, 255, 0.5) 50%, transparent 55%),
-    radial-gradient(1.5px 1.5px at 93% 12%, rgba(243, 241, 255, 0.72) 50%, transparent 55%),
-    radial-gradient(1px 1px at 96% 42%, rgba(220, 200, 255, 0.5) 50%, transparent 55%),
-    radial-gradient(1px 1px at 4% 68%, rgba(180, 196, 255, 0.45) 50%, transparent 55%),
-    radial-gradient(1.2px 1.2px at 12% 86%, rgba(243, 241, 255, 0.5) 50%, transparent 55%),
-    radial-gradient(1px 1px at 34% 78%, rgba(220, 200, 255, 0.42) 50%, transparent 55%),
-    radial-gradient(1.3px 1.3px at 58% 91%, rgba(180, 196, 255, 0.45) 50%, transparent 55%),
-    radial-gradient(1px 1px at 79% 86%, rgba(243, 241, 255, 0.48) 50%, transparent 55%);
-  background-repeat: no-repeat;
-  opacity: 0.8;
-}
-
-.ambient::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(120% 100% at 50% 45%, rgba(7, 8, 24, 0) 55%, rgba(7, 8, 24, 0.55) 100%);
 }
 
 main,
@@ -346,9 +299,18 @@ main,
 
 .section-intro {
   max-width: 25rem;
-  padding-left: clamp(1rem, 2vw, 1.5rem);
-  border-left: 1px solid rgba(180, 196, 255, 0.24);
+  padding: 0.9rem 1.1rem 0.9rem clamp(1rem, 2vw, 1.5rem);
+  border-left: 1px solid rgba(180, 196, 255, 0.34);
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(
+    90deg,
+    rgba(9, 10, 34, 0.72),
+    rgba(9, 10, 34, 0.34) 72%,
+    rgba(9, 10, 34, 0.1)
+  );
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   font-size: 0.95rem;
   line-height: 1.9;
-  color: rgba(243, 241, 255, 0.72);
+  color: rgba(243, 241, 255, 0.78);
 }

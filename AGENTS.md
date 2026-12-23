@@ -47,9 +47,12 @@ a pale moon over layered ridges, a torii silhouette, drifting clouds, and quiet 
 - Astro static output, strict TypeScript (`astro/tsconfigs/strictest`).
 - Plain CSS only, split into files under `src/styles/` and imported in order by
   `src/styles/global.css`. **No UI kits, Tailwind, CSS-in-JS, or component libraries.**
-- **Static-only for now ("No animation yet"):** no runtime scripts, no GSAP/Lenis, no canvas,
-  and no CSS animations, transitions, or keyframes. Content stays fully visible without
-  JavaScript because there is none.
+- **Motion is allowed:** GSAP, ScrollTrigger, and Lenis are approved for the fixed
+  moonlit backdrop, the shattering moon, and scroll/mouse parallax. All backdrop
+  particles (twinkling stars, floating motes, falling feathers, occasional shooting
+  stars) are drawn on one `<canvas>` with one animation loop. Keep runtime scripts
+  focused on the backdrop; content must stay fully visible and readable without
+  JavaScript. CSS animations/keyframes are allowed for ambient loops such as mist drift.
 - No React/Vue/Svelte integrations and no font packages. Fonts are self-hosted static
   assets in `public/fonts/`.
 
@@ -60,19 +63,24 @@ src/
   data/site.ts            factual content, typed projects, milestones, skills, placeholders
   layouts/BaseLayout.astro  head, meta, font preloads, skip link
   components/
-    Hero.astro            static moonlit scene + name, role, location, availability, CTA
+    Backdrop.astro        fixed background: particle canvas, shattering SVG moon, mist,
+                          clouds, ridges, torii, scrim
+    Hero.astro            hero copy over the fixed moonlit backdrop
     Projects.astro        DualKey + PayGuard cards
     About.astro           education facts + current JLPT N3 study
     Journey.astro         newest-first timeline with dates
     Skills.astro          grouped skills derived from supplied facts
     Contact.astro         GitHub link + clearly marked email/LinkedIn placeholders
     Footer.astro          wordmark, copyright, meta, back-to-top
+  scripts/
+    motion.ts             GSAP + ScrollTrigger + Lenis, moon shatter, parallax, canvas
   pages/index.astro       page composition in the required order
   styles/
     global.css            import order
     fonts.css             @font-face declarations
-    base.css              tokens, reset, static backdrop, shared labels/buttons/sections
-    hero.css              static scene and hero layout
+    base.css              tokens, reset, shared labels/buttons/sections
+    backdrop.css          fixed scene layers, moon shards, mist, scrim, reduced motion
+    hero.css              hero layout and copy
     projects.css, about.css, journey.css, skills.css, contact.css, footer.css
     responsive.css        shared section-head/mobile adjustments
 public/
@@ -84,11 +92,11 @@ public/
 
 ## Page composition
 
-`src/pages/index.astro` renders, in order: `Hero`, `Projects`, `About`, `Journey`, `Skills`,
-`Contact`, `Footer`. The earlier `Header`, `Work`, and `Colophon` components, night-sky
-canvas, and motion scripts were removed for this static phase; do not reintroduce them
-unless the owner asks. Each content section keeps a small Japanese subtitle in its eyebrow:
-`作品` (Projects), `自己紹介` (About), `経歴` (Journey), `技術` (Skills), `連絡先` (Contact).
+`src/pages/index.astro` renders `<Backdrop />` as a fixed aria-hidden scene behind
+`<main>`, which contains in order: `Hero`, `Projects`, `About`, `Journey`, `Skills`,
+`Contact`, followed by `Footer`. Each content section keeps a small Japanese subtitle in
+its eyebrow: `作品` (Projects), `自己紹介` (About), `経歴` (Journey), `技術` (Skills),
+`連絡先` (Contact).
 
 ## Theme tokens
 
@@ -105,18 +113,30 @@ Defined in `src/styles/base.css`:
 Fonts: **Shippori Mincho** (500/600) for display/headings, Japanese subtitles, and seals;
 **Zen Kaku Gothic New** (400/500/700) for body. Declared in `src/styles/fonts.css`.
 
-## Static and accessibility requirements
+## Motion and accessibility requirements
 
-- **Do not add animation yet.** Keep zero scripts, zero CSS `animation`, zero `transition`
-  durations, no smooth-scroll JS, and no auto-playing loops. Hover/focus states change
-  instantly. If the owner later asks for motion, introduce it carefully: prefer `transform`
-  and `opacity`, respect `prefers-reduced-motion: reduce`, keep content visible without
-  JavaScript, scope hidden initial states to `.js` + `no-preference`, and pause ambient
-  canvases when the tab is hidden.
-- Static moon scene: all layers in `Hero.astro` are `aria-hidden` and sit behind a scrim so
-  the hero copy stays readable. The `.ambient` backdrop and its star dots are CSS-only.
+- **Reduced motion:** honor `prefers-reduced-motion: reduce`. With reduced motion the moon
+  stays whole (shards hidden, base visible), the shatter/float/parallax tweens, Lenis
+  smooth scrolling, canvas particle loop, shooting stars, feathers, and CSS mist/cloud
+  drift are all disabled. Stars may render as a single static frame. Content stays fully
+  visible and readable.
+- **Moon shatter:** the moon is inline SVG with ~24 irregular shards (14 largest kept on
+  phones ≤640px) that tile the circle exactly. Craters live in one shared `#moonBody`
+  clipped per shard so they continue across shards; a base moon underlay hides hairline
+  seams while whole. Shard drift/rotation/scale is tied directly to scroll position with
+  GSAP ScrollTrigger `scrub` so it reverses perfectly. Once apart, shards get a gentle
+  float and glowing seams, stay faint behind text, and settle back to the exact whole
+  state when scrolled to the top.
+- **Particles:** stars, motes, feathers, and shooting stars are drawn on one `<canvas>`
+  with one animation loop and fewer particles on phones. Pause/avoid work when the tab is
+  hidden.
+- Fixed backdrop layers (`Backdrop.astro`) are `aria-hidden`, `pointer-events: none`, and
+  sit behind a scrim so copy stays readable over the scene.
+- Prefer `transform` and `opacity` for motion. Content must remain visible without
+  JavaScript, and hidden initial motion states must not hide content.
 - Keyboard support: skip link to `#main` is the first focusable element, `:focus-visible`
-  outlines are visible, and `main` has `tabindex="-1"` as the skip target.
+  outlines are visible, and `main` has `tabindex="-1"` as the skip target. In-page anchor
+  links (including skip link) keep working with Lenis enabled.
 - External links (`DualKey`, `GitHub`) use `target="_blank"`,
   `rel="noopener noreferrer"`, and accessible labels that mention the new tab.
 - Japanese text carries `lang="ja"`.
@@ -125,9 +145,10 @@ Fonts: **Shippori Mincho** (500/600) for display/headings, Japanese subtitles, a
 
 Responsive notes:
 
-- Hero: vertical `作品集`/`月` mark hides at ≤960px. At ≤820px the hero copy moves below the
-  moon, ridges resize, and the scrim switches to a vertical gradient. At ≤420px the moon
-  shrinks/repositions and the near ridge scales to `27vw` so the torii stays in frame.
+- Backdrop: vertical `作品集`/`月` mark hides at ≤960px. At ≤820px the hero copy moves
+  below the fixed moon, ridges resize, and the scrim switches to a vertical gradient. At
+  ≤420px the moon shrinks/repositions and the near ridge scales to `27vw` so the torii
+  stays in frame. Phones (≤640px) keep fewer moon shards and fewer canvas particles.
 - Project cards and About cards stack at ≤760px and ≤860px respectively.
 - Journey timeline becomes single-column at ≤680px with the date above the role.
 - Skills: Backend/Payments/Study go full-width at ≤920px with Web + Operations paired;

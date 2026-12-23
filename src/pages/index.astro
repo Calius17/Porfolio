@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Backdrop from "../components/Backdrop.astro";
 import Hero from "../components/Hero.astro";
 import Projects from "../components/Projects.astro";
 import About from "../components/About.astro";
@@ -14,9 +15,9 @@ const description = `${site.name} is a ${site.role.toLowerCase()} in ${site.loca
 ---
 
 <BaseLayout title={title} description={description}>
-  <div class="site">
-    <div class="ambient" aria-hidden="true"></div>
+  <Backdrop />
 
+  <div class="site">
     <main id="main" tabindex="-1">
       <Hero />
       <Projects projects={projects} />

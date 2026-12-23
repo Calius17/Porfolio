@@ -1,0 +1,496 @@
+/* Fixed moonlit backdrop: base sky, particles, shattering moon, ridges, mist, torii */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.backdrop__base {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(120% 80% at 82% 4%, rgba(52, 58, 134, 0.62) 0%, rgba(52, 58, 134, 0.18) 38%, rgba(18, 19, 56, 0) 64%),
+    radial-gradient(70% 60% at 8% 58%, rgba(52, 58, 134, 0.28) 0%, rgba(18, 19, 56, 0) 64%),
+    radial-gradient(95% 70% at 50% 108%, rgba(52, 58, 134, 0.4) 0%, rgba(18, 19, 56, 0) 68%),
+    linear-gradient(180deg, #090a22 0%, #0f1032 18%, var(--night) 42%, #101132 72%, var(--ink-soft) 100%);
+}
+
+/* Sparse static stars: visible without JavaScript, layered under the canvas. */
+.backdrop__base::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.4px 1.4px at 7% 14%, rgba(243, 241, 255, 0.8) 50%, transparent 55%),
+    radial-gradient(1px 1px at 15% 32%, rgba(180, 196, 255, 0.55) 50%, transparent 55%),
+    radial-gradient(1.2px 1.2px at 22% 9%, rgba(220, 200, 255, 0.55) 50%, transparent 55%),
+    radial-gradient(1px 1px at 29% 46%, rgba(243, 241, 255, 0.45) 50%, transparent 55%),
+    radial-gradient(1.5px 1.5px at 36% 21%, rgba(180, 196, 255, 0.65) 50%, transparent 55%),
+    radial-gradient(1px 1px at 43% 62%, rgba(243, 241, 255, 0.4) 50%, transparent 55%),
+    radial-gradient(1.2px 1.2px at 51% 11%, rgba(220, 200, 255, 0.6) 50%, transparent 55%),
+    radial-gradient(1px 1px at 56% 38%, rgba(180, 196, 255, 0.45) 50%, transparent 55%),
+    radial-gradient(1.4px 1.4px at 63% 72%, rgba(243, 241, 255, 0.42) 50%, transparent 55%),
+    radial-gradient(1px 1px at 69% 18%, rgba(180, 196, 255, 0.56) 50%, transparent 55%),
+    radial-gradient(1.3px 1.3px at 74% 49%, rgba(220, 200, 255, 0.48) 50%, transparent 55%),
+    radial-gradient(1px 1px at 81% 27%, rgba(243, 241, 255, 0.54) 50%, transparent 55%),
+    radial-gradient(1.2px 1.2px at 87% 61%, rgba(180, 196, 255, 0.45) 50%, transparent 55%),
+    radial-gradient(1.5px 1.5px at 93% 12%, rgba(243, 241, 255, 0.66) 50%, transparent 55%),
+    radial-gradient(1px 1px at 96% 42%, rgba(220, 200, 255, 0.45) 50%, transparent 55%),
+    radial-gradient(1px 1px at 4% 68%, rgba(180, 196, 255, 0.4) 50%, transparent 55%),
+    radial-gradient(1.2px 1.2px at 12% 86%, rgba(243, 241, 255, 0.45) 50%, transparent 55%),
+    radial-gradient(1px 1px at 34% 78%, rgba(220, 200, 255, 0.38) 50%, transparent 55%);
+  background-repeat: no-repeat;
+  opacity: 0.62;
+}
+
+.backdrop__base::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 100% at 50% 45%, rgba(7, 8, 24, 0) 55%, rgba(7, 8, 24, 0.55) 100%);
+}
+
+.backdrop__layer,
+.backdrop__inner {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.backdrop__layer--particles {
+  z-index: 1;
+}
+
+.backdrop__canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* Cloud bands */
+
+.backdrop__layer--clouds-back {
+  z-index: 2;
+}
+
+.backdrop__layer--clouds-front {
+  z-index: 7;
+}
+
+.cloud {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cloud--back {
+  top: 22%;
+  right: -9%;
+  width: 62vw;
+  height: clamp(2.4rem, 4.6vw, 4.6rem);
+  rotate: -6deg;
+  background: linear-gradient(
+    90deg,
+    rgba(52, 58, 134, 0) 0%,
+    rgba(68, 76, 155, 0.56) 24%,
+    rgba(180, 196, 255, 0.24) 56%,
+    rgba(52, 58, 134, 0.08) 82%,
+    rgba(52, 58, 134, 0) 100%
+  );
+  filter: blur(30px);
+  opacity: 0.88;
+  animation: cloud-drift 34s ease-in-out infinite alternate;
+}
+
+.cloud--back-2 {
+  top: 32%;
+  right: 18%;
+  width: 32vw;
+  height: clamp(1.2rem, 2.2vw, 2.2rem);
+  rotate: 4deg;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(180, 196, 255, 0.15) 40%,
+    rgba(220, 200, 255, 0.12) 66%,
+    transparent
+  );
+  filter: blur(24px);
+  opacity: 0.8;
+  animation: cloud-drift 44s ease-in-out infinite alternate-reverse;
+}
+
+.cloud--front {
+  top: 35.5%;
+  right: 1%;
+  width: 46vw;
+  height: clamp(1.4rem, 2.8vw, 2.6rem);
+  rotate: -4deg;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(220, 200, 255, 0.26) 28%,
+    rgba(180, 196, 255, 0.2) 60%,
+    rgba(18, 19, 56, 0.1) 86%,
+    transparent 100%
+  );
+  filter: blur(20px);
+  opacity: 0.92;
+  animation: cloud-drift 28s ease-in-out infinite alternate-reverse;
+}
+
+.cloud--front-2 {
+  top: 44%;
+  right: 22%;
+  width: 28vw;
+  height: 1.2rem;
+  rotate: 3deg;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(243, 241, 255, 0.15) 45%,
+    rgba(180, 196, 255, 0.08) 70%,
+    transparent
+  );
+  filter: blur(18px);
+  animation: cloud-drift 38s ease-in-out infinite alternate;
+}
+
+@keyframes cloud-drift {
+  from {
+    translate: -2.2% 0;
+  }
+  to {
+    translate: 2.6% 0;
+  }
+}
+
+/* Moon and SVG shards */
+
+.backdrop__layer--moon {
+  z-index: 3;
+}
+
+.backdrop__moon {
+  position: absolute;
+  top: clamp(4.5rem, 10.5vh, 7.25rem);
+  right: clamp(0rem, 4.4vw, 5rem);
+  width: clamp(16rem, 31vw, 30rem);
+  aspect-ratio: 1;
+}
+
+.backdrop__halo {
+  position: absolute;
+  inset: -32%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(180, 196, 255, 0.36) 0%,
+    rgba(180, 196, 255, 0.19) 27%,
+    rgba(180, 196, 255, 0.07) 45%,
+    rgba(180, 196, 255, 0) 68%
+  );
+  will-change: transform, opacity;
+}
+
+.backdrop__halo::before,
+.backdrop__halo::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(180, 196, 255, 0.14);
+}
+
+.backdrop__halo::before {
+  inset: 16%;
+  box-shadow:
+    0 0 26px rgba(180, 196, 255, 0.07),
+    inset 0 0 26px rgba(180, 196, 255, 0.05);
+}
+
+.backdrop__halo::after {
+  inset: 3%;
+  border-color: rgba(180, 196, 255, 0.065);
+}
+
+.moon-svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter:
+    drop-shadow(0 0 26px rgba(180, 196, 255, 0.3))
+    drop-shadow(0 0 86px rgba(180, 196, 255, 0.14));
+}
+
+.moon-shard {
+  will-change: transform;
+}
+
+.moon-shard__float {
+  will-change: transform;
+}
+
+.moon-shard__edge {
+  fill: none;
+  stroke: #ece4ff;
+  stroke-width: 1.15;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  filter:
+    drop-shadow(0 0 4px rgba(180, 196, 255, 0.95))
+    drop-shadow(0 0 11px rgba(220, 200, 255, 0.6));
+}
+
+/* Phones keep fewer shards (the 14 largest). */
+@media (max-width: 640px) {
+  .moon-shard[data-compact="hide"] {
+    display: none;
+  }
+}
+
+/* Mountain ridges and torii */
+
+.backdrop__layer--ridge-far {
+  z-index: 4;
+}
+
+.backdrop__layer--ridge-mid {
+  z-index: 6;
+}
+
+.backdrop__layer--ridge-near {
+  z-index: 9;
+}
+
+.backdrop__ridge {
+  position: absolute;
+  right: -3%;
+  bottom: -2px;
+  left: -3%;
+  width: auto;
+  height: auto;
+}
+
+.backdrop__layer--ridge-far .backdrop__ridge {
+  height: clamp(11rem, 31vw, 28rem);
+}
+
+.backdrop__layer--ridge-mid .backdrop__ridge {
+  height: clamp(9.5rem, 26vw, 24rem);
+}
+
+.backdrop__layer--ridge-near .backdrop__ridge {
+  height: clamp(8rem, 21vw, 20rem);
+}
+
+/* Drifting mist */
+
+.backdrop__layer--mist-far {
+  z-index: 5;
+}
+
+.backdrop__layer--mist-near {
+  z-index: 8;
+}
+
+.backdrop__mist {
+  position: absolute;
+  right: 0;
+  left: -14%;
+  width: 128%;
+  height: clamp(3.5rem, 7vw, 6.5rem);
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    rgba(180, 196, 255, 0) 0%,
+    rgba(180, 196, 255, 0.11) 24%,
+    rgba(220, 200, 255, 0.1) 55%,
+    rgba(180, 196, 255, 0.06) 78%,
+    rgba(180, 196, 255, 0) 100%
+  );
+  filter: blur(26px);
+  opacity: 0.9;
+  will-change: transform;
+}
+
+.backdrop__mist--far {
+  bottom: clamp(8rem, 20vw, 17rem);
+  animation: mist-drift-far 24s ease-in-out infinite alternate;
+}
+
+.backdrop__mist--near {
+  bottom: clamp(4rem, 10vw, 9rem);
+  height: clamp(2.6rem, 5.5vw, 5rem);
+  animation: mist-drift-near 31s ease-in-out infinite alternate;
+}
+
+@keyframes mist-drift-far {
+  from {
+    translate: -3.5% 0;
+  }
+  to {
+    translate: 4% 0;
+  }
+}
+
+@keyframes mist-drift-near {
+  from {
+    translate: 4.5% 0;
+  }
+  to {
+    translate: -3% 0;
+  }
+}
+
+/* Scrim keeps copy readable over the scene */
+
+.backdrop__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(9, 10, 34, 0.88) 0%,
+      rgba(9, 10, 34, 0.72) 24%,
+      rgba(11, 12, 39, 0.36) 48%,
+      rgba(11, 12, 39, 0) 72%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(9, 10, 34, 0.62) 0%,
+      rgba(9, 10, 34, 0.08) 18%,
+      rgba(9, 10, 34, 0) 55%,
+      rgba(12, 13, 42, 0.3) 84%,
+      rgba(18, 19, 56, 0.72) 100%
+    );
+}
+
+@media (max-width: 820px) {
+  .backdrop__moon {
+    top: 5.5rem;
+    right: -1rem;
+    width: clamp(13rem, 40vw, 17rem);
+  }
+
+  .backdrop__scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(9, 10, 34, 0.25) 0%,
+      rgba(9, 10, 34, 0) 22%,
+      rgba(11, 12, 39, 0.35) 42%,
+      rgba(11, 12, 39, 0.72) 62%,
+      rgba(18, 19, 56, 0.94) 100%
+    );
+  }
+
+  .cloud--back {
+    top: 15%;
+    right: -20%;
+    width: 85vw;
+  }
+
+  .cloud--back-2,
+  .cloud--front-2 {
+    display: none;
+  }
+
+  .cloud--front {
+    top: 27%;
+    right: -10%;
+    width: 70vw;
+  }
+
+  .backdrop__layer--ridge-far .backdrop__ridge {
+    height: clamp(10rem, 34vw, 15rem);
+  }
+
+  .backdrop__layer--ridge-mid .backdrop__ridge {
+    height: clamp(9rem, 30vw, 13.5rem);
+  }
+
+  .backdrop__layer--ridge-near .backdrop__ridge {
+    height: clamp(8.5rem, 26vw, 12rem);
+  }
+
+  /* Lift the torii clear of the bottom edge of the viewport. */
+  .backdrop__layer--ridge-near .backdrop__ridge {
+    bottom: 0.5rem;
+  }
+
+  .backdrop__mist--far {
+    bottom: clamp(6rem, 20vw, 9rem);
+  }
+
+  .backdrop__mist--near {
+    bottom: clamp(3rem, 10vw, 5rem);
+  }
+}
+
+@media (max-width: 420px) {
+  .backdrop__moon {
+    top: 4.25rem;
+    right: -0.75rem;
+    width: 10.5rem;
+  }
+
+  /* Scale the nearest ridge with the viewport so the torii stays in frame. */
+  .backdrop__layer--ridge-near .backdrop__ridge {
+    height: 27vw;
+  }
+}
+
+/* Reduced motion: keep the moon whole and the scene still. */
+
+@media (prefers-reduced-motion: reduce) {
+  .moon-shard {
+    display: none;
+  }
+
+  .cloud,
+  .backdrop__mist {
+    animation: none;
+  }
+
+  .backdrop__layer,
+  .backdrop__inner,
+  .backdrop__halo,
+  .moon-shard,
+  .moon-shard__float {
+    transform: none !important;
+  }
+
+  .backdrop__halo {
+    opacity: 1 !important;
+  }
+}
+
+/* Lenis recommended styles (smooth scrolling active only when JS adds classes). */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}

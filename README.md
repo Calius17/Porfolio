@@ -7,8 +7,12 @@ night. Built with Astro and deployed to GitHub Pages at [taturag.me](https://tat
 
 - One-page flow: **Hero → Projects → About → Journey → Skills → Contact → Footer**.
 - Small Japanese subtitle in each content section: 作品, 自己紹介, 経歴, 技術, 連絡先.
-- Static moonlit scene built with CSS and inline SVG (moon, clouds, layered ridges, torii).
-- **No animation yet:** zero runtime scripts, zero CSS animations or transitions.
+- Fixed moonlit backdrop built with CSS and inline SVG (shattering full moon, clouds,
+  layered ridges, torii, drifting mist) plus one canvas for stars, floating motes, falling
+  feathers, and occasional shooting stars.
+- Motion with GSAP, ScrollTrigger, and Lenis: scroll-scrubbed moon shatter that reverses
+  perfectly, gentle shard float and glowing seams once apart, and scroll/mouse parallax.
+  Reduced motion keeps the moon whole and the scene still.
 - Strict TypeScript, plain CSS (no UI kit or CSS framework), self-hosted subset fonts.
 - Clearly marked placeholders for email and LinkedIn until real details are supplied.
 - Responsive down to 320px with keyboard skip link and visible focus styles.
@@ -53,10 +57,11 @@ for `taturag.me` pointing to GitHub Pages.
 
 ```
 src/data/site.ts          facts, projects, milestones, skills, placeholders
-src/components/           Hero, Projects, About, Journey, Skills, Contact, Footer
+src/components/           Backdrop + Hero, Projects, About, Journey, Skills, Contact, Footer
+src/scripts/motion.ts     GSAP + ScrollTrigger + Lenis, moon shards, parallax, particle canvas
 src/layouts/              HTML shell, meta, font preloads, skip link
 src/pages/index.astro     page composition
-src/styles/               plain CSS, tokens, static scene, sections, responsive rules
+src/styles/               plain CSS, tokens, backdrop scene, sections, responsive rules
 public/                   CNAME, favicon, subset fonts + OFL licenses
 ```
 

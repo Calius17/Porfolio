@@ -4,106 +4,110 @@ Last updated: 2026-12-23
 
 ## Current state
 
-The portfolio is a static, single-page layout with no animation or runtime JavaScript.
+The portfolio is an animated, single-page site over a fixed moonlit backdrop. Content
+stays fully visible without JavaScript, and reduced motion keeps the scene still with the
+moon whole.
 
-- **Page composition**: `src/pages/index.astro` renders `Hero`, `Projects`, `About`,
-  `Journey`, `Skills`, `Contact`, and `Footer` in that order. Removed `Header`, `Work`,
-  `Colophon`, the night-sky canvas, and the motion scripts for this phase.
-- **Content (`src/data/site.ts`)**:
-  - Hero: Tanvin Adnan Turag, Backend developer, Dhaka, open to remote work, "See my
-    projects" CTA to `#projects`.
-  - Projects: DualKey (Python/Flask payment authorization prototype, link to
-    `https://github.com/Calius17/Dualkey`) and PayGuard (payment ledger, "In progress"
-    status badge).
-  - About: CSE at East West University; Software Engineering major; AI minor; expected
-    Sep 2027; currently studying for JLPT N3.
-  - Journey: four roles in newest-first order with month/year `<time>` dates —
-    TechOps Specialist (Lead), Doin Tech (Jan 2026 – Dec 2026); Tech Support, Doin Tech
-    (Jan 2025 – Dec 2025); Full Stack Web Developer, Freelance on Fiverr
-    (Mar 2021 – Dec 2024); Frontend Developer, CZX Inc. (Jan 2018 – Mar 2019).
-  - Skills: grouped strictly from the supplied facts — Backend (Python, Flask), Payments
-    (Payment authorization, Payment ledger), Web (Full Stack Web Development, Frontend
-    Development), Operations (TechOps, Tech Support), Study (CSE, Software Engineering,
-    AI). No ratings or unstated tools.
-  - Contact: GitHub link (`github.com/Calius17`) plus visually marked "Placeholder" cards
-    for Email and LinkedIn ("To be added", with explanatory hints). No fake addresses,
-    `mailto:` links, or profile URLs.
-  - Footer: "Taturag" gradient wordmark, © 2026 Tanvin Adnan Turag, "Dhaka · Open to remote
-    work", and "Back to top".
-- **Section subtitles**: each content section has a small Japanese subtitle in its eyebrow
-  (`作品` Projects, `自己紹介` About, `経歴` Journey, `技術` Skills, `連絡先` Contact) with
-  `lang="ja"`; English `h2` headings sit below.
-- **Static-only / no animation**: zero `<script>` tags, zero runtime scripts, no GSAP or
-  Lenis (removed from `package.json` / lockfile), no canvas, and no CSS animations or
-  transitions. The moon, clouds, layered ridge SVGs, torii, halo, and CSS star dots are
-  static. Hover and focus states change instantly.
-- **Styles**: plain CSS in `src/styles/` — `fonts.css`, `base.css`, `hero.css`,
-  `projects.css`, `about.css`, `journey.css`, `skills.css`, `contact.css`, `footer.css`,
-  `responsive.css`, imported by `global.css`.
-- **Fonts**: regenerated all five woff2 subsets (`Shippori Mincho` 500/600, `Zen Kaku
-  Gothic New` 400/500/700) from the OFL originals so the new Japanese glyphs
-  `自己紹介経歴技術連絡先` are covered alongside all previously included characters. OFL
-  license files remain in `public/fonts/`.
-- **Docs**: `AGENTS.md` and `README.md` updated for the static phase, content rules,
-  placeholder rules, responsive breakpoints, and font-subset caveat.
-- **Deployment fixed (2026-12-23)**: GitHub Pages was still on legacy branch publishing
-  with no custom domain. Repository Pages settings were updated via API to
-  `build_type: workflow` and `cname: taturag.me` (HTTPS enforced, certificate approved for
-  `taturag.me` and `www.taturag.me`). The static rewrite was committed and pushed to
-  `main`; workflow run `51305598031` built and deployed it successfully. The stale
-  Copilot draft PR #1 was closed as resolved.
+- **Page composition**: `src/pages/index.astro` renders `<Backdrop />` (fixed,
+  `aria-hidden`) followed by `.site`, whose `<main>` contains `Hero`, `Projects`, `About`,
+  `Journey`, `Skills`, `Contact`, then `Footer`.
+- **Fixed backdrop (`src/components/Backdrop.astro`, `src/styles/backdrop.css`)**:
+  - Base gradient sky with sparse static CSS star dots (fallback without JS) under one
+    particle `<canvas>`.
+  - Inline SVG full moon built from 24 deterministic Voronoi shards (largest-first) that
+    tile the 600×600 moon disc exactly. Craters live in one shared `<g id="moonBody">`
+    clipped per shard via `clipPath`, so they continue seamlessly across pieces. A whole
+    base moon underlay sits under the shards to hide hairline seams while intact. Phones
+    (≤640px) keep the 14 largest shards; the rest are `display: none`.
+  - Existing mist-softened clouds, three ridge SVG layers, and torii silhouette moved from
+    `Hero.astro` into the fixed scene. Ridges stay anchored to the viewport bottom; near
+    ridge scales to `27vw` at ≤420px as before so the torii stays in frame.
+  - Two drifting mist bands and cloud bands use slow CSS keyframes (`cloud-drift`,
+    `mist-drift-far`, `mist-drift-near`); the scrim and responsive gradients moved from
+    `hero.css`.
+- **Motion (`src/scripts/motion.ts`, GSAP 3.15.1 + ScrollTrigger + Lenis 1.3.32)**:
+  - **Moon shatter**: a GSAP timeline tied to ScrollTrigger `trigger: "#top"`,
+    `start: "top top"`, `end: "bottom top"`, `scrub: true` (direct, no smoothing). Base
+    moon fades out in the first 7% of scroll; shards get per-shard `x`, `y`, `rotation`,
+    `scale` (deterministic drift data computed in frontmatter), edge glow fades in, shard
+    group dims to `opacity: 0.44` so fragments stay faint behind content, and the halo
+    expands/fades. Scrolling back to the top returns every shard to the exact identity
+    transform.
+  - **Idle float**: once apart, a GSAP ticker updates each shard's inner `.moon-shard__float`
+    group with a gentle `translate`/`rotate` weighted by `smoothstep(0.52, 0.88, progress)`,
+    so floats fade to zero and reset when the moon reassembles.
+  - **Phones**: `gsap.matchMedia()` builds the shard timeline for 14 shards below 641px
+    and all 24 above; CSS hides the compact-hidden shards.
+  - **Particles**: one canvas, one loop on `gsap.ticker` (skips when `document.hidden`).
+    Draws twinkling stars, drifting light motes, slowly falling swaying feathers, and an
+    occasional shooting star. Counts: desktop 150 stars / 26 motes / 9 feathers; phones
+    (≤640px) 64 / 10 / 4. DPR capped at 2 (1.5 on phones). Pointer drives subtle internal
+    particle parallax.
+  - **Parallax**: mouse parallax via `gsap.quickTo` on each layer's `.backdrop__inner`
+    (pointer type mouse only); scroll parallax on `.backdrop__layer` via ScrollTrigger
+    `scrub` (clouds, moon, ridges, mist at different depths; depths reduced on phones).
+  - **Smooth scroll**: Lenis (`smoothWheel`, lerp 0.09, `autoRaf: false`) driven by the GSAP
+    ticker and synced to `ScrollTrigger.update`. In-page anchors are handled manually with
+    absolute pixel targets and `history.pushState` (works mid-scroll too, no overshoot);
+    `.skip-link` focuses `main#main` directly.
+  - **Reduced motion**: `[data-motion="reduced"]`, no Lenis, no shatter/float/parallax
+    tweens, no CSS fog/cloud drift, canvas renders one static star frame, shards are
+    hidden and the base moon stays whole. Content stays readable at every scroll position;
+    `.section-intro` got a subtle dark glass plate so it remains legible over the whole
+    reduced-motion moon.
+- **Hero**: `Hero.astro` now only renders the hero copy/footer over the fixed backdrop;
+  `hero.css` keeps hero layout/copy and drops scene styles. `base.css` keeps `.site` above
+  the backdrop (`z-index: 2`, `isolation: isolate`). `.section-intro` has a translucent
+  dark backing for legibility.
+- **Content (`src/data/site.ts`)**: unchanged (hero facts, DualKey, PayGuard, education,
+  four newest-first roles, five skill groups, GitHub link, email/LinkedIn placeholders).
+- **Fonts**: unchanged hand-subsetted woff2 files (five weights, OFL licenses present).
+- **Docs**: `AGENTS.md` updated to remove the static-only / no-animation rules and the
+  note banning reintroducing the canvas/motion scripts, now allowing GSAP, ScrollTrigger,
+  and Lenis with reduced-motion and accessibility rules; `README.md` highlights/layout
+  updated. `package.json` / lockfile now include `gsap` and `lenis`.
 
 ## Verified
 
 - `npm run check`: 0 errors, 0 warnings, 0 hints.
-- `npm run build`: succeeds; one static page written to `dist/`.
-- Font coverage via `fontTools`: all five woff2 files contain every previous glyph plus
-  `自己紹介経歴技術連絡先` (Shippori 153/153 glyphs, Zen Kaku 152/152).
-- Headless Chromium (Playwright Core + local Playwright Chromium) against
-  `npm run preview` at `127.0.0.1:4321`:
-  - Zero console errors, zero page errors.
-  - Zero `<script>` tags, `document.getAnimations().length === 0`, and zero elements with
-    non-zero transition durations or CSS animation names.
-  - No horizontal overflow and no off-screen content at widths 320, 360, 390, 420, 480,
-    640, 680, 760, 768, 840, 860, 900, 920, 960, 1024, 1100, 1280, 1440, 1920.
-  - Fonts report `loaded`; all five Japanese subtitles and hero decorative text render
-    with the self-hosted subsets.
-  - "See my projects" click sets `#projects` and lands the section top at the viewport top.
-  - Tab order: Skip to content → See my projects → DualKey GitHub link → GitHub contact
-    card → Back to top. Focus-visible outline (2px, solid) is present on each.
-  - First Tab reveals the skip link above the fold; Enter moves focus to `main#main`.
-  - External links carry `target="_blank"`, `rel="noopener noreferrer"`, and labels noting
-    "(opens in a new tab)"; external link hrefs match the supplied URLs.
-  - Content checks confirmed all required facts, headings, dates, and placeholder text.
-  - Visual review of full-page and per-section screenshots at 1440, 1024, 768, 390, and
-    320 widths; mobile hero, cards, timeline, skills, contact placeholders, and footer
-    wordmark all checked.
-- Live deployment verified against `https://taturag.me/`:
-  - `https://taturag.me/` returns `200` with title `Tanvin Adnan Turag — Backend developer`;
-    both `http://taturag.me/` and `https://www.taturag.me/` return `301` to
-    `https://taturag.me/`; `https://calius17.github.io/Porfolio/` redirects to the custom
-    domain.
-  - Live Chromium check at 1440px and 390px: zero console/page errors, zero failed requests,
-    CSS/fonts/favicon all `200`, fonts `loaded` including the Japanese subtitle glyphs, no
-    horizontal overflow, zero scripts/animations, and all sections, subtitles, placeholders,
-    and links render as expected.
+- `npm run build`: succeeds; static output in `dist/`.
+- Playwright (Chromium, local preview `http://127.0.0.1:4321`):
+  - Desktop 1440×900: zero console/page errors; 24 shards; mouse parallax moves ridge
+    layers; wheel scroll (Lenis active) fades base moon to `0`, shards to `0.44`, edges to
+    `1`, halo scales to `1.24`, float transform updates; wheel back to top returns all 24
+    shards to `matrix(1, 0, 0, 1, 0, 0)`, base `1`, edge `0`, float attribute removed.
+  - Mobile 390×844: zero errors; 14 shards visible; no horizontal overflow.
+  - Anchors: "See my projects" lands `#projects` top at `0px` with hash `#projects` (fresh
+    load, after wheel scrolling, and after programmatic scroll); "Back to top" returns to
+    `y = 0`, hash `#top`, moon whole. CTA also worked in reduced motion via native jump.
+  - Skip link: first Tab focuses `.skip-link`; Enter focuses `main#main` at top. Tab order:
+    skip link → See my projects → DualKey link → GitHub contact card → Back to top.
+  - Reduced motion (1440×900): `data-motion="reduced"`, zero CSS animations, shards
+    hidden, base moon whole (`opacity 1`), no Lenis class, no parallax transforms;
+    canvas data URL identical across 500ms (static stars).
+  - Overflow sweep at 320, 360, 390, 420, 480, 640, 641, 760, 820, 860, 960, 1024, 1280,
+    1440, 1920: `scrollWidth <= innerWidth` at every width; shards 14 at ≤640 and 24 at
+    ≥641.
+  - Visual review of screenshots at 1440, 390, 320, and intermediate scroll positions
+    (~126/324/576/810px): seamless whole moon, cracking/shattering progression, glowing
+    faint fragments behind Projects/Contact/Footer, readable section intros, fixed ridges
+    and torii, mist/cloud bands, reduced-motion whole moon behind content.
 
 ## Still broken / blocked / open
 
+- **Motion changes are not yet committed/pushed**; `https://taturag.me` still serves the
+  previous static build until pushed to `main`. Live verification of the motion phase is
+  pending deployment.
 - **Email and LinkedIn details not supplied.** Both contact cards intentionally show
   "Placeholder / To be added" with hints. Replace them in `src/data/site.ts` /
   `Contact.astro` once the owner provides the real address and profile URL.
 - **Skills list has no separate owner-supplied inventory.** The five groups are derived
   from the supplied projects, roles, and education. If the owner wants a specific skills
   list, add only those facts.
-- **Live hosting verified (2026-12-23).** GitHub Pages source is **GitHub Actions** and the
-  custom domain `taturag.me` is configured with HTTPS enforced; DNS A records and `www`
-  CNAME already point to GitHub Pages. Workflow run `51305598031` on commit `95283fc`
-  completed successfully. Future pushes to `main` deploy automatically.
 - **Font subset coverage.** Any new Japanese or special glyph beyond the current subset
   needs regenerated woff2 files (keep OFL licenses). See `AGENTS.md`.
 - **npm audit advisories.** 5 advisories (3 moderate, 2 high) remain in transitive Astro
   tooling (`svgo`, `css-select`, `css-what`, `domutils`); the only automated fix is a
   breaking downgrade to Astro 5.15.9, so it was left unchanged.
-- **WebKit/Firefox not tested.** QA was Chromium-only; visual checks in Safari/Firefox
-  (especially `backdrop-filter` on glass panels) remain.
+- **WebKit/Firefox not tested.** QA was Chromium-only; visual and motion checks in
+  Safari/Firefox (SVG shard rendering, `backdrop-filter`, Lenis behavior) remain.
