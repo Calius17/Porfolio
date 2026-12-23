@@ -1,0 +1,36 @@
+/* Shared layout adjustments */
+
+@media (max-width: 960px) {
+  .section-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+    align-items: start;
+  }
+
+  .section-intro {
+    max-width: 36rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-block: clamp(4.5rem, 14vw, 6.5rem);
+  }
+
+  .section-head {
+    margin-bottom: 2.5rem;
+  }
+
+  .section-title {
+    font-size: clamp(2.3rem, 11vw, 3.6rem);
+  }
+
+  .eyebrow {
+    gap: 0.55rem;
+    letter-spacing: 0.16em;
+  }
+
+  .eyebrow__line {
+    width: 1.8rem;
+  }
+}

@@ -1,0 +1,183 @@
+---
+import { site } from "../data/site";
+
+const [firstName = site.name, ...restName] = site.name.split(" ");
+const remainingName = restName.join(" ");
+---
+
+<section class="hero" id="top" data-hero aria-labelledby="hero-title">
+  <div class="hero__scene" aria-hidden="true">
+    <div class="hero__scene-root" data-scene-root>
+      <div class="hero__halo-layer" data-scene="halo-layer">
+        <div class="hero__halo" data-hero-scene="halo"></div>
+      </div>
+
+      <div class="hero__moon-layer" data-scene="moon-layer">
+        <div class="moon" data-hero-scene="moon"></div>
+      </div>
+
+      <div class="hero__cloud-layer" data-scene="cloud-back">
+        <div class="cloud cloud--back"></div>
+        <div class="cloud cloud--back-2"></div>
+      </div>
+
+      <div class="hero__ridge-layer hero__ridge-layer--far" data-scene="ridge-far">
+        <svg
+          class="hero__ridge"
+          data-hero-scene="ridge"
+          viewBox="0 0 1440 400"
+          preserveAspectRatio="xMidYMax slice"
+          focusable="false"
+        >
+          <defs>
+            <linearGradient id="ridgeFar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5660b6" stop-opacity="0.62"></stop>
+              <stop offset="0.5" stop-color="#343a86" stop-opacity="0.64"></stop>
+              <stop offset="1" stop-color="#1d2058" stop-opacity="0.85"></stop>
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#ridgeFar)"
+            d="M0 300 C60 286 112 236 164 214 C204 197 238 228 274 252 C322 284 362 252 404 218 C438 190 466 154 502 154 C542 154 566 190 606 224 C656 266 700 282 748 274 C792 266 824 224 868 190 C908 160 938 142 976 144 C1022 146 1054 184 1098 216 C1142 248 1188 272 1238 264 C1286 256 1324 220 1372 206 C1400 198 1420 206 1440 214 L1440 400 L0 400 Z"
+          ></path>
+        </svg>
+      </div>
+
+      <div class="hero__mist-layer hero__mist-layer--far" data-scene="mist-far">
+        <div class="hero__mist"></div>
+      </div>
+
+      <div class="hero__ridge-layer hero__ridge-layer--mid" data-scene="ridge-mid">
+        <svg
+          class="hero__ridge"
+          data-hero-scene="ridge"
+          viewBox="0 0 1440 400"
+          preserveAspectRatio="xMidYMax slice"
+          focusable="false"
+        >
+          <defs>
+            <linearGradient id="ridgeMid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#282d70"></stop>
+              <stop offset="0.55" stop-color="#1c2056"></stop>
+              <stop offset="1" stop-color="#15173f"></stop>
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#ridgeMid)"
+            d="M0 338 C70 332 132 292 196 282 C254 273 290 306 342 326 C398 348 440 320 486 288 C528 258 568 246 610 264 C664 287 706 328 764 334 C822 340 862 298 912 270 C960 244 1004 256 1046 286 C1096 322 1134 344 1186 340 C1240 336 1282 306 1332 300 C1372 296 1410 306 1440 314 L1440 400 L0 400 Z"
+          ></path>
+        </svg>
+      </div>
+
+      <div class="hero__cloud-layer" data-scene="cloud-front">
+        <div class="cloud cloud--front"></div>
+        <div class="cloud cloud--front-2"></div>
+      </div>
+
+      <div class="hero__mist-layer hero__mist-layer--near" data-scene="mist-near">
+        <div class="hero__mist"></div>
+      </div>
+
+      <div class="hero__ridge-layer hero__ridge-layer--near" data-scene="ridge-near">
+        <svg
+          class="hero__ridge"
+          data-hero-scene="ridge"
+          viewBox="0 0 1440 400"
+          preserveAspectRatio="xMidYMax slice"
+          focusable="false"
+        >
+          <defs>
+            <linearGradient id="ridgeNear" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#14163d"></stop>
+              <stop offset="0.5" stop-color="#121338"></stop>
+              <stop offset="1" stop-color="#0d0e2c"></stop>
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#ridgeNear)"
+            d="M0 364 C86 356 152 334 234 338 C312 342 372 370 468 376 C566 382 642 352 738 348 C834 344 902 366 994 362 C1062 359 1126 326 1190 322 C1272 317 1342 350 1440 356 L1440 400 L0 400 Z"
+          ></path>
+          <g fill="#0b0c27">
+            <path d="M1104 229 Q1176 243 1248 229 L1244 237 Q1176 250 1108 237 Z"></path>
+            <path d="M1110 238 Q1176 250 1242 238 L1238 247 Q1176 259 1114 247 Z"></path>
+            <path d="M1128 264 Q1176 270 1224 264 L1221 271 Q1176 277 1131 271 Z"></path>
+            <path d="M1134 284 H1218 V291 H1134 Z"></path>
+            <path d="M1148 252 H1157 L1151 356 H1142 Z"></path>
+            <path d="M1195 252 H1204 L1211 356 H1202 Z"></path>
+            <path d="M1173 252 H1180 V287 H1173 Z"></path>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="hero__scrim"></div>
+  </div>
+
+  <div class="hero__inner shell">
+    <div class="hero__copy">
+      <p class="eyebrow hero__eyebrow" data-hero-item>
+        <span class="eyebrow__line" aria-hidden="true"></span>
+        <span>Portfolio — 2026</span>
+      </p>
+
+      <h1 class="hero__title" id="hero-title" aria-label={site.name}>
+        <span class="hero__line">
+          <span class="hero__line-inner" data-hero-line>{firstName}</span>
+        </span>
+        <span class="hero__line hero__line--indent">
+          <span class="hero__line-inner" data-hero-line>{remainingName}</span>
+        </span>
+      </h1>
+
+      <p class="hero__lede" data-hero-item>
+        A quiet index of work, set beneath a moonlit Japanese sky.
+      </p>
+
+      <div class="hero__actions" data-hero-item>
+        <a class="button button--primary" href="#work">
+          <span>View the work</span>
+          <svg viewBox="0 0 14 14" aria-hidden="true">
+            <path
+              d="M7 2v10M3 8l4 4 4-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </a>
+        <a class="text-link" href="#colophon">
+          <span>Colophon</span>
+          <svg viewBox="0 0 12 12" aria-hidden="true">
+            <path
+              d="M2.5 6h7M6.5 3l3 3-3 3"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero__aside" aria-hidden="true" data-hero-item>
+      <div class="hero__vertical">
+        <span class="hero__vertical-text" lang="ja">作品集</span>
+        <span class="hero__seal" lang="ja">月</span>
+      </div>
+    </aside>
+  </div>
+
+  <div class="hero__footer shell">
+    <p class="hero__note" data-hero-item>
+      <span lang="ja">月夜</span>
+      <span aria-hidden="true">—</span>
+      <span>Moonlit night</span>
+    </p>
+    <a class="scroll-cue" href="#work" data-hero-item>
+      <span class="scroll-cue__label">Scroll</span>
+      <span class="scroll-cue__line" aria-hidden="true"></span>
+    </a>
+  </div>
+</section>

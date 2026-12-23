@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Work from "../components/Work.astro";
+import Colophon from "../components/Colophon.astro";
+import Footer from "../components/Footer.astro";
+import { projects, site } from "../data/site";
+
+const title = `${site.name} — Portfolio`;
+const description =
+  "The portfolio of Tanvin Adnan Turag — a quiet index of work, set beneath a moonlit Japanese sky.";
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="site">
+    <div class="ambient" aria-hidden="true"></div>
+    <canvas class="night-sky" id="night-sky" aria-hidden="true"></canvas>
+
+    <Header />
+
+    <main id="main" tabindex="-1">
+      <Hero />
+      <Work projects={projects} />
+      <Colophon />
+    </main>
+
+    <Footer />
+  </div>
+
+  <script>
+    import { initNightSky } from "../scripts/night-sky";
+    import { initMotion } from "../scripts/motion";
+
+    initNightSky();
+    initMotion();
+  </script>
+</BaseLayout>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Taturag">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0c27"/>
+      <stop offset="1" stop-color="#121338"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#f3f1ff"/>
+      <stop offset="0.5" stop-color="#b4c4ff"/>
+      <stop offset="1" stop-color="#8496dd"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#night)"/>
+  <circle cx="38" cy="27" r="15" fill="url(#moon)"/>
+  <circle cx="33" cy="24" r="4" fill="#343a86" opacity="0.28"/>
+  <circle cx="43" cy="33" r="3" fill="#343a86" opacity="0.22"/>
+  <path d="M0 49 C 12 44 19 40 27 43 C 35 46 41 38 49 39 C 56 40 60 44 64 46 L 64 64 L 0 64 Z" fill="#121338"/>
+  <path d="M0 55 C 14 50 23 49 33 52 C 44 55 52 48 64 51 L 64 64 L 0 64 Z" fill="#0b0c27"/>
+  <rect x="45.5" y="14.5" width="7" height="7" rx="1.5" fill="none" stroke="#dcc8ff" stroke-opacity="0.65" transform="rotate(-6 49 18)"/>
+  <path d="M49 16.2 v3.6 M47.2 18 h3.6" stroke="#dcc8ff" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
+</svg>
