@@ -95,9 +95,10 @@ moon whole.
 
 ## Still broken / blocked / open
 
-- **Motion changes are not yet committed/pushed**; `https://taturag.me` still serves the
-  previous static build until pushed to `main`. Live verification of the motion phase is
-  pending deployment.
+- **Live deployment verified (2026-12-23).** Motion change commit `13564db` was pushed to
+  `main`; GitHub Actions run `51343076597` completed successfully (build + deploy) and
+  `https://taturag.me/` returns `200` with the new backdrop markup (`backdrop__canvas`,
+  `moon-shard`).
 - **Email and LinkedIn details not supplied.** Both contact cards intentionally show
   "Placeholder / To be added" with hints. Replace them in `src/data/site.ts` /
   `Contact.astro` once the owner provides the real address and profile URL.
