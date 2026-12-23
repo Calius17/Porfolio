@@ -4,82 +4,90 @@ Last updated: 2026-12-23
 
 ## Current state
 
-The portfolio is built and builds cleanly.
+The portfolio is a static, single-page layout with no animation or runtime JavaScript.
 
-- **Project scaffold**: `package.json` (Astro 7.5.3, GSAP 3.15.1, Lenis 1.3.32, TypeScript
-  6.0.3, `@astrojs/check` 0.9.12), `astro.config.mjs` (`site: https://taturag.me`, no `base`,
-  `trailingSlash: "ignore"`, directory build format), strict `tsconfig.json`,
-  `.gitignore` (covers `.env`, `.env.*`, `node_modules/`, `dist/`, `.astro/`), `package-lock.json`.
-- **GitHub Pages**: `CNAME` moved from root to `public/CNAME` (`taturag.me`);
-  `.github/workflows/deploy.yml` runs `actions/checkout@v7`, `withastro/action@v6`, and
-  `actions/deploy-pages@v5` on `main` pushes and manual dispatch.
-- **Page**: single static page (`src/pages/index.astro`) with `BaseLayout`, `Header`,
-  `Hero`, `Work`, `Colophon`, `Footer`, `site.ts` data, and `public/favicon.svg`.
-- **Theme and type**: self-hosted subset woff2 files in `public/fonts/` (Shippori Mincho
-  500/600, Zen Kaku Gothic New 400/500/700) with OFL license texts. Plain CSS split into
-  `src/styles/{global,fonts,base,header,hero,work,colophon,footer,responsive,motion}.css`.
-  Palette tokens follow the specified night/violet/moon/frost/lavender values.
-- **Hero scene**: layered SVG ridges, torii on the near ridge, moon and halo, drifting
-  cloud bands, mist, scrim for text contrast, vertical `作品集` + `月` seal on desktop,
-  scroll cue on wide viewports.
-- **Motion**: GSAP entrance timeline, scroll reveals/stagger groups, hero parallax on layer
-  wrappers, pointer drift, cloud drift, Lenis smooth scrolling synced through
-  `gsap.ticker`, anchor scrolling for in-page links, header scroll state, active nav state.
-- **Night sky canvas**: stars, fireflies, occasional shooting stars, DPR capped at 1.75,
-  paused when the tab is hidden, single static frame for reduced motion.
-- **Content**: facts limited to repository-authoritative values (name from git author,
-  domain, GitHub handle/repo). `projects` is an empty typed array; Work renders an honest
-  empty state ("Nothing on display yet."). No projects, bio, email, clients, or metrics
-  were invented.
-- **Docs**: `AGENTS.md` (workflow, content, motion/a11y, deployment, font-subset caveat)
-  and rewritten `README.md`.
+- **Page composition**: `src/pages/index.astro` renders `Hero`, `Projects`, `About`,
+  `Journey`, `Skills`, `Contact`, and `Footer` in that order. Removed `Header`, `Work`,
+  `Colophon`, the night-sky canvas, and the motion scripts for this phase.
+- **Content (`src/data/site.ts`)**:
+  - Hero: Tanvin Adnan Turag, Backend developer, Dhaka, open to remote work, "See my
+    projects" CTA to `#projects`.
+  - Projects: DualKey (Python/Flask payment authorization prototype, link to
+    `https://github.com/Calius17/Dualkey`) and PayGuard (payment ledger, "In progress"
+    status badge).
+  - About: CSE at East West University; Software Engineering major; AI minor; expected
+    Sep 2027; currently studying for JLPT N3.
+  - Journey: four roles in newest-first order with month/year `<time>` dates —
+    TechOps Specialist (Lead), Doin Tech (Jan 2026 – Dec 2026); Tech Support, Doin Tech
+    (Jan 2025 – Dec 2025); Full Stack Web Developer, Freelance on Fiverr
+    (Mar 2021 – Dec 2024); Frontend Developer, CZX Inc. (Jan 2018 – Mar 2019).
+  - Skills: grouped strictly from the supplied facts — Backend (Python, Flask), Payments
+    (Payment authorization, Payment ledger), Web (Full Stack Web Development, Frontend
+    Development), Operations (TechOps, Tech Support), Study (CSE, Software Engineering,
+    AI). No ratings or unstated tools.
+  - Contact: GitHub link (`github.com/Calius17`) plus visually marked "Placeholder" cards
+    for Email and LinkedIn ("To be added", with explanatory hints). No fake addresses,
+    `mailto:` links, or profile URLs.
+  - Footer: "Taturag" gradient wordmark, © 2026 Tanvin Adnan Turag, "Dhaka · Open to remote
+    work", and "Back to top".
+- **Section subtitles**: each content section has a small Japanese subtitle in its eyebrow
+  (`作品` Projects, `自己紹介` About, `経歴` Journey, `技術` Skills, `連絡先` Contact) with
+  `lang="ja"`; English `h2` headings sit below.
+- **Static-only / no animation**: zero `<script>` tags, zero runtime scripts, no GSAP or
+  Lenis (removed from `package.json` / lockfile), no canvas, and no CSS animations or
+  transitions. The moon, clouds, layered ridge SVGs, torii, halo, and CSS star dots are
+  static. Hover and focus states change instantly.
+- **Styles**: plain CSS in `src/styles/` — `fonts.css`, `base.css`, `hero.css`,
+  `projects.css`, `about.css`, `journey.css`, `skills.css`, `contact.css`, `footer.css`,
+  `responsive.css`, imported by `global.css`.
+- **Fonts**: regenerated all five woff2 subsets (`Shippori Mincho` 500/600, `Zen Kaku
+  Gothic New` 400/500/700) from the OFL originals so the new Japanese glyphs
+  `自己紹介経歴技術連絡先` are covered alongside all previously included characters. OFL
+  license files remain in `public/fonts/`.
+- **Docs**: `AGENTS.md` and `README.md` updated for the static phase, content rules,
+  placeholder rules, responsive breakpoints, and font-subset caveat.
 
 ## Verified
 
 - `npm run check`: 0 errors, 0 warnings, 0 hints.
-- `npm run build`: succeeds, one static page written to `dist/`.
-- Headless Chromium QA against `npm run preview` (`127.0.0.1:4321`, local only):
-  - No horizontal overflow or mispositioned header content at widths 320, 360, 390, 420,
-    480, 640, 768, 900, 960, 1024, 1100, 1101, 1200, 1280, 1440, 1920.
-  - Hero torii fully in frame and clear of the scroll cue at all tested widths (scroll cue
-    hidden at ≤1100px; near ridge scaled at ≤420px so the torii stays inside narrow screens).
-  - 320px header fits brand + Work + Colophon after the compact header rules.
-  - Hero entrance timeline completes with the title lines at their resting position;
-    scroll reveals/stagger items all reach opacity 1 after scrolling.
-  - In-page nav click ("01 Work") glides via Lenis to `#work`, sets `#work` hash, marks the
-    link `is-active` with `aria-current="location"`, and applies header `is-scrolled`.
-  - Keyboard: first Tab focuses "Skip to content" (visible immediately above the fold),
-    Enter jumps to `#main`; tab order runs skip link → brand → Work → Colophon → GitHub →
-    hero actions → scroll cue → Back to top.
-  - Reduced motion: `motion-reduced` class, no Lenis/GSAP classes, all content and header
-    visible at opacity 1, scroll cue animation disabled; full-page screenshots verified at
-    desktop and mobile widths.
-  - JavaScript disabled (CDP): static hero and page render fully without hidden content.
-  - Canvas pause: draw count stopped while `document.hidden` was simulated (80 → 80 over
-    ~900 ms) and resumed when visible again (→ 122).
-  - Visual review of screenshots at desktop 1440/1920 and mobile 320/390: hero, Work empty
-    state, Colophon panels/type specimens, palette swatches, footer wordmark.
-- Fonts loaded (`document.fonts.status === "loaded"`): Shippori Mincho 500/600, Zen Kaku
-  Gothic New 400/500; Japanese specimens render from the subset files.
+- `npm run build`: succeeds; one static page written to `dist/`.
+- Font coverage via `fontTools`: all five woff2 files contain every previous glyph plus
+  `自己紹介経歴技術連絡先` (Shippori 153/153 glyphs, Zen Kaku 152/152).
+- Headless Chromium (Playwright Core + local Playwright Chromium) against
+  `npm run preview` at `127.0.0.1:4321`:
+  - Zero console errors, zero page errors.
+  - Zero `<script>` tags, `document.getAnimations().length === 0`, and zero elements with
+    non-zero transition durations or CSS animation names.
+  - No horizontal overflow and no off-screen content at widths 320, 360, 390, 420, 480,
+    640, 680, 760, 768, 840, 860, 900, 920, 960, 1024, 1100, 1280, 1440, 1920.
+  - Fonts report `loaded`; all five Japanese subtitles and hero decorative text render
+    with the self-hosted subsets.
+  - "See my projects" click sets `#projects` and lands the section top at the viewport top.
+  - Tab order: Skip to content → See my projects → DualKey GitHub link → GitHub contact
+    card → Back to top. Focus-visible outline (2px, solid) is present on each.
+  - First Tab reveals the skip link above the fold; Enter moves focus to `main#main`.
+  - External links carry `target="_blank"`, `rel="noopener noreferrer"`, and labels noting
+    "(opens in a new tab)"; external link hrefs match the supplied URLs.
+  - Content checks confirmed all required facts, headings, dates, and placeholder text.
+  - Visual review of full-page and per-section screenshots at 1440, 1024, 768, 390, and
+    320 widths; mobile hero, cards, timeline, skills, contact placeholders, and footer
+    wordmark all checked.
 
 ## Still broken / blocked / open
 
-- **No projects supplied yet.** Work stays in its empty state until the owner provides
-  project facts. Add them to `projects` in `src/data/site.ts` using only supplied details;
-  card markup/styles already exist (`Work.astro`, `work.css`).
-- **Live hosting not verified.** The site was rebased onto `origin/main` (which only
-  contained two old CNAME add/delete commits) and pushed to GitHub as commit `3933ebb` on
-  2026-12-23. The owner must still set GitHub Pages Source to **GitHub Actions**, point
-  `taturag.me` DNS at GitHub Pages, and enable HTTPS. `public/CNAME`, `site`, and the
-  workflow are ready.
-- **Font subset coverage.** The woff2 files contain ASCII plus punctuation and only the
-  Japanese glyphs currently used. New Japanese copy or special symbols need regenerated
-  subsets or replacement files (keep OFL texts).
-- **npm audit advisories.** 5 advisories (3 moderate, 2 high) in transitive Astro tooling
-  (`svgo`, `css-select`, `css-what`, `domutils`). The only automated fix is a breaking
-  downgrade to Astro 5.15.9; left unchanged and documented in `AGENTS.md`.
-- **Hero colour-scheme edge cases not separately tested** beyond dark scheme (the site is
-  dark-only by design: `color-scheme: dark`, fixed palette).
-- **WebKit/Firefox not tested.** QA was performed in Chromium only; visual/scroll polish in
-  Safari/Firefox (especially `backdrop-filter` and `overflow: clip`) should be spot-checked
-  when possible.
+- **Email and LinkedIn details not supplied.** Both contact cards intentionally show
+  "Placeholder / To be added" with hints. Replace them in `src/data/site.ts` /
+  `Contact.astro` once the owner provides the real address and profile URL.
+- **Skills list has no separate owner-supplied inventory.** The five groups are derived
+  from the supplied projects, roles, and education. If the owner wants a specific skills
+  list, add only those facts.
+- **Live hosting not verified from this environment.** GitHub Pages Source must be set to
+  **GitHub Actions**, and `taturag.me` DNS must point at GitHub Pages. `public/CNAME`,
+  `site`, and the deploy workflow are ready; the current changes have not been pushed.
+- **Font subset coverage.** Any new Japanese or special glyph beyond the current subset
+  needs regenerated woff2 files (keep OFL licenses). See `AGENTS.md`.
+- **npm audit advisories.** 5 advisories (3 moderate, 2 high) remain in transitive Astro
+  tooling (`svgo`, `css-select`, `css-what`, `domutils`); the only automated fix is a
+  breaking downgrade to Astro 5.15.9, so it was left unchanged.
+- **WebKit/Firefox not tested.** QA was Chromium-only; visual checks in Safari/Firefox
+  (especially `backdrop-filter` on glass panels) remain.

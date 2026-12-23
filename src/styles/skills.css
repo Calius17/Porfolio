@@ -1,0 +1,97 @@
+/* Skills */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.4rem);
+}
+
+.skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  padding: clamp(1.5rem, 2.8vw, 2.2rem);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  background: linear-gradient(
+    150deg,
+    rgba(52, 58, 134, 0.24),
+    rgba(18, 19, 56, 0.58) 60%,
+    rgba(10, 11, 36, 0.52)
+  );
+  box-shadow: var(--panel-shadow);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.skill-group--backend {
+  grid-column: span 5;
+}
+
+.skill-group--payments {
+  grid-column: span 7;
+}
+
+.skill-group--web,
+.skill-group--operations,
+.skill-group--study {
+  grid-column: span 4;
+}
+
+.skill-group__label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--moon);
+}
+
+.skill-group__label::before {
+  content: "";
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--lavender);
+  box-shadow: 0 0 10px rgba(220, 200, 255, 0.55);
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.skill-list__item {
+  padding: 0.42rem 0.82rem;
+  border: 1px solid rgba(180, 196, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(9, 10, 34, 0.4);
+  font-family: var(--font-display);
+  font-size: clamp(0.92rem, 1.25vw, 1.06rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: rgba(243, 241, 255, 0.9);
+}
+
+@media (max-width: 920px) {
+  .skill-group {
+    grid-column: span 6;
+  }
+
+  .skill-group--backend,
+  .skill-group--payments,
+  .skill-group--study {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 620px) {
+  .skill-group {
+    grid-column: span 12;
+  }
+}

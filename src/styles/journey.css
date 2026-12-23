@@ -1,0 +1,117 @@
+/* Journey timeline */
+
+.journey-list {
+  position: relative;
+  max-width: 64rem;
+}
+
+.journey-list::before {
+  content: "";
+  position: absolute;
+  top: 0.65rem;
+  bottom: 0.65rem;
+  left: 0.28rem;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(220, 200, 255, 0.46) 0%,
+    rgba(180, 196, 255, 0.22) 55%,
+    rgba(180, 196, 255, 0) 100%
+  );
+}
+
+.journey-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(11.5rem, 0.34fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  padding: 0 0 clamp(2.4rem, 5vw, 3.6rem) clamp(2.2rem, 4vw, 3rem);
+}
+
+.journey-item:last-child {
+  padding-bottom: 0;
+}
+
+.journey-item::before {
+  content: "";
+  position: absolute;
+  top: 0.48rem;
+  left: 0;
+  width: 0.62rem;
+  height: 0.62rem;
+  border: 1px solid rgba(180, 196, 255, 0.72);
+  border-radius: 50%;
+  background: var(--night);
+  box-shadow: 0 0 0 4px rgba(180, 196, 255, 0.08);
+}
+
+.journey-item:first-child::before {
+  border-color: var(--lavender);
+  background: var(--lavender);
+  box-shadow:
+    0 0 0 4px rgba(220, 200, 255, 0.12),
+    0 0 20px rgba(220, 200, 255, 0.55);
+}
+
+.journey-item__dates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.45rem;
+  padding-top: 0.22rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--moon);
+  font-variant-numeric: tabular-nums;
+}
+
+.journey-item__sep {
+  color: rgba(180, 196, 255, 0.45);
+}
+
+.journey-item__body {
+  min-width: 0;
+}
+
+.journey-item__role {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3.1vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  color: var(--frost);
+  text-wrap: balance;
+}
+
+.journey-item__org {
+  margin-top: 0.4rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: 0.05em;
+  color: var(--lavender);
+}
+
+@media (max-width: 680px) {
+  .journey-list::before {
+    left: 0.22rem;
+  }
+
+  .journey-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
+    padding-left: 1.95rem;
+    padding-bottom: clamp(2.1rem, 6vw, 2.8rem);
+  }
+
+  .journey-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .journey-item__dates {
+    padding-top: 0;
+  }
+}

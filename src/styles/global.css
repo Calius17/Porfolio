@@ -1,9 +1,10 @@
 @import "./fonts.css";
 @import "./base.css";
-@import "./header.css";
 @import "./hero.css";
-@import "./work.css";
-@import "./colophon.css";
+@import "./projects.css";
+@import "./about.css";
+@import "./journey.css";
+@import "./skills.css";
+@import "./contact.css";
 @import "./footer.css";
 @import "./responsive.css";
-@import "./motion.css";

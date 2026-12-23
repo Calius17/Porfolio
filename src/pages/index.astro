@@ -1,38 +1,31 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
-import Work from "../components/Work.astro";
-import Colophon from "../components/Colophon.astro";
+import Projects from "../components/Projects.astro";
+import About from "../components/About.astro";
+import Journey from "../components/Journey.astro";
+import Skills from "../components/Skills.astro";
+import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
 import { projects, site } from "../data/site";
 
-const title = `${site.name} — Portfolio`;
-const description =
-  "The portfolio of Tanvin Adnan Turag — a quiet index of work, set beneath a moonlit Japanese sky.";
+const title = `${site.name} — ${site.role}`;
+const description = `${site.name} is a ${site.role.toLowerCase()} in ${site.location}, ${site.availability.toLowerCase()}.`;
 ---
 
 <BaseLayout title={title} description={description}>
   <div class="site">
     <div class="ambient" aria-hidden="true"></div>
-    <canvas class="night-sky" id="night-sky" aria-hidden="true"></canvas>
-
-    <Header />
 
     <main id="main" tabindex="-1">
       <Hero />
-      <Work projects={projects} />
-      <Colophon />
+      <Projects projects={projects} />
+      <About />
+      <Journey />
+      <Skills />
+      <Contact />
     </main>
 
     <Footer />
   </div>
-
-  <script>
-    import { initNightSky } from "../scripts/night-sky";
-    import { initMotion } from "../scripts/motion";
-
-    initNightSky();
-    initMotion();
-  </script>
 </BaseLayout>

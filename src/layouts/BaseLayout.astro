@@ -12,7 +12,7 @@ const canonical = new URL(Astro.url.pathname, site);
 ---
 
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,9 +41,6 @@ const canonical = new URL(Astro.url.pathname, site);
       type="font/woff2"
       crossorigin
     />
-    <script is:inline>
-      document.documentElement.classList.replace("no-js", "js");
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

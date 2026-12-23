@@ -1,17 +1,17 @@
 # Taturag Portfolio
 
-A quiet portfolio for **Tanvin Adnan Turag**, set beneath a moonlit Japanese night. Built
-with Astro as a static site and deployed to GitHub Pages at [taturag.me](https://taturag.me).
+A static one-page portfolio for **Tanvin Adnan Turag**, set beneath a moonlit Japanese
+night. Built with Astro and deployed to GitHub Pages at [taturag.me](https://taturag.me).
 
 ## Highlights
 
-- Moonlit scene with layered SVG ridges, a torii silhouette, drifting clouds, and a canvas
-  night sky (twinkling stars, fireflies, occasional shooting stars).
-- GSAP + ScrollTrigger entrance, scroll reveals, parallax, and nav state.
-- Lenis smooth scrolling synced to GSAP's ticker.
-- Strict TypeScript, plain CSS (no UI kits), self-hosted subset fonts.
-- Respects `prefers-reduced-motion`, works without JavaScript, pauses canvas when the tab
-  is hidden, and keeps keyboard focus states.
+- One-page flow: **Hero → Projects → About → Journey → Skills → Contact → Footer**.
+- Small Japanese subtitle in each content section: 作品, 自己紹介, 経歴, 技術, 連絡先.
+- Static moonlit scene built with CSS and inline SVG (moon, clouds, layered ridges, torii).
+- **No animation yet:** zero runtime scripts, zero CSS animations or transitions.
+- Strict TypeScript, plain CSS (no UI kit or CSS framework), self-hosted subset fonts.
+- Clearly marked placeholders for email and LinkedIn until real details are supplied.
+- Responsive down to 320px with keyboard skip link and visible focus styles.
 
 ## Commands
 
@@ -25,10 +25,20 @@ with Astro as a static site and deployed to GitHub Pages at [taturag.me](https:/
 
 ## Content
 
-Site facts live in `src/data/site.ts`. The `projects` list is **intentionally empty**:
-only projects supplied by the owner are added, and until then the Work section shows an
-honest empty state ("Nothing on display yet."). No projects, bio details, or links are
-invented. See `AGENTS.md` for content rules and typography-font caveats.
+All facts live in `src/data/site.ts`:
+
+- **Hero:** Tanvin Adnan Turag, Backend developer, Dhaka, open to remote work.
+- **Projects:** DualKey (Python/Flask payment authorization prototype,
+  `github.com/Calius17/Dualkey`) and PayGuard (payment ledger, in progress).
+- **About:** CSE at East West University; Software Engineering major, AI minor; expected
+  Sep 2027; studying for JLPT N3.
+- **Journey:** four roles, newest first, each with month/year dates.
+- **Skills:** grouped strictly from the supplied facts (no proficiency ratings or extra tools).
+- **Contact:** GitHub profile link, plus email and LinkedIn placeholders marked
+  "Placeholder / To be added".
+
+Only owner-supplied facts belong here. See `AGENTS.md` for content rules and the
+font-subsetting caveat.
 
 ## Deployment
 
@@ -42,17 +52,16 @@ for `taturag.me` pointing to GitHub Pages.
 ## Project layout
 
 ```
-src/data/site.ts        site facts + projects (empty by design)
-src/components/         Header, Hero, Work, Colophon, Footer
-src/layouts/            HTML shell, meta, font preloads, skip link
-src/pages/index.astro   page composition
-src/scripts/            night-sky canvas, GSAP/Lenis motion
-src/styles/             plain CSS, tokens, sections, reduced-motion states
-public/                 CNAME, favicon, subset fonts + OFL licenses
+src/data/site.ts          facts, projects, milestones, skills, placeholders
+src/components/           Hero, Projects, About, Journey, Skills, Contact, Footer
+src/layouts/              HTML shell, meta, font preloads, skip link
+src/pages/index.astro     page composition
+src/styles/               plain CSS, tokens, static scene, sections, responsive rules
+public/                   CNAME, favicon, subset fonts + OFL licenses
 ```
 
 ## Fonts
 
-Shippori Mincho and Zen Kaku Gothic New are self-hosted as subset woff2 files under
-`public/fonts/` with their SIL Open Font License texts. New Japanese copy may require
-regenerating the subsets (see `AGENTS.md`).
+Shippori Mincho (500/600) and Zen Kaku Gothic New (400/500/700) are self-hosted as subset
+woff2 files under `public/fonts/` with their SIL Open Font License texts. New Japanese copy
+may require regenerating the subsets (see `AGENTS.md`).
