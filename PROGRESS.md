@@ -67,9 +67,11 @@ The portfolio is built and builds cleanly.
 - **No projects supplied yet.** Work stays in its empty state until the owner provides
   project facts. Add them to `projects` in `src/data/site.ts` using only supplied details;
   card markup/styles already exist (`Work.astro`, `work.css`).
-- **Live hosting not verified.** Changes are uncommitted/unpushed as of this update. The
-  owner must push, set GitHub Pages Source to **GitHub Actions**, point `taturag.me` DNS at
-  GitHub Pages, and enable HTTPS. `public/CNAME`, `site`, and the workflow are ready.
+- **Live hosting not verified.** The site was rebased onto `origin/main` (which only
+  contained two old CNAME add/delete commits) and pushed to GitHub as commit `3933ebb` on
+  2026-12-23. The owner must still set GitHub Pages Source to **GitHub Actions**, point
+  `taturag.me` DNS at GitHub Pages, and enable HTTPS. `public/CNAME`, `site`, and the
+  workflow are ready.
 - **Font subset coverage.** The woff2 files contain ASCII plus punctuation and only the
   Japanese glyphs currently used. New Japanese copy or special symbols need regenerated
   subsets or replacement files (keep OFL texts).
