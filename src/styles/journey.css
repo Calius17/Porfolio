@@ -1,22 +1,32 @@
 /* Journey timeline */
 
 .journey-list {
+  --journey-pad: clamp(1.6rem, 3vw, 2.4rem);
+  --journey-pad-y: clamp(1.6rem, 3.2vw, 2.6rem);
+
   position: relative;
   max-width: 64rem;
+  padding: var(--journey-pad-y) var(--journey-pad);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--panel-radius);
+  background: var(--panel-bg);
+  box-shadow: var(--panel-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }
 
 .journey-list::before {
   content: "";
   position: absolute;
-  top: 0.65rem;
-  bottom: 0.65rem;
-  left: 0.28rem;
+  top: var(--journey-pad-y);
+  bottom: var(--journey-pad-y);
+  left: calc(var(--journey-pad) + 0.28rem);
   width: 1px;
   background: linear-gradient(
     180deg,
-    rgba(220, 200, 255, 0.46) 0%,
-    rgba(180, 196, 255, 0.22) 55%,
-    rgba(180, 196, 255, 0) 100%
+    rgba(228, 212, 255, 0.48) 0%,
+    rgba(192, 210, 255, 0.24) 55%,
+    rgba(192, 210, 255, 0) 100%
   );
 }
 
@@ -39,18 +49,18 @@
   left: 0;
   width: 0.62rem;
   height: 0.62rem;
-  border: 1px solid rgba(180, 196, 255, 0.72);
+  border: 1px solid rgba(192, 210, 255, 0.76);
   border-radius: 50%;
-  background: var(--night);
-  box-shadow: 0 0 0 4px rgba(180, 196, 255, 0.08);
+  background: #0c123f;
+  box-shadow: 0 0 0 4px rgba(192, 210, 255, 0.1);
 }
 
 .journey-item:first-child::before {
   border-color: var(--lavender);
   background: var(--lavender);
   box-shadow:
-    0 0 0 4px rgba(220, 200, 255, 0.12),
-    0 0 20px rgba(220, 200, 255, 0.55);
+    0 0 0 4px rgba(228, 212, 255, 0.14),
+    0 0 20px rgba(228, 212, 255, 0.58);
 }
 
 .journey-item__dates {
@@ -69,7 +79,7 @@
 }
 
 .journey-item__sep {
-  color: rgba(180, 196, 255, 0.45);
+  color: rgba(192, 210, 255, 0.48);
 }
 
 .journey-item__body {
@@ -78,16 +88,16 @@
 
 .journey-item__role {
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 3.1vw, 2.5rem);
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
   font-weight: 600;
-  line-height: 1.22;
-  letter-spacing: -0.012em;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
   color: var(--frost);
   text-wrap: balance;
 }
 
 .journey-item__org {
-  margin-top: 0.4rem;
+  margin-top: 0.45rem;
   font-size: 0.92rem;
   font-weight: 500;
   line-height: 1.7;
@@ -97,7 +107,7 @@
 
 @media (max-width: 680px) {
   .journey-list::before {
-    left: 0.22rem;
+    left: calc(var(--journey-pad) + 0.22rem);
   }
 
   .journey-item {

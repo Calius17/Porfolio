@@ -8,21 +8,23 @@
   }
 
   .section-intro {
+    justify-self: start;
     max-width: 34rem;
   }
 }
 
 @media (max-width: 640px) {
   .section {
-    padding-block: clamp(4.25rem, 14vw, 6rem);
+    padding-block: clamp(4.5rem, 15vw, 6.5rem);
   }
 
   .section-head {
     margin-bottom: 2.4rem;
+    padding: 1.35rem 1.35rem 1.45rem;
   }
 
   .section-title {
-    font-size: clamp(2.35rem, 11vw, 3.6rem);
+    font-size: clamp(2rem, 9.5vw, 3rem);
   }
 
   .eyebrow {
@@ -39,6 +41,8 @@
   }
 
   .section-intro {
+    padding-left: 0;
+    border-left: 0;
     font-size: 0.92rem;
   }
 }

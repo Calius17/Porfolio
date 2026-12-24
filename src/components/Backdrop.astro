@@ -5,13 +5,32 @@ interface ShardSeed {
   readonly cy: number;
 }
 
+type ShardDepth = 0 | 1 | 2;
+
+interface DepthConfig {
+  readonly drift: number;
+  readonly scaleMin: number;
+  readonly scaleSpan: number;
+  readonly opacity: number;
+  readonly sheen: number;
+  readonly ampMin: number;
+  readonly ampSpan: number;
+  readonly speedMin: number;
+  readonly speedSpan: number;
+  readonly rotAmpMin: number;
+  readonly rotAmpSpan: number;
+}
+
 interface Shard extends ShardSeed {
   readonly index: number;
   readonly compact: boolean;
+  readonly depth: ShardDepth;
   readonly x: number;
   readonly y: number;
   readonly rot: number;
   readonly scale: number;
+  readonly opacity: number;
+  readonly sheen: number;
   readonly phase: number;
   readonly speed: number;
   readonly amp: number;
@@ -19,35 +38,36 @@ interface Shard extends ShardSeed {
 }
 
 /*
- * Voronoi shards of the 600×600 moon circle (centre 300,300, radius 300),
- * ordered largest first so phones keep the 14 biggest pieces. Every cell
- * covers the full disc and they tile it exactly with shared edges.
+ * Organic Voronoi crystal shards of the 600×600 moon circle (centre 300,300,
+ * radius 300), ordered largest first so phones keep the 14 biggest pieces.
+ * Shared edges carry deterministic jitter so cracks look organic yet every
+ * neighbouring shard still tiles the disc exactly.
  */
 const seeds: readonly ShardSeed[] = [
-  { d: "M363.8 276.8L360.8 341.2L312.7 377.7L249.4 358.4L223.8 302.4L244.2 251.6L274 239.5L343.3 254.5Z", cx: 296.3, cy: 306.1 },
-  { d: "M324.1 475.4L312.7 377.7L360.8 341.2L454.7 391.7L435.3 450.1L367.6 486.8Z", cx: 376.2, cy: 415.5 },
-  { d: "M454.7 391.7L360.8 341.2L363.8 276.8L472.5 246.8L500.7 299.7L476.5 379.9Z", cx: 432.8, cy: 316.2 },
-  { d: "M119 315.3L105.4 373.8L-120 459.4L-120 232.6L90.6 266.4Z", cx: 53.2, cy: 325.4 },
-  { d: "M244.2 251.6L223.8 302.4L119 315.3L90.6 266.4L140.1 187.1L164.5 178.9Z", cx: 165.5, cy: 255.3 },
-  { d: "M223.4 -120L437.1 -120L361.3 112.2L291.2 115.8L263.6 100.7Z", cx: 316.6, cy: 53.8 },
-  { d: "M182.4 438.6L249.4 358.4L312.7 377.7L324.1 475.4L292 495L216.2 483.7Z", cx: 261.3, cy: 431.8 },
-  { d: "M223.8 302.4L249.4 358.4L182.4 438.6L163.9 434.6L105.4 373.8L119 315.3Z", cx: 175.8, cy: 362.5 },
-  { d: "M472.5 246.8L363.8 276.8L343.3 254.5L381.6 135.5L439.7 153.5L478.4 222Z", cx: 408.4, cy: 211.2 },
-  { d: "M291.2 115.8L274 239.5L244.2 251.6L164.5 178.9L187.2 133.1L263.6 100.7Z", cx: 236.3, cy: 172.3 },
-  { d: "M437.1 -120L700.6 -120L439.7 153.5L381.6 135.5L361.3 112.2Z", cx: 426.7, cy: 87.2 },
-  { d: "M140.1 187.1L90.6 266.4L-120 232.6L-120 3.5Z", cx: 67.6, cy: 204.2 },
-  { d: "M720 490.2L720 720L678.5 720L435.3 450.1L454.7 391.7L476.5 379.9Z", cx: 499.7, cy: 445.2 },
-  { d: "M720 116.3L720 299.4L500.7 299.7L472.5 246.8L478.4 222Z", cx: 541.5, cy: 248.8 },
-  { d: "M720 299.4L720 490.2L476.5 379.9L500.7 299.7Z", cx: 543.6, cy: 352.8 },
-  { d: "M381.6 135.5L343.3 254.5L274 239.5L291.2 115.8L361.3 112.2Z", cx: 324.8, cy: 178.8 },
-  { d: "M452 720L282.8 720L292 495L324.1 475.4L367.6 486.8Z", cx: 337.4, cy: 543.3 },
-  { d: "M-120 715.4L-120 459.4L105.4 373.8L163.9 434.6Z", cx: 90, cy: 436 },
-  { d: "M16.1 -120L223.4 -120L263.6 100.7L187.2 133.1Z", cx: 205, cy: 67.3 },
-  { d: "M700.6 -120L720 -120L720 116.3L478.4 222L439.7 153.5Z", cx: 505.2, cy: 156.9 },
-  { d: "M282.8 720L108.5 720L216.2 483.7L292 495Z", cx: 242.2, cy: 543.5 },
-  { d: "M108.5 720L-120 720L-120 715.4L163.9 434.6L182.4 438.6L216.2 483.7Z", cx: 157.8, cy: 502.7 },
-  { d: "M678.5 720L452 720L367.6 486.8L435.3 450.1Z", cx: 429, cy: 515.4 },
-  { d: "M-120 -120L16.1 -120L187.2 133.1L164.5 178.9L140.1 187.1L-120 3.5Z", cx: 126.3, cy: 123.3 },
+  { d: "M214.36 286.85L242.54 249.42L285.09 216.89L321.28 227.87L358 248.91L360.97 295.1L364.29 342.54L333.86 368.4L295.78 384.66L254.13 366.33L219.01 341.47L217 312.23Z", cx: 292.9, cy: 302.1 },
+  { d: "M428.77 378.69L398.72 359.67L364.29 342.54L360.97 295.1L358 248.91L391.25 226.41L424.52 208.42L433.65 210.67L442.54 211.97L461.4 230.6L478.24 247.01L477.8 282.32L486.95 315.28L484.59 328.82L481.57 342.46L453.23 357.06Z", cx: 422.8, cy: 293 },
+  { d: "M424.52 208.42L391.25 226.41L358 248.91L321.28 227.87L285.09 216.89L273.44 184.68L262.33 153.5L304.7 132.8L343.13 104.64L378.28 116.81L407.95 135.16L414.93 173.69Z", cx: 346.4, cy: 177.1 },
+  { d: "M262.33 153.5L273.44 184.68L285.09 216.89L242.54 249.42L214.36 286.85L170.46 272.52L132.1 247.3L137.42 217.73L138.38 190.9L176.03 163.58L214.23 141.38L232.96 144.93L250.65 144.94L256.51 148.47Z", cx: 208.3, cy: 211.4 },
+  { d: "M289.95 465.12L291.49 422.3L295.78 384.66L333.86 368.4L364.29 342.54L398.72 359.67L428.77 378.69L434.81 398.84L436.2 420.06L426.62 438.94L416.25 455.94L370.35 464.63L320.48 482.27L305.46 475.34Z", cx: 359.6, cy: 415.3 },
+  { d: "M155.04 391.37L188.56 366.58L219.01 341.47L254.13 366.33L295.78 384.66L291.49 422.3L289.95 465.12L283.96 468.22L277.83 471.91L231.86 469.59L184.49 461.95L164.46 437.52L151.36 409.14L153.14 399.86Z", cx: 228.6, cy: 412.3 },
+  { d: "M546.09 471.58L494.26 445.23L436.2 420.06L434.81 398.84L428.77 378.69L453.23 357.06L481.57 342.46L530.22 368.23L588.08 383.73L570.69 427.07Z", cx: 507, cy: 402.8 },
+  { d: "M546.15 128.51L505.69 153.4L481.74 191.04L442.54 211.97L433.65 210.67L424.52 208.42L414.93 173.69L407.95 135.16L431.44 92.02L466.54 50.47L498.01 93.52Z", cx: 467.2, cy: 134 },
+  { d: "M349.3 4.08L348.23 55.47L343.13 104.64L304.7 132.8L262.33 153.5L256.51 148.47L250.65 144.94L246.48 97.79L266.65 54.71L258.8 2.84L302.68 6.64Z", cx: 297.2, cy: 68.4 },
+  { d: "M3.86 347.96L53.01 339.96L99.81 340.52L133.24 363.45L155.04 391.37L153.14 399.86L151.36 409.14L96.12 435.32L47.94 462.68L28.27 406.47Z", cx: 76.6, cy: 392.5 },
+  { d: "M214.36 286.85L217 312.23L219.01 341.47L188.56 366.58L155.04 391.37L133.24 363.45L99.81 340.52L115.77 296.25L127.38 250.07L129.81 248.64L132.1 247.3L170.46 272.52Z", cx: 159.5, cy: 319 },
+  { d: "M133.53 50.43L169.33 103.66L214.23 141.38L176.03 163.58L138.38 190.9L95.68 158.64L59.14 121.15L94.69 85.26Z", cx: 136.3, cy: 124.2 },
+  { d: "M138.38 190.9L137.42 217.73L132.1 247.3L129.81 248.64L127.38 250.07L65.8 253.9L4.9 246.01L24.67 209.28L39.13 158.03L59.14 121.15L95.68 158.64Z", cx: 76.1, cy: 201.3 },
+  { d: "M230.1 591.74L257.74 534.31L277.83 471.91L283.96 468.22L289.95 465.12L305.46 475.34L320.48 482.27L345.67 540.6L367.91 592.21L324.89 600.78L272.54 583.49Z", cx: 298, cy: 543.2 },
+  { d: "M145.75 557.31L159.25 506.89L184.49 461.95L231.86 469.59L277.83 471.91L257.74 534.31L230.1 591.74L189.35 573.85Z", cx: 211.2, cy: 521.2 },
+  { d: "M127.38 250.07L115.77 296.25L99.81 340.52L53.01 339.96L3.86 347.96L-1.2 297.63L4.9 246.01L65.8 253.9Z", cx: 58.2, cy: 294.1 },
+  { d: "M367.91 592.21L345.67 540.6L320.48 482.27L370.35 464.63L416.25 455.94L436.76 509.14L442.92 563.77L405.34 581.67Z", cx: 385.7, cy: 521.8 },
+  { d: "M258.8 2.84L266.65 54.71L246.48 97.79L250.65 144.94L232.96 144.93L214.23 141.38L169.33 103.66L133.53 50.43L172.73 34.51L219.08 22.03Z", cx: 212.1, cy: 72.9 },
+  { d: "M47.94 462.68L96.12 435.32L151.36 409.14L164.46 437.52L184.49 461.95L159.25 506.89L145.75 557.31L105.46 529.3L86.86 487.79Z", cx: 126.7, cy: 476.3 },
+  { d: "M593.88 239.7L536.12 237.9L478.24 247.01L461.4 230.6L442.54 211.97L481.74 191.04L505.69 153.4L546.15 128.51L572.2 179.05Z", cx: 522.6, cy: 202 },
+  { d: "M466.54 50.47L431.44 92.02L407.95 135.16L378.28 116.81L343.13 104.64L348.23 55.47L349.3 4.08L408.71 23.63Z", cx: 393.7, cy: 69.5 },
+  { d: "M442.92 563.77L436.76 509.14L416.25 455.94L426.62 438.94L436.2 420.06L494.26 445.23L546.09 471.58L502.07 498.13L475.83 528.22Z", cx: 467.8, cy: 484.3 },
+  { d: "M588.08 383.73L530.22 368.23L481.57 342.46L484.59 328.82L486.95 315.28L545.78 297.04L599.45 281.78L589.24 335.14Z", cx: 549.5, cy: 331.4 },
+  { d: "M599.45 281.78L545.78 297.04L486.95 315.28L477.8 282.32L478.24 247.01L536.12 237.9L593.88 239.7L593.39 260.12Z", cx: 535.1, cy: 271.8 },
 ];
 
 function mulberry32(seed: number) {
@@ -61,26 +81,92 @@ function mulberry32(seed: number) {
   };
 }
 
+const round = (value: number, digits: number): number => {
+  const factor = 10 ** digits;
+  return Math.round(value * factor) / factor;
+};
+
+const DEPTH_CONFIG: Record<ShardDepth, DepthConfig> = {
+  0: {
+    drift: 0.74,
+    scaleMin: 0.78,
+    scaleSpan: 0.1,
+    opacity: 0.28,
+    sheen: 0.26,
+    ampMin: 4,
+    ampSpan: 2.4,
+    speedMin: 0.18,
+    speedSpan: 0.13,
+    rotAmpMin: 1.1,
+    rotAmpSpan: 1.5,
+  },
+  1: {
+    drift: 1,
+    scaleMin: 0.88,
+    scaleSpan: 0.12,
+    opacity: 0.4,
+    sheen: 0.38,
+    ampMin: 6,
+    ampSpan: 3.4,
+    speedMin: 0.26,
+    speedSpan: 0.16,
+    rotAmpMin: 1.6,
+    rotAmpSpan: 1.9,
+  },
+  2: {
+    drift: 1.26,
+    scaleMin: 0.98,
+    scaleSpan: 0.14,
+    opacity: 0.52,
+    sheen: 0.52,
+    ampMin: 8,
+    ampSpan: 4.2,
+    speedMin: 0.34,
+    speedSpan: 0.2,
+    rotAmpMin: 2.2,
+    rotAmpSpan: 2.3,
+  },
+};
+
+const depthRand = mulberry32(0xd3e7a1);
+const depthPool: ShardDepth[] = [
+  0, 0, 0, 0, 0, 0, 0, 0,
+  1, 1, 1, 1, 1, 1, 1, 1,
+  2, 2, 2, 2, 2, 2, 2, 2,
+];
+for (let i = depthPool.length - 1; i > 0; i -= 1) {
+  const j = Math.floor(depthRand() * (i + 1));
+  const a = depthPool[i] ?? 1;
+  const b = depthPool[j] ?? 1;
+  depthPool[i] = b;
+  depthPool[j] = a;
+}
+
 const rand = mulberry32(0x5eed24);
 const shards: readonly Shard[] = seeds.map((seed, index) => {
+  const depth = depthPool[index] ?? 1;
+  const cfg = DEPTH_CONFIG[depth];
   const dx = seed.cx - 300;
   const dy = seed.cy - 300;
   const baseAngle =
     Math.hypot(dx, dy) < 12 ? index * 2.399 : Math.atan2(dy, dx);
-  const angle = baseAngle + (rand() - 0.5) * 0.62;
-  const dist = 140 + rand() * 250;
+  const angle = baseAngle + (rand() - 0.5) * 0.78;
+  const dist = (158 + rand() * 262) * cfg.drift;
   return {
     ...seed,
     index,
     compact: index >= 14,
-    x: Math.round(Math.cos(angle) * dist * 10) / 10,
-    y: Math.round((Math.sin(angle) * dist + (rand() - 0.35) * 34) * 10) / 10,
-    rot: Math.round((rand() - 0.5) * 116 * 10) / 10,
-    scale: Math.round((0.78 + rand() * 0.17) * 1000) / 1000,
-    phase: Math.round(rand() * 628) / 100,
-    speed: Math.round((0.24 + rand() * 0.22) * 100) / 100,
-    amp: Math.round((5 + rand() * 6) * 10) / 10,
-    rotAmp: Math.round((1.4 + rand() * 2.2) * 10) / 10,
+    depth,
+    x: round(Math.cos(angle) * dist, 1),
+    y: round(Math.sin(angle) * dist + (rand() - 0.3) * 42, 1),
+    rot: round((rand() - 0.5) * 138 * (depth === 2 ? 1.14 : depth === 0 ? 0.86 : 1), 1),
+    scale: round(cfg.scaleMin + rand() * cfg.scaleSpan, 3),
+    opacity: cfg.opacity,
+    sheen: cfg.sheen,
+    phase: round(rand() * 628, 2) / 100,
+    speed: round(cfg.speedMin + rand() * cfg.speedSpan, 2),
+    amp: round(cfg.ampMin + rand() * cfg.ampSpan, 1),
+    rotAmp: round(cfg.rotAmpMin + rand() * cfg.rotAmpSpan, 1),
   };
 });
 ---
@@ -88,20 +174,53 @@ const shards: readonly Shard[] = seeds.map((seed, index) => {
 <div class="backdrop" data-backdrop aria-hidden="true">
   <div class="backdrop__base"></div>
 
-  <div class="backdrop__layer backdrop__layer--particles" data-scroll-depth="0">
-    <div class="backdrop__inner" data-mouse-layer="4">
-      <canvas class="backdrop__canvas" data-particles></canvas>
-    </div>
-  </div>
-
-  <div class="backdrop__layer backdrop__layer--clouds backdrop__layer--clouds-back" data-scroll-depth="-18">
+  <div class="backdrop__layer backdrop__layer--clouds backdrop__layer--clouds-back" data-scroll-depth="-14">
     <div class="backdrop__inner" data-mouse-layer="6">
-      <div class="cloud cloud--back"></div>
-      <div class="cloud cloud--back-2"></div>
+      <div class="cloud cloud--back-a">
+        <svg class="cloud__svg" viewBox="0 0 900 220" focusable="false">
+          <defs>
+            <linearGradient id="cloudBackA" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f6f7ff" stop-opacity="0.74"></stop>
+              <stop offset="0.46" stop-color="#cdd9ff" stop-opacity="0.46"></stop>
+              <stop offset="1" stop-color="#8ea4ee" stop-opacity="0"></stop>
+            </linearGradient>
+            <linearGradient id="cloudBackAWisp" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#dbe4ff" stop-opacity="0"></stop>
+              <stop offset="0.3" stop-color="#eef2ff" stop-opacity="0.5"></stop>
+              <stop offset="0.72" stop-color="#cfdaff" stop-opacity="0.34"></stop>
+              <stop offset="1" stop-color="#cfdaff" stop-opacity="0"></stop>
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#cloudBackA)"
+            d="M40 168 C36 140 64 122 98 128 C106 92 150 72 192 88 C210 48 270 34 314 62 C338 30 398 24 432 54 C458 30 512 34 536 66 C580 44 636 58 654 100 C700 88 752 108 768 144 C800 136 842 148 860 170 C720 188 620 176 520 184 C420 190 320 178 230 186 C160 192 90 184 40 176 Z"
+          ></path>
+          <path
+            fill="url(#cloudBackAWisp)"
+            opacity="0.75"
+            d="M116 180 C238 156 362 166 474 160 C602 152 722 162 846 180 C704 200 542 192 420 198 C300 202 200 196 116 180 Z"
+          ></path>
+        </svg>
+      </div>
+      <div class="cloud cloud--back-b">
+        <svg class="cloud__svg" viewBox="0 0 900 220" focusable="false">
+          <defs>
+            <linearGradient id="cloudBackB" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e9efff" stop-opacity="0.52"></stop>
+              <stop offset="0.52" stop-color="#b9caff" stop-opacity="0.3"></stop>
+              <stop offset="1" stop-color="#8399e6" stop-opacity="0"></stop>
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#cloudBackB)"
+            d="M30 158 C62 126 114 122 152 140 C178 102 236 90 278 116 C314 82 382 80 416 114 C458 90 522 102 546 138 C598 126 658 136 686 164 C762 154 822 162 882 178 C722 196 562 182 422 188 C292 194 152 188 30 174 Z"
+          ></path>
+        </svg>
+      </div>
     </div>
   </div>
 
-  <div class="backdrop__layer backdrop__layer--moon" data-scroll-depth="-36">
+  <div class="backdrop__layer backdrop__layer--moon" data-scroll-depth="-24">
     <div class="backdrop__inner" data-mouse-layer="10">
       <div class="backdrop__moon">
         <div class="backdrop__halo" data-moon-halo></div>
@@ -112,49 +231,118 @@ const shards: readonly Shard[] = seeds.map((seed, index) => {
           focusable="false"
         >
           <defs>
-            <radialGradient id="moonFill" cx="33%" cy="29%" r="79%">
-              <stop offset="0" stop-color="#fcfbff"></stop>
-              <stop offset="0.16" stop-color="#eef0ff"></stop>
-              <stop offset="0.38" stop-color="#d6ddff"></stop>
-              <stop offset="0.66" stop-color="#b4c4ff"></stop>
-              <stop offset="1" stop-color="#8fa0e6"></stop>
+            <radialGradient id="moonBase" cx="35%" cy="28%" r="78%">
+              <stop offset="0" stop-color="#fffef9"></stop>
+              <stop offset="0.2" stop-color="#f6faff"></stop>
+              <stop offset="0.42" stop-color="#e0efff"></stop>
+              <stop offset="0.62" stop-color="#c3dbff"></stop>
+              <stop offset="0.8" stop-color="#a8c4fb"></stop>
+              <stop offset="1" stop-color="#8ba6ee"></stop>
             </radialGradient>
-            <radialGradient id="moonShade" cx="32%" cy="28%" r="76%">
-              <stop offset="0" stop-color="#f3f1ff" stop-opacity="0.34"></stop>
-              <stop offset="0.4" stop-color="#f3f1ff" stop-opacity="0"></stop>
-              <stop offset="0.74" stop-color="#121338" stop-opacity="0"></stop>
-              <stop offset="0.92" stop-color="#121338" stop-opacity="0.3"></stop>
-              <stop offset="1" stop-color="#0d0e2c" stop-opacity="0.58"></stop>
+            <linearGradient id="moonIris" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#b9efff" stop-opacity="0.5"></stop>
+              <stop offset="0.35" stop-color="#e6d8ff" stop-opacity="0.38"></stop>
+              <stop offset="0.65" stop-color="#ffe0ef" stop-opacity="0.32"></stop>
+              <stop offset="1" stop-color="#cfeeff" stop-opacity="0.14"></stop>
+            </linearGradient>
+            <linearGradient id="moonSwirlA" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0"></stop>
+              <stop offset="0.22" stop-color="#ffffff" stop-opacity="0.72"></stop>
+              <stop offset="0.55" stop-color="#d9efff" stop-opacity="0.55"></stop>
+              <stop offset="0.82" stop-color="#a9caff" stop-opacity="0.28"></stop>
+              <stop offset="1" stop-color="#9ab9f8" stop-opacity="0"></stop>
+            </linearGradient>
+            <linearGradient id="moonSwirlB" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#a8cbff" stop-opacity="0"></stop>
+              <stop offset="0.3" stop-color="#c4ddff" stop-opacity="0.48"></stop>
+              <stop offset="0.62" stop-color="#f2f8ff" stop-opacity="0.55"></stop>
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop>
+            </linearGradient>
+            <linearGradient id="moonCream" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#fff8e8" stop-opacity="0"></stop>
+              <stop offset="0.35" stop-color="#fff8e8" stop-opacity="0.65"></stop>
+              <stop offset="0.7" stop-color="#e8f4ff" stop-opacity="0.4"></stop>
+              <stop offset="1" stop-color="#e8f4ff" stop-opacity="0"></stop>
+            </linearGradient>
+            <radialGradient id="moonSheen" cx="34%" cy="28%" r="55%">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"></stop>
+              <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.12"></stop>
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop>
             </radialGradient>
-            <radialGradient id="moonCrater" cx="50%" cy="50%" r="50%">
-              <stop offset="0" stop-color="#343a86" stop-opacity="0.4"></stop>
-              <stop offset="0.52" stop-color="#343a86" stop-opacity="0.2"></stop>
-              <stop offset="0.8" stop-color="#343a86" stop-opacity="0.06"></stop>
-              <stop offset="1" stop-color="#343a86" stop-opacity="0"></stop>
+            <radialGradient id="moonLimb" cx="56%" cy="56%" r="58%">
+              <stop offset="0" stop-color="#2b459f" stop-opacity="0"></stop>
+              <stop offset="0.58" stop-color="#2b459f" stop-opacity="0"></stop>
+              <stop offset="0.82" stop-color="#2c4599" stop-opacity="0.2"></stop>
+              <stop offset="1" stop-color="#223684" stop-opacity="0.48"></stop>
             </radialGradient>
+            <linearGradient id="moonRim" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff"></stop>
+              <stop offset="0.35" stop-color="#eaf7ff"></stop>
+              <stop offset="0.7" stop-color="#b9d8ff"></stop>
+              <stop offset="1" stop-color="#8aabf0"></stop>
+            </linearGradient>
+            <linearGradient id="moonPrism" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9fe8ff" stop-opacity="0.9"></stop>
+              <stop offset="0.32" stop-color="#d9c4ff" stop-opacity="0.8"></stop>
+              <stop offset="0.64" stop-color="#ffd0e8" stop-opacity="0.7"></stop>
+              <stop offset="1" stop-color="#b5e4ff" stop-opacity="0.8"></stop>
+            </linearGradient>
+            <linearGradient id="shardGlass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.78"></stop>
+              <stop offset="0.36" stop-color="#e2f1ff" stop-opacity="0.3"></stop>
+              <stop offset="0.68" stop-color="#cdd8ff" stop-opacity="0.12"></stop>
+              <stop offset="1" stop-color="#b9d0ff" stop-opacity="0.24"></stop>
+            </linearGradient>
             <clipPath id="moonCircle">
               <circle cx="300" cy="300" r="300"></circle>
             </clipPath>
             <g id="moonBody">
-              <circle cx="300" cy="300" r="300" fill="url(#moonFill)"></circle>
+              <circle cx="300" cy="300" r="300" fill="url(#moonBase)"></circle>
               <g clip-path="url(#moonCircle)">
-                <ellipse cx="174" cy="192" rx="80" ry="56" fill="url(#moonCrater)" transform="rotate(-18 174 192)"></ellipse>
-                <ellipse cx="332" cy="128" rx="54" ry="82" fill="url(#moonCrater)" opacity="0.82" transform="rotate(8 332 128)"></ellipse>
-                <ellipse cx="404" cy="338" rx="94" ry="68" fill="url(#moonCrater)" opacity="0.88" transform="rotate(24 404 338)"></ellipse>
-                <ellipse cx="234" cy="410" rx="48" ry="34" fill="url(#moonCrater)" opacity="0.86" transform="rotate(-12 234 410)"></ellipse>
-                <ellipse cx="128" cy="322" rx="34" ry="28" fill="url(#moonCrater)"></ellipse>
-                <ellipse cx="460" cy="206" rx="30" ry="36" fill="url(#moonCrater)" opacity="0.82"></ellipse>
-                <ellipse cx="286" cy="266" rx="26" ry="22" fill="url(#moonCrater)" opacity="0.7"></ellipse>
-                <ellipse cx="374" cy="446" rx="22" ry="18" fill="url(#moonCrater)" opacity="0.78"></ellipse>
-                <circle cx="212" cy="304" r="20" fill="url(#moonCrater)" opacity="0.75"></circle>
-                <circle cx="358" cy="214" r="15" fill="url(#moonCrater)" opacity="0.65"></circle>
-                <circle cx="484" cy="372" r="16" fill="url(#moonCrater)" opacity="0.6"></circle>
-                <circle cx="300" cy="500" r="24" fill="url(#moonCrater)" opacity="0.55"></circle>
-                <circle cx="112" cy="146" r="22" fill="url(#moonCrater)" opacity="0.5"></circle>
-                <circle cx="414" cy="118" r="12" fill="url(#moonCrater)" opacity="0.5"></circle>
+                <ellipse cx="372" cy="256" rx="300" ry="208" fill="url(#moonIris)" opacity="0.65" transform="rotate(-18 372 256)"></ellipse>
+                <ellipse cx="210" cy="400" rx="240" ry="130" fill="url(#moonIris)" opacity="0.32" transform="rotate(22 210 400)"></ellipse>
+                <g fill="none" stroke-linecap="round">
+                  <path d="M26 330 C132 246 244 240 362 292 C452 332 522 322 592 250" stroke="url(#moonSwirlA)" stroke-width="72" opacity="0.48"></path>
+                  <path d="M40 408 C140 342 228 342 322 384 C428 430 512 412 588 332" stroke="url(#moonSwirlB)" stroke-width="48" opacity="0.4"></path>
+                  <path d="M96 226 C168 156 286 132 374 170 C442 200 498 196 548 146" stroke="url(#moonSwirlA)" stroke-width="42" opacity="0.4"></path>
+                  <path d="M94 368 C152 402 220 394 272 354 C316 320 366 318 416 342" stroke="url(#moonCream)" stroke-width="40" opacity="0.26"></path>
+                  <path d="M112 292 C176 238 282 244 346 296 C394 334 420 386 392 444" stroke="#ffffff" stroke-width="26" opacity="0.34"></path>
+                  <path d="M392 330 C430 292 480 300 486 342 C490 378 450 398 420 376 C400 360 408 334 434 336" stroke="#ffffff" stroke-width="14" opacity="0.44"></path>
+                  <path d="M448 352 C464 368 486 372 508 362" stroke="#ffffff" stroke-width="9" opacity="0.32"></path>
+                  <path d="M174 196 C200 160 252 152 280 184 C298 206 286 234 258 232 C236 230 228 208 246 198" stroke="#dff4ff" stroke-width="12" opacity="0.5"></path>
+                  <path d="M232 446 C276 470 332 472 380 448" stroke="#ffffff" stroke-width="10" opacity="0.36"></path>
+                  <path d="M420 166 C462 160 500 180 520 214" stroke="#fff6e4" stroke-width="16" opacity="0.34"></path>
+                  <path d="M140 454 C196 486 262 494 320 480" stroke="url(#moonSwirlB)" stroke-width="22" opacity="0.3"></path>
+                  <path d="M64 272 C120 232 190 214 258 226" stroke="#ffffff" stroke-width="18" opacity="0.24"></path>
+                </g>
+                <g fill="none" stroke-linecap="round">
+                  <path d="M554 392 A270 270 0 0 1 208 554" stroke="url(#moonPrism)" stroke-width="11" opacity="0.58"></path>
+                  <path d="M46 208 A270 270 0 0 1 253 34" stroke="url(#moonPrism)" stroke-width="7" opacity="0.52"></path>
+                  <path d="M106 330 C150 258 234 230 310 248" stroke="#b8e8ff" stroke-width="10" opacity="0.4"></path>
+                  <path d="M324 430 C382 462 452 450 506 396" stroke="#ffd7ee" stroke-width="12" opacity="0.34"></path>
+                </g>
+                <g opacity="0.66">
+                  <path d="M300 300 L430 112 L548 262 Z" fill="#ffffff" opacity="0.12"></path>
+                  <path d="M300 300 L548 262 L486 474 Z" fill="#cfeaff" opacity="0.11"></path>
+                  <path d="M300 300 L184 458 L486 474 Z" fill="#e9dcff" opacity="0.08"></path>
+                  <path d="M300 300 L70 268 L184 132 Z" fill="#ffffff" opacity="0.08"></path>
+                </g>
+                <g fill="none" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" opacity="0.26">
+                  <path d="M430 112 L300 300 L486 474 L70 268"></path>
+                  <path d="M300 300 L184 132 M300 300 L548 262 M300 300 L184 458"></path>
+                </g>
+                <ellipse cx="212" cy="176" rx="150" ry="96" fill="url(#moonSheen)" transform="rotate(-24 212 176)"></ellipse>
+                <g fill="#ffffff">
+                  <path d="M406 148 L410 160 L422 164 L410 168 L406 180 L402 168 L390 164 L402 160 Z" opacity="0.85"></path>
+                  <path d="M196 330 L198.5 337 L205.5 339.5 L198.5 342 L196 349 L193.5 342 L186.5 339.5 L193.5 337 Z" opacity="0.6"></path>
+                  <circle cx="342" cy="214" r="2.6" opacity="0.55"></circle>
+                  <circle cx="470" cy="300" r="2" opacity="0.45"></circle>
+                  <circle cx="262" cy="408" r="2.2" opacity="0.45"></circle>
+                </g>
+                <circle cx="300" cy="300" r="300" fill="url(#moonLimb)"></circle>
+                <circle cx="300" cy="300" r="296" fill="none" stroke="url(#moonRim)" stroke-width="9" opacity="0.92"></circle>
+                <circle cx="300" cy="300" r="288" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.48"></circle>
               </g>
-              <circle cx="300" cy="300" r="300" fill="url(#moonShade)"></circle>
-              <circle cx="300" cy="300" r="297" fill="none" stroke="#eef0ff" stroke-opacity="0.32" stroke-width="3"></circle>
             </g>
             {
               shards.map((shard) => (
@@ -173,13 +361,16 @@ const shards: readonly Shard[] = seeds.map((seed, index) => {
             {
               shards.map((shard) => (
                 <g
-                  class="moon-shard"
+                  class={`moon-shard moon-shard--d${shard.depth}`}
                   data-shard
                   data-compact={shard.compact ? "hide" : "show"}
+                  data-depth={shard.depth}
                   data-x={shard.x}
                   data-y={shard.y}
                   data-rot={shard.rot}
                   data-scale={shard.scale}
+                  data-opacity={shard.opacity}
+                  data-sheen={shard.sheen}
                   data-cx={shard.cx}
                   data-cy={shard.cy}
                   data-phase={shard.phase}
@@ -192,12 +383,18 @@ const shards: readonly Shard[] = seeds.map((seed, index) => {
                     <g clip-path={`url(#shardClip-${shard.index})`}>
                       <use href="#moonBody"></use>
                     </g>
+                    <path
+                      class="moon-shard__sheen"
+                      d={shard.d}
+                      clip-path="url(#moonCircle)"
+                      fill="url(#shardGlass)"
+                    ></path>
+                    <path
+                      class="moon-shard__edge"
+                      d={shard.d}
+                      clip-path="url(#moonCircle)"
+                    ></path>
                   </g>
-                  <path
-                    class="moon-shard__edge"
-                    d={shard.d}
-                    clip-path="url(#moonCircle)"
-                  ></path>
                 </g>
               ))
             }
@@ -207,89 +404,57 @@ const shards: readonly Shard[] = seeds.map((seed, index) => {
     </div>
   </div>
 
-  <div class="backdrop__layer backdrop__layer--ridge backdrop__layer--ridge-far" data-scroll-depth="18">
-    <div class="backdrop__inner" data-mouse-layer="7">
-      <svg class="backdrop__ridge" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" focusable="false">
-        <defs>
-          <linearGradient id="ridgeFar" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#5660b6" stop-opacity="0.62"></stop>
-            <stop offset="0.5" stop-color="#343a86" stop-opacity="0.64"></stop>
-            <stop offset="1" stop-color="#1d2058" stop-opacity="0.85"></stop>
-          </linearGradient>
-        </defs>
-        <path
-          fill="url(#ridgeFar)"
-          d="M0 300 C60 286 112 236 164 214 C204 197 238 228 274 252 C322 284 362 252 404 218 C438 190 466 154 502 154 C542 154 566 190 606 224 C656 266 700 282 748 274 C792 266 824 224 868 190 C908 160 938 142 976 144 C1022 146 1054 184 1098 216 C1142 248 1188 272 1238 264 C1286 256 1324 220 1372 206 C1400 198 1420 206 1440 214 L1440 400 L0 400 Z"
-        ></path>
-      </svg>
+  <div class="backdrop__layer backdrop__layer--water" data-scroll-depth="4">
+    <div class="backdrop__inner" data-mouse-layer="4">
+      <div class="backdrop__water">
+        <div class="backdrop__reflection"></div>
+        <div class="backdrop__ripples"></div>
+      </div>
     </div>
   </div>
 
-  <div class="backdrop__layer backdrop__layer--mist backdrop__layer--mist-far" data-scroll-depth="26">
-    <div class="backdrop__inner" data-mouse-layer="11">
-      <div class="backdrop__mist backdrop__mist--far"></div>
-    </div>
-  </div>
-
-  <div class="backdrop__layer backdrop__layer--ridge backdrop__layer--ridge-mid" data-scroll-depth="32">
-    <div class="backdrop__inner" data-mouse-layer="12">
-      <svg class="backdrop__ridge" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" focusable="false">
-        <defs>
-          <linearGradient id="ridgeMid" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#282d70"></stop>
-            <stop offset="0.55" stop-color="#1c2056"></stop>
-            <stop offset="1" stop-color="#15173f"></stop>
-          </linearGradient>
-        </defs>
-        <path
-          fill="url(#ridgeMid)"
-          d="M0 338 C70 332 132 292 196 282 C254 273 290 306 342 326 C398 348 440 320 486 288 C528 258 568 246 610 264 C664 287 706 328 764 334 C822 340 862 298 912 270 C960 244 1004 256 1046 286 C1096 322 1134 344 1186 340 C1240 336 1282 306 1332 300 C1372 296 1410 306 1440 314 L1440 400 L0 400 Z"
-        ></path>
-      </svg>
-    </div>
-  </div>
-
-  <div class="backdrop__layer backdrop__layer--clouds backdrop__layer--clouds-front" data-scroll-depth="-10">
+  <div class="backdrop__layer backdrop__layer--clouds backdrop__layer--clouds-front" data-scroll-depth="-8">
     <div class="backdrop__inner" data-mouse-layer="9">
-      <div class="cloud cloud--front"></div>
-      <div class="cloud cloud--front-2"></div>
-    </div>
-  </div>
-
-  <div class="backdrop__layer backdrop__layer--mist backdrop__layer--mist-near" data-scroll-depth="42">
-    <div class="backdrop__inner" data-mouse-layer="17">
-      <div class="backdrop__mist backdrop__mist--near"></div>
-    </div>
-  </div>
-
-  <div class="backdrop__layer backdrop__layer--ridge backdrop__layer--ridge-near" data-scroll-depth="34">
-    <div class="backdrop__inner" data-mouse-layer="18">
-      <svg class="backdrop__ridge" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" focusable="false">
-        <defs>
-          <linearGradient id="ridgeNear" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#14163d"></stop>
-            <stop offset="0.5" stop-color="#121338"></stop>
-            <stop offset="1" stop-color="#0d0e2c"></stop>
-          </linearGradient>
-        </defs>
-        <path
-          fill="url(#ridgeNear)"
-          d="M0 364 C86 356 152 334 234 338 C312 342 372 370 468 376 C566 382 642 352 738 348 C834 344 902 366 994 362 C1062 359 1126 326 1190 322 C1272 317 1342 350 1440 356 L1440 400 L0 400 Z"
-        ></path>
-        <g fill="#0b0c27">
-          <path d="M1104 229 Q1176 243 1248 229 L1244 237 Q1176 250 1108 237 Z"></path>
-          <path d="M1110 238 Q1176 250 1242 238 L1238 247 Q1176 259 1114 247 Z"></path>
-          <path d="M1128 264 Q1176 270 1224 264 L1221 271 Q1176 277 1131 271 Z"></path>
-          <path d="M1134 284 H1218 V291 H1134 Z"></path>
-          <path d="M1148 252 H1157 L1151 356 H1142 Z"></path>
-          <path d="M1195 252 H1204 L1211 356 H1202 Z"></path>
-          <path d="M1173 252 H1180 V287 H1173 Z"></path>
-        </g>
-      </svg>
+      <div class="cloud cloud--front-a">
+        <svg class="cloud__svg" viewBox="0 0 900 220" focusable="false">
+          <defs>
+            <linearGradient id="cloudFrontA" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#dfe8ff" stop-opacity="0.62"></stop>
+              <stop offset="0.44" stop-color="#93a8ec" stop-opacity="0.4"></stop>
+              <stop offset="1" stop-color="#4255ab" stop-opacity="0"></stop>
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#cloudFrontA)"
+            d="M24 162 C58 130 112 126 152 146 C180 106 240 94 284 122 C320 84 390 84 424 120 C468 96 532 110 556 146 C608 134 670 144 700 172 C772 162 836 168 890 184 C728 202 564 186 424 192 C290 198 150 192 24 178 Z"
+          ></path>
+        </svg>
+      </div>
+      <div class="cloud cloud--front-b">
+        <svg class="cloud__svg" viewBox="0 0 900 220" focusable="false">
+          <defs>
+            <linearGradient id="cloudFrontB" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#b9c9ff" stop-opacity="0.42"></stop>
+              <stop offset="0.5" stop-color="#6c81d4" stop-opacity="0.32"></stop>
+              <stop offset="1" stop-color="#2c3787" stop-opacity="0"></stop>
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#cloudFrontB)"
+            d="M36 160 C84 122 150 124 196 148 C232 104 306 92 354 122 C398 84 478 86 518 124 C568 102 636 116 664 150 C716 140 780 150 812 176 C762 188 690 192 616 186 C530 196 436 200 346 190 C256 198 160 194 78 182 C58 180 42 172 36 160 Z"
+          ></path>
+        </svg>
+      </div>
     </div>
   </div>
 
   <div class="backdrop__scrim"></div>
+
+  <div class="backdrop__layer backdrop__layer--particles" data-scroll-depth="0">
+    <div class="backdrop__inner" data-mouse-layer="4">
+      <canvas class="backdrop__canvas" data-particles></canvas>
+    </div>
+  </div>
 </div>
 
 <script>

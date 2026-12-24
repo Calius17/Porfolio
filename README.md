@@ -7,12 +7,17 @@ night. Built with Astro and deployed to GitHub Pages at [taturag.me](https://tat
 
 - One-page flow: **Hero → Projects → About → Journey → Skills → Contact → Footer**.
 - Small Japanese subtitle in each content section: 作品, 自己紹介, 経歴, 技術, 連絡先.
-- Fixed moonlit backdrop built with CSS and inline SVG (shattering full moon, clouds,
-  layered ridges, torii, drifting mist) plus one canvas for stars, floating motes, falling
-  feathers, and occasional shooting stars.
+- Luminous moonlit backdrop built with CSS and inline SVG: a brightened indigo-to-lavender
+  night gradient, layered soft clouds, calm water with a moon reflection and fine shimmer,
+  and an original layered crystal-art moon that shatters into 24 organic shards across
+  three depth layers. A torii silhouette sits in the hero only.
+- One canvas draws twinkling stars, floating motes, sparse soft feathers (curved quill,
+  fine barbs, gentle rocking fall), and occasional shooting stars.
 - Motion with GSAP, ScrollTrigger, and Lenis: scroll-scrubbed moon shatter that reverses
   perfectly, gentle shard float and glowing seams once apart, and scroll/mouse parallax.
   Reduced motion keeps the moon whole and the scene still.
+- Calm, generous spacing, crisp glass panels for readable copy over the scene, and a hero
+  name kept clear of the moon.
 - Strict TypeScript, plain CSS (no UI kit or CSS framework), self-hosted subset fonts.
 - Clearly marked placeholders for email and LinkedIn until real details are supplied.
 - Responsive down to 320px with keyboard skip link and visible focus styles.

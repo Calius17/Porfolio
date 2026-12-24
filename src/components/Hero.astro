@@ -66,4 +66,40 @@ const remainingName = restName.join(" ");
       <span>Moonlit night</span>
     </p>
   </div>
+
+  <div class="hero__torii" aria-hidden="true">
+    <svg class="hero__torii-svg" viewBox="0 0 260 320" focusable="false">
+      <defs>
+        <g id="toriiSilhouette">
+          <path d="M12 50 C60 36 98 31 130 31 C162 31 200 36 248 50 L250 64 C204 52 164 47 130 47 C96 47 56 52 10 64 Z"></path>
+          <path d="M38 78 C76 72 102 70 130 70 C158 70 184 72 222 78 L219 91 C182 85 157 83 130 83 C103 83 78 85 41 91 Z"></path>
+          <path d="M121 47 H139 V79 H121 Z"></path>
+          <path d="M115 84 H145 V108 H115 Z"></path>
+          <path d="M64 57 L81 57 L78 204 L56 204 Z"></path>
+          <path d="M179 57 L196 57 L204 204 L182 204 Z"></path>
+          <path d="M48 193 H86 V204 H48 Z"></path>
+          <path d="M174 193 H212 V204 H174 Z"></path>
+        </g>
+        <linearGradient id="toriiFadeGrad" x1="0" y1="204" x2="0" y2="320" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"></stop>
+          <stop offset="0.4" stop-color="#ffffff" stop-opacity="0.35"></stop>
+          <stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop>
+        </linearGradient>
+        <mask id="toriiReflectMask" maskUnits="userSpaceOnUse" x="0" y="204" width="260" height="116">
+          <rect x="0" y="204" width="260" height="116" fill="url(#toriiFadeGrad)"></rect>
+        </mask>
+      </defs>
+      <use href="#toriiSilhouette" fill="#070b28"></use>
+      <path
+        d="M12 50 C60 36 98 31 130 31 C162 31 200 36 248 50"
+        fill="none"
+        stroke="rgba(228, 238, 255, 0.32)"
+        stroke-width="1.4"
+      ></path>
+      <g mask="url(#toriiReflectMask)" opacity="0.42">
+        <use href="#toriiSilhouette" transform="translate(0 408) scale(1 -1)" fill="#070b28"></use>
+      </g>
+      <path d="M30 206 H230" stroke="rgba(228, 238, 255, 0.24)" stroke-width="1"></path>
+    </svg>
+  </div>
 </section>

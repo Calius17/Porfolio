@@ -16,11 +16,11 @@
   padding: clamp(1.5rem, 2.8vw, 2.2rem);
   overflow: hidden;
   border: 1px solid var(--panel-border);
-  border-radius: 6px;
+  border-radius: var(--panel-radius);
   background: var(--panel-bg);
   box-shadow: var(--panel-shadow);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }
 
 .contact-card::before {
@@ -28,7 +28,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 1px;
-  background: linear-gradient(90deg, rgba(180, 196, 255, 0.5), transparent 58%);
+  background: linear-gradient(90deg, rgba(232, 240, 255, 0.56), transparent 58%);
   pointer-events: none;
 }
 
@@ -54,7 +54,7 @@
   flex: none;
   width: 2rem;
   height: 2rem;
-  border: 1px solid rgba(180, 196, 255, 0.24);
+  border: 1px solid rgba(206, 222, 255, 0.28);
   border-radius: 50%;
   color: var(--moon);
 }
@@ -68,15 +68,15 @@
   border-color: var(--panel-border-strong);
   background: linear-gradient(
     150deg,
-    rgba(52, 58, 134, 0.42),
-    rgba(18, 19, 56, 0.68) 55%,
-    rgba(10, 11, 36, 0.62)
+    rgba(40, 54, 124, 0.78),
+    rgba(14, 20, 58, 0.82) 55%,
+    rgba(8, 12, 38, 0.86)
   );
 }
 
 .contact-card--link:hover .contact-card__icon {
-  border-color: rgba(220, 200, 255, 0.56);
-  background: rgba(180, 196, 255, 0.08);
+  border-color: rgba(228, 212, 255, 0.58);
+  background: rgba(206, 222, 255, 0.1);
   color: var(--lavender);
 }
 
@@ -84,25 +84,25 @@
   margin-top: auto;
   padding-top: 2rem;
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.4;
   letter-spacing: -0.005em;
   color: var(--frost);
   overflow-wrap: anywhere;
 }
 
 .contact-card__hint {
-  margin-top: 0.45rem;
+  margin-top: 0.5rem;
   font-size: 0.82rem;
   line-height: 1.7;
-  color: rgba(243, 241, 255, 0.62);
+  color: rgba(246, 244, 255, 0.74);
 }
 
 .contact-card__badge {
   flex: none;
   padding: 0.26rem 0.62rem;
-  border: 1px dashed rgba(220, 200, 255, 0.38);
+  border: 1px dashed rgba(228, 212, 255, 0.42);
   border-radius: 999px;
   font-size: 0.62rem;
   font-weight: 500;
@@ -117,14 +117,22 @@
   border-style: dashed;
   background: linear-gradient(
     150deg,
-    rgba(52, 58, 134, 0.14),
-    rgba(18, 19, 56, 0.42) 60%,
-    rgba(10, 11, 36, 0.36)
+    rgba(22, 31, 82, 0.72),
+    rgba(12, 17, 52, 0.78) 60%,
+    rgba(7, 11, 36, 0.82)
   );
 }
 
+.contact-card--placeholder .contact-card__label {
+  color: rgba(220, 232, 255, 0.92);
+}
+
 .contact-card--placeholder .contact-card__value {
-  color: rgba(243, 241, 255, 0.72);
+  color: rgba(246, 244, 255, 0.86);
+}
+
+.contact-card--placeholder .contact-card__hint {
+  color: rgba(246, 244, 255, 0.8);
 }
 
 @media (max-width: 840px) {

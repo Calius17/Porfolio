@@ -12,16 +12,11 @@
   gap: 1.35rem;
   padding: clamp(1.5rem, 2.8vw, 2.2rem);
   border: 1px solid var(--panel-border);
-  border-radius: 6px;
-  background: linear-gradient(
-    150deg,
-    rgba(52, 58, 134, 0.24),
-    rgba(18, 19, 56, 0.58) 60%,
-    rgba(10, 11, 36, 0.52)
-  );
+  border-radius: var(--panel-radius);
+  background: var(--panel-bg);
   box-shadow: var(--panel-shadow);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }
 
 .skill-group--backend {
@@ -57,7 +52,7 @@
   height: 0.4rem;
   border-radius: 50%;
   background: var(--lavender);
-  box-shadow: 0 0 10px rgba(220, 200, 255, 0.55);
+  box-shadow: 0 0 10px rgba(228, 212, 255, 0.58);
 }
 
 .skill-list {
@@ -68,14 +63,14 @@
 
 .skill-list__item {
   padding: 0.42rem 0.82rem;
-  border: 1px solid rgba(180, 196, 255, 0.2);
+  border: 1px solid rgba(206, 222, 255, 0.22);
   border-radius: 999px;
-  background: rgba(9, 10, 34, 0.4);
+  background: rgba(8, 12, 38, 0.5);
   font-family: var(--font-display);
   font-size: clamp(0.92rem, 1.25vw, 1.06rem);
   font-weight: 500;
   line-height: 1.45;
-  color: rgba(243, 241, 255, 0.9);
+  color: rgba(246, 244, 255, 0.92);
 }
 
 @media (max-width: 920px) {

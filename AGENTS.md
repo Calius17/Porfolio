@@ -5,8 +5,11 @@ Guidance for anyone (human or agent) working on this repository.
 ## Project
 
 Static Astro portfolio for Tanvin Adnan Turag ("Taturag"), deployed to GitHub Pages at
-`https://taturag.me`. The visual direction is a moonlit Japanese night: deep indigo sky,
-a pale moon over layered ridges, a torii silhouette, drifting clouds, and quiet restraint.
+`https://taturag.me`. The visual direction is a luminous moonlit Japanese night: a deep
+indigo sky brightening through periwinkle into a soft lavender-white horizon glow, an
+original stylised crystal-art moon with layered bloom, soft layered clouds, calm water
+with fine shimmer, a torii silhouette in the hero only, sparse soft drifting feathers,
+crisp glass panels, and quiet restraint.
 
 ## Workflow rules
 
@@ -49,10 +52,11 @@ a pale moon over layered ridges, a torii silhouette, drifting clouds, and quiet 
   `src/styles/global.css`. **No UI kits, Tailwind, CSS-in-JS, or component libraries.**
 - **Motion is allowed:** GSAP, ScrollTrigger, and Lenis are approved for the fixed
   moonlit backdrop, the shattering moon, and scroll/mouse parallax. All backdrop
-  particles (twinkling stars, floating motes, falling feathers, occasional shooting
+  particles (twinkling stars, floating motes, soft falling feathers, occasional shooting
   stars) are drawn on one `<canvas>` with one animation loop. Keep runtime scripts
   focused on the backdrop; content must stay fully visible and readable without
-  JavaScript. CSS animations/keyframes are allowed for ambient loops such as mist drift.
+  JavaScript. CSS animations/keyframes are allowed for ambient loops such as cloud
+  drift, water shimmer, and mist.
 - No React/Vue/Svelte integrations and no font packages. Fonts are self-hosted static
   assets in `public/fonts/`.
 
@@ -63,9 +67,9 @@ src/
   data/site.ts            factual content, typed projects, milestones, skills, placeholders
   layouts/BaseLayout.astro  head, meta, font preloads, skip link
   components/
-    Backdrop.astro        fixed background: particle canvas, shattering SVG moon, mist,
-                          clouds, ridges, torii, scrim
-    Hero.astro            hero copy over the fixed moonlit backdrop
+    Backdrop.astro        fixed background: luminous sky, particle canvas, layered clouds,
+                          crystal-art shattering SVG moon, calm water reflection, scrim
+    Hero.astro            hero copy + hero-only torii silhouette over the backdrop
     Projects.astro        DualKey + PayGuard cards
     About.astro           education facts + current JLPT N3 study
     Journey.astro         newest-first timeline with dates
@@ -78,9 +82,10 @@ src/
   styles/
     global.css            import order
     fonts.css             @font-face declarations
-    base.css              tokens, reset, shared labels/buttons/sections
-    backdrop.css          fixed scene layers, moon shards, mist, scrim, reduced motion
-    hero.css              hero layout and copy
+    base.css              tokens, reset, glass primitives, shared labels/buttons/sections
+    backdrop.css          fixed scene layers, sky, clouds, moon shards, water, scrim,
+                          reduced motion
+    hero.css              hero layout, copy, hero-only torii
     projects.css, about.css, journey.css, skills.css, contact.css, footer.css
     responsive.css        shared section-head/mobile adjustments
 public/
@@ -104,32 +109,59 @@ Defined in `src/styles/base.css`:
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--night` | `#121338` | page background |
-| `--violet` | `#343a86` | glows, panels, ridges |
-| `--moon` | `#b4c4ff` | accents, labels |
-| `--frost` | `#f3f1ff` | primary text |
-| `--lavender` | `#dcc8ff` | secondary accent, badges, seals |
+| `--night` | `#0a1038` | page background, top of sky |
+| `--violet` | `#3b4a9e` | glows, panels, mid-sky |
+| `--moon` | `#c0d2ff` | accents, labels |
+| `--frost` | `#f6f4ff` | primary text |
+| `--lavender` | `#e4d4ff` | secondary accent, badges, seals |
+
+Glass panels use `--panel-bg` (deep translucent indigo), `--panel-border`,
+`--panel-shadow`, and `--glass-blur` (`blur(16px) saturate(1.15)`), with radius
+`--panel-radius` (10px).
 
 Fonts: **Shippori Mincho** (500/600) for display/headings, Japanese subtitles, and seals;
 **Zen Kaku Gothic New** (400/500/700) for body. Declared in `src/styles/fonts.css`.
 
-## Motion and accessibility requirements
+## Visual, motion and accessibility requirements
 
+- **Luminous light:** the sky must read as a bright, glowing night gradient, not a flat
+  dark background: deep indigo at the top through periwinkle to a soft lavender-white glow
+  near the horizon, with moon bloom and a wide halo. Keep text at WCAG AA contrast over
+  the brightened scene using the gentle scrim and crisp dark glass panels on section
+  headers, cards, and the journey timeline so shards, clouds, and water never muddy copy.
+- **Moon artwork:** original stylised anime-fantasy crystal-art moon rendered with layered
+  SVG gradients and painterly shapes (not a photo, spottier craters, or flat circles):
+  pearly white to ice blue, faint iridescent sheen, soft painterly swirls, bright rim
+  light, layered bloom and wide halo.
+- **Moon shatter:** the moon is inline SVG with 24 organic Voronoi shards (14 largest kept
+  on phones ≤640px) carrying deterministic shared-edge jitter that tiles the circle
+  exactly. The shared `#moonBody` artwork is clipped per shard so every piece is cut from
+  the same artwork. Shards form three depth layers (far/mid/near) with different scale,
+  scatter, float, and opacity, plus a translucent crystal sheen and thin sharp glowing
+  edges. A base moon underlay hides hairline seams while whole. Shard drift/rotation/scale
+  is tied directly to scroll position with GSAP ScrollTrigger `scrub` so it reverses
+  perfectly. Once apart, shards get a gentle float and glowing seams, stay faint behind
+  text, and settle back to the exact whole state when scrolled to the top.
+- **Scenery:** no smooth blob hills. Use layered soft clouds (SVG with gradients and blur)
+  and a calm water band at the bottom with a moon reflection column and fine shimmer.
+  The torii silhouette lives inside the hero section only, so it scrolls away with the
+  hero rather than staying fixed.
+- **Feathers:** drawn in our own code on the single canvas as realistic soft feathers —
+  curved rachis and bare quill, fine soft barbs, slender notched vanes (never leaf-like),
+  pale ice-blue/white with a soft glow, several sizes/depths, sparse like the reference,
+  rocking and swaying gently as they fall.
+- **Canvas particles:** stars, motes, feathers, and shooting stars are drawn on one
+  `<canvas>` with one animation loop and fewer particles on phones. Skip bright stars over
+  the moon disc. Pause/avoid work when the tab is hidden.
+- **Calm layout:** keep the hero name clear of the moon (smaller, calmer heading sizes,
+  constrained hero copy width, moon positioned in the top-right), use generous spacing,
+  and crisp glass panels so text stays sharp over the shards. Hero torii sits in the
+  water at the lower right of the hero, clear of copy.
 - **Reduced motion:** honor `prefers-reduced-motion: reduce`. With reduced motion the moon
   stays whole (shards hidden, base visible), the shatter/float/parallax tweens, Lenis
-  smooth scrolling, canvas particle loop, shooting stars, feathers, and CSS mist/cloud
-  drift are all disabled. Stars may render as a single static frame. Content stays fully
-  visible and readable.
-- **Moon shatter:** the moon is inline SVG with ~24 irregular shards (14 largest kept on
-  phones ≤640px) that tile the circle exactly. Craters live in one shared `#moonBody`
-  clipped per shard so they continue across shards; a base moon underlay hides hairline
-  seams while whole. Shard drift/rotation/scale is tied directly to scroll position with
-  GSAP ScrollTrigger `scrub` so it reverses perfectly. Once apart, shards get a gentle
-  float and glowing seams, stay faint behind text, and settle back to the exact whole
-  state when scrolled to the top.
-- **Particles:** stars, motes, feathers, and shooting stars are drawn on one `<canvas>`
-  with one animation loop and fewer particles on phones. Pause/avoid work when the tab is
-  hidden.
+  smooth scrolling, canvas particle loop, shooting stars, feathers, CSS cloud drift, and
+  water shimmer/ripple animations are all disabled. Stars may render as a single static
+  frame. Content stays fully visible and readable.
 - Fixed backdrop layers (`Backdrop.astro`) are `aria-hidden`, `pointer-events: none`, and
   sit behind a scrim so copy stays readable over the scene.
 - Prefer `transform` and `opacity` for motion. Content must remain visible without
@@ -145,10 +177,13 @@ Fonts: **Shippori Mincho** (500/600) for display/headings, Japanese subtitles, a
 
 Responsive notes:
 
-- Backdrop: vertical `作品集`/`月` mark hides at ≤960px. At ≤820px the hero copy moves
-  below the fixed moon, ridges resize, and the scrim switches to a vertical gradient. At
-  ≤420px the moon shrinks/repositions and the near ridge scales to `27vw` so the torii
-  stays in frame. Phones (≤640px) keep fewer moon shards and fewer canvas particles.
+- Backdrop: moon placement/size is driven by `--moon-size`, `--moon-right`, and
+  `--moon-top` on `.backdrop`, which shrink at ≤960px, ≤820px, and ≤420px; the water
+  reflection follows the moon variables. At ≤820px the hero copy moves below the fixed
+  moon, clouds reposition to the moon/horizon edges, and the scrim switches to a vertical
+  gradient. The vertical `作品集`/`月` mark hides at ≤960px. Phones (≤640px) keep fewer
+  moon shards and fewer canvas particles.
+- Hero torii shrinks at ≤820px and ≤420px, staying clear of the footer note.
 - Project cards and About cards stack at ≤760px and ≤860px respectively.
 - Journey timeline becomes single-column at ≤680px with the date above the role.
 - Skills: Backend/Payments/Study go full-width at ≤920px with Web + Operations paired;
