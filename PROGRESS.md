@@ -6,8 +6,8 @@ Last updated: 2026-12-24
 
 The portfolio is an animated, single-page site over a fixed luminous moonlit backdrop.
 Content stays fully visible without JavaScript, and reduced motion keeps the scene still
-with the moon whole. **The visual redesign described below is implemented, checked, and
-waiting for the owner's screenshot review before commit.**
+with the moon whole. The visual redesign described below was approved by the owner,
+committed as `0cf7960`, pushed to `main`, and deployed live on 2026-12-24.
 
 - **Page composition**: `src/pages/index.astro` renders `<Backdrop />` (fixed,
   `aria-hidden`) followed by `.site`, whose `<main>` contains `Hero`, `Projects`, `About`,
@@ -129,10 +129,11 @@ waiting for the owner's screenshot review before commit.**
 
 ## Still broken / blocked / open
 
-- **Redesign is uncommitted pending owner approval.** No commit has been made for this
-  redesign; `main` and the live site remain at `1d24025` (previous backdrop). Once the
-  owner approves the desktop/phone screenshots, commit, push, and verify the GitHub Pages
-  deploy.
+- **Live deployment verified (2026-12-24).** Redesign commit `0cf7960` was pushed to
+  `main`; GitHub Actions run `51604280783` completed successfully (build + deploy) and
+  `https://taturag.me/` returns `200` with the redesign markup (`moonPrism`,
+  `moon-shard--d2`, `data-depth="2"`, `hero__torii`, `backdrop__reflection`,
+  `backdrop__ripples`) and stylesheet.
 - **Email and LinkedIn details not supplied.** Both contact cards intentionally show
   "Placeholder / To be added" with hints. Replace them in `src/data/site.ts` /
   `Contact.astro` once the owner provides the real address and profile URL.
