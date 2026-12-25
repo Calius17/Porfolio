@@ -31,9 +31,15 @@ export const site = {
   role: "Backend developer",
   roles: ["Full Stack Developer", "AI Engineer", "Backend Developer"],
   location: "Dhaka",
-  availability: "Open to remote work",
+  availability: "Open to work",
   github: "https://github.com/Calius17",
   githubLabel: "github.com/Calius17",
+} as const;
+
+export const contact = {
+  email: "turag17@gmail.com",
+  linkedin: "https://www.linkedin.com/in/taturag/",
+  linkedinLabel: "linkedin.com/in/taturag",
 } as const;
 
 export const about = {
@@ -113,16 +119,3 @@ export const skillGroups: readonly SkillGroup[] = [
   { label: "Operations", items: ["TechOps", "Tech Support"] },
   { label: "Study", items: ["CSE", "Software Engineering", "AI"] },
 ];
-
-export const contactPlaceholders = {
-  email: {
-    label: "Email",
-    value: "To be added",
-    hint: "Placeholder — no email address has been provided yet.",
-  },
-  linkedin: {
-    label: "LinkedIn",
-    value: "To be added",
-    hint: "Placeholder — no LinkedIn profile has been provided yet.",
-  },
-} as const;

@@ -29,8 +29,8 @@ colour, spacing, the time controls, and the WebGL scene.
   job titles, organisations, clients, testimonials, metrics, contact addresses, or social
   links.
 - Current facts in `src/data/site.ts` come from the owner's brief and the approved design:
-  - Role, location, availability: Backend developer, Dhaka, open to remote work. The
-    approved design's rotating hero roles are `Full Stack Developer`, `AI Engineer`, and
+  - Role, location, availability: Backend developer, Dhaka, open to work. The approved
+    design's rotating hero roles are `Full Stack Developer`, `AI Engineer`, and
     `Backend Developer`.
   - Projects: EWU AI Assistant (answers university questions in Bengali, Banglish, and
     English; React, TypeScript, Gemini API), DualKey (Python/Flask payment authorization
@@ -38,13 +38,10 @@ colour, spacing, the time controls, and the WebGL scene.
   - About: CSE at East West University; Software Engineering major, AI minor; expected
     Sep 2027; studying for JLPT N3.
   - Journey (newest first): four roles with organisations and exact month/year ranges.
-  - Contact: `github.com/Calius17`, plus intentionally marked placeholders for email and
-    LinkedIn.
+  - Contact: `github.com/Calius17`, `turag17@gmail.com`, and
+    `https://www.linkedin.com/in/taturag/`.
 - The Skills groups are derived strictly from those facts and must not gain tools,
   proficiency ratings, or unstated experience. Keep them traceable to supplied details.
-- **Email and LinkedIn placeholders are intentional.** Keep them visibly marked as
-  placeholders ("Placeholder" badge, "To be added", explanatory hint) until the owner
-  provides real details. Never create dummy `mailto:` links, addresses, or profile URLs.
 - **Journey stays newest first**, and every milestone keeps its dates displayed using
   `<time datetime="YYYY-MM">`.
 - To add or change a fact, update `src/data/site.ts` and its TypeScript interfaces; avoid
@@ -68,7 +65,7 @@ colour, spacing, the time controls, and the WebGL scene.
 
 ```
 src/
-  data/site.ts            factual content, typed projects, milestones, skills, placeholders
+  data/site.ts            factual content, contact links, typed projects, milestones, skills
   layouts/BaseLayout.astro  head, meta, font preloads, skip link
   components/
     Backdrop.astro        fixed single-canvas scene, CSS gradient fallback, time controls
@@ -77,7 +74,7 @@ src/
     About.astro           education facts + current JLPT N3 study
     Journey.astro         newest-first timeline with dates
     Skills.astro          grouped skills derived from supplied facts
-    Contact.astro         GitHub link + clearly marked email/LinkedIn placeholders
+    Contact.astro         GitHub, email, and LinkedIn links
     Footer.astro          copyright, meta, back-to-top
   scripts/
     scene.ts              WebGL shader, time-of-day cycle, pause/resume, reduced motion
@@ -145,8 +142,9 @@ Fonts: **Shippori Mincho** for display/headings, the hero role, and Japanese sub
 - Keyboard support: skip link to `#main` is the first focusable element, `:focus-visible`
   outlines are visible (`1px solid var(--accent)`), and `main` has `tabindex="-1"` as the
   skip target. In-page anchor links keep working with smooth scrolling.
-- External links (`EWU AI Assistant`, `DualKey`, `GitHub`) use `target="_blank"`,
-  `rel="noopener noreferrer"`, and accessible labels that mention the new tab.
+- External links (`EWU AI Assistant`, `DualKey`, `GitHub`, `LinkedIn`) use
+  `target="_blank"`, `rel="noopener noreferrer"`, and accessible labels that mention the
+  new tab.
 - Japanese text carries `lang="ja"`.
 - Section headings follow `h1` (hero) → `h2` (sections) → `h3` (items/roles). Sections use
   `aria-labelledby`.

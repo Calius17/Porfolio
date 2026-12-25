@@ -1,7 +1,5 @@
 ---
-import { contactPlaceholders, site } from "../data/site";
-
-const placeholders = [contactPlaceholders.email, contactPlaceholders.linkedin] as const;
+import { contact, site } from "../data/site";
 ---
 
 <section class="section contact" id="contact" aria-labelledby="contact-title">
@@ -23,19 +21,33 @@ const placeholders = [contactPlaceholders.email, contactPlaceholders.linkedin] a
     <span aria-hidden="true">↗</span>
   </a>
 
-  {
-    placeholders.map((placeholder, index) => (
-      <div class="row contact-placeholder">
-        <span>{String(index + 2).padStart(2, "0")}</span>
-        <h3>
-          {placeholder.label}
-          <span class="placeholder-badge">Placeholder</span>
-        </h3>
-        <div>
-          {placeholder.value}
-          <small>{placeholder.hint}</small>
-        </div>
-      </div>
-    ))
-  }
+  <a
+    class="row"
+    href={`mailto:${contact.email}`}
+    aria-label={`Email ${contact.email}`}
+  >
+    <span>02</span>
+    <h3>Email</h3>
+    <div>
+      {contact.email}
+      <small>Send me an email.</small>
+    </div>
+    <span aria-hidden="true">↗</span>
+  </a>
+
+  <a
+    class="row"
+    href={contact.linkedin}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`LinkedIn — ${contact.linkedinLabel} (opens in a new tab)`}
+  >
+    <span>03</span>
+    <h3>LinkedIn</h3>
+    <div>
+      {contact.linkedinLabel}
+      <small>Connect on LinkedIn.</small>
+    </div>
+    <span aria-hidden="true">↗</span>
+  </a>
 </section>

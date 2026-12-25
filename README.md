@@ -18,7 +18,7 @@ Built with Astro and deployed to GitHub Pages at [taturag.me](https://taturag.me
   Reduced motion draws a still frame that still updates when a time button is pressed.
 - CSS gradient fallback when WebGL is unavailable or JavaScript is off.
 - Strict TypeScript, plain CSS (no UI kit or CSS framework), self-hosted subset fonts.
-- Clearly marked placeholders for email and LinkedIn until real details are supplied.
+- Direct contact links for GitHub, email, and LinkedIn.
 - Responsive down to 320px with keyboard skip link and visible focus styles.
 
 ## Commands
@@ -35,8 +35,8 @@ Built with Astro and deployed to GitHub Pages at [taturag.me](https://taturag.me
 
 All facts live in `src/data/site.ts`:
 
-- **Hero:** Tanvin Adnan Turag, Backend developer, Dhaka, open to remote work; approved
-  rotating hero roles (Full Stack Developer, AI Engineer, Backend Developer).
+- **Hero:** Tanvin Adnan Turag, Backend developer, Dhaka, open to work; approved rotating
+  hero roles (Full Stack Developer, AI Engineer, Backend Developer).
 - **Projects:** EWU AI Assistant (answers university questions in Bengali, Banglish, and
   English; React, TypeScript, Gemini API), DualKey (payment authorization prototype,
   `github.com/Calius17/Dualkey`), and PayGuard (payment ledger, in progress).
@@ -44,8 +44,8 @@ All facts live in `src/data/site.ts`:
   Sep 2027; studying for JLPT N3.
 - **Journey:** four roles, newest first, each with month/year dates.
 - **Skills:** grouped strictly from the supplied facts (no proficiency ratings or extra tools).
-- **Contact:** GitHub profile link, plus email and LinkedIn placeholders marked
-  "Placeholder / To be added".
+- **Contact:** GitHub (`github.com/Calius17`), email (`turag17@gmail.com`), and LinkedIn
+  (`linkedin.com/in/taturag`).
 
 Only owner-supplied facts belong here. See `AGENTS.md` for content rules, the design source
 of truth, and the font-subsetting caveat.

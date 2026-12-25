@@ -33,7 +33,8 @@ GSAP/Lenis dependencies were removed.
     existing About, Journey, Skills, Contact, and Footer content was retained and restyled
     in the same editorial language.
   - Content rules remain in place: newest-first Journey with `<time datetime="YYYY-MM">`,
-    derived Skills, and intentional "Placeholder / To be added" email and LinkedIn cards.
+    derived Skills, and direct GitHub, email, and LinkedIn contact links. Availability now
+    reads "Open to work".
   - Removed `src/scripts/motion.ts` and `src/styles/backdrop.css`; `package.json` and
     `package-lock.json` no longer include `gsap` or `lenis`.
 - **Fonts**: existing self-hosted subset woff2 files and OFL licenses remain; `fonts.css`
@@ -56,9 +57,6 @@ GSAP/Lenis dependencies were removed.
   Chromium at minimum.
 - **Live deployment not yet updated.** The previous moonlit redesign is still what is live;
   the new design has not been committed/pushed or deployed.
-- **Email and LinkedIn details not supplied.** Both contact cards intentionally show
-  "Placeholder / To be added" with hints. Replace them in `src/data/site.ts` /
-  `Contact.astro` once the owner provides the real address and profile URL.
 - **Skills list has no separate owner-supplied inventory.** The five groups are derived
   from the supplied projects, roles, and education. If the owner wants a specific skills
   list, add only those facts.
