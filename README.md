@@ -1,23 +1,22 @@
 # Taturag Portfolio
 
-A static one-page portfolio for **Tanvin Adnan Turag**, set beneath a moonlit Japanese
-night. Built with Astro and deployed to GitHub Pages at [taturag.me](https://taturag.me).
+A static one-page portfolio for **Tanvin Adnan Turag**, set against a Japanese sea shrine.
+Built with Astro and deployed to GitHub Pages at [taturag.me](https://taturag.me).
 
 ## Highlights
 
-- One-page flow: **Hero → Projects → About → Journey → Skills → Contact → Footer**.
-- Small Japanese subtitle in each content section: 作品, 自己紹介, 経歴, 技術, 連絡先.
-- Luminous moonlit backdrop built with CSS and inline SVG: a brightened indigo-to-lavender
-  night gradient, layered soft clouds, calm water with a moon reflection and fine shimmer,
-  and an original layered crystal-art moon that shatters into 24 organic shards across
-  three depth layers. A torii silhouette sits in the hero only.
-- One canvas draws twinkling stars, floating motes, sparse soft feathers (curved quill,
-  fine barbs, gentle rocking fall), and occasional shooting stars.
-- Motion with GSAP, ScrollTrigger, and Lenis: scroll-scrubbed moon shatter that reverses
-  perfectly, gentle shard float and glowing seams once apart, and scroll/mouse parallax.
-  Reduced motion keeps the moon whole and the scene still.
-- Calm, generous spacing, crisp glass panels for readable copy over the scene, and a hero
-  name kept clear of the moon.
+- One-page flow: **Hero → Selected work → About → Journey → Skills → Contact → Footer**.
+- Approved sea-shrine design from `design/taturag-sea-shrine.html`: ink `#060b15`
+  background, warm `#f4efe6` text, `#e9a178` accent, hairline rules, Shippori Mincho
+  headings, and editorial project rows.
+- One fixed `<canvas>` renders the approved WebGL shader scene: day/night cycle with colour
+  keyframes, sun and moon paths, mountain haze, rippling sea reflections, shooting stars,
+  and a torii gate in calm water.
+- Time-of-day pill (Dawn, Day, Dusk, Night, Auto) fixed at the lower right and centred on
+  small screens.
+- Scene pauses when the tab is hidden or the canvas is fully covered, then resumes.
+  Reduced motion draws a still frame that still updates when a time button is pressed.
+- CSS gradient fallback when WebGL is unavailable or JavaScript is off.
 - Strict TypeScript, plain CSS (no UI kit or CSS framework), self-hosted subset fonts.
 - Clearly marked placeholders for email and LinkedIn until real details are supplied.
 - Responsive down to 320px with keyboard skip link and visible focus styles.
@@ -36,9 +35,11 @@ night. Built with Astro and deployed to GitHub Pages at [taturag.me](https://tat
 
 All facts live in `src/data/site.ts`:
 
-- **Hero:** Tanvin Adnan Turag, Backend developer, Dhaka, open to remote work.
-- **Projects:** DualKey (Python/Flask payment authorization prototype,
-  `github.com/Calius17/Dualkey`) and PayGuard (payment ledger, in progress).
+- **Hero:** Tanvin Adnan Turag, Backend developer, Dhaka, open to remote work; approved
+  rotating hero roles (Full Stack Developer, AI Engineer, Backend Developer).
+- **Projects:** EWU AI Assistant (answers university questions in Bengali, Banglish, and
+  English; React, TypeScript, Gemini API), DualKey (payment authorization prototype,
+  `github.com/Calius17/Dualkey`), and PayGuard (payment ledger, in progress).
 - **About:** CSE at East West University; Software Engineering major, AI minor; expected
   Sep 2027; studying for JLPT N3.
 - **Journey:** four roles, newest first, each with month/year dates.
@@ -46,8 +47,8 @@ All facts live in `src/data/site.ts`:
 - **Contact:** GitHub profile link, plus email and LinkedIn placeholders marked
   "Placeholder / To be added".
 
-Only owner-supplied facts belong here. See `AGENTS.md` for content rules and the
-font-subsetting caveat.
+Only owner-supplied facts belong here. See `AGENTS.md` for content rules, the design source
+of truth, and the font-subsetting caveat.
 
 ## Deployment
 
@@ -63,15 +64,16 @@ for `taturag.me` pointing to GitHub Pages.
 ```
 src/data/site.ts          facts, projects, milestones, skills, placeholders
 src/components/           Backdrop + Hero, Projects, About, Journey, Skills, Contact, Footer
-src/scripts/motion.ts     GSAP + ScrollTrigger + Lenis, moon shards, parallax, particle canvas
+src/scripts/scene.ts      WebGL sea-shrine shader, time controls, pause/resume
 src/layouts/              HTML shell, meta, font preloads, skip link
 src/pages/index.astro     page composition
-src/styles/               plain CSS, tokens, backdrop scene, sections, responsive rules
+src/styles/               plain CSS, design tokens, scene, sections, responsive rules
+design/                   approved sea-shrine design source of truth
 public/                   CNAME, favicon, subset fonts + OFL licenses
 ```
 
 ## Fonts
 
-Shippori Mincho (500/600) and Zen Kaku Gothic New (400/500/700) are self-hosted as subset
-woff2 files under `public/fonts/` with their SIL Open Font License texts. New Japanese copy
-may require regenerating the subsets (see `AGENTS.md`).
+Shippori Mincho and Zen Kaku Gothic New are self-hosted as subset woff2 files under
+`public/fonts/` with their SIL Open Font License texts. New Japanese copy may require
+regenerating the subsets (see `AGENTS.md`).

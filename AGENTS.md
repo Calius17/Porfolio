@@ -5,11 +5,13 @@ Guidance for anyone (human or agent) working on this repository.
 ## Project
 
 Static Astro portfolio for Tanvin Adnan Turag ("Taturag"), deployed to GitHub Pages at
-`https://taturag.me`. The visual direction is a luminous moonlit Japanese night: a deep
-indigo sky brightening through periwinkle into a soft lavender-white horizon glow, an
-original stylised crystal-art moon with layered bloom, soft layered clouds, calm water
-with fine shimmer, a torii silhouette in the hero only, sparse soft drifting feathers,
-crisp glass panels, and quiet restraint.
+`https://taturag.me`. The visual design is a Japanese sea shrine: a torii gate standing in a
+calm sea, mountain haze, rippling reflections, a day/night cycle, and an editorial project
+list.
+
+Match design/sea-shrine.html exactly. The approved design is committed at
+`design/taturag-sea-shrine.html`; treat it as the source of truth for layout, typography,
+colour, spacing, the time controls, and the WebGL scene.
 
 ## Workflow rules
 
@@ -26,10 +28,13 @@ crisp glass panels, and quiet restraint.
 - **Only publish facts the owner explicitly provides.** Do not invent projects, biographies,
   job titles, organisations, clients, testimonials, metrics, contact addresses, or social
   links.
-- Current facts in `src/data/site.ts` come from the owner's brief:
-  - Role, location, availability: Backend developer, Dhaka, open to remote work.
-  - Projects: DualKey (Python/Flask payment authorization prototype,
-    `github.com/Calius17/Dualkey`) and PayGuard (payment ledger, in progress).
+- Current facts in `src/data/site.ts` come from the owner's brief and the approved design:
+  - Role, location, availability: Backend developer, Dhaka, open to remote work. The
+    approved design's rotating hero roles are `Full Stack Developer`, `AI Engineer`, and
+    `Backend Developer`.
+  - Projects: EWU AI Assistant (answers university questions in Bengali, Banglish, and
+    English; React, TypeScript, Gemini API), DualKey (Python/Flask payment authorization
+    prototype, `github.com/Calius17/Dualkey`), and PayGuard (payment ledger, in progress).
   - About: CSE at East West University; Software Engineering major, AI minor; expected
     Sep 2027; studying for JLPT N3.
   - Journey (newest first): four roles with organisations and exact month/year ranges.
@@ -50,13 +55,12 @@ crisp glass panels, and quiet restraint.
 - Astro static output, strict TypeScript (`astro/tsconfigs/strictest`).
 - Plain CSS only, split into files under `src/styles/` and imported in order by
   `src/styles/global.css`. **No UI kits, Tailwind, CSS-in-JS, or component libraries.**
-- **Motion is allowed:** GSAP, ScrollTrigger, and Lenis are approved for the fixed
-  moonlit backdrop, the shattering moon, and scroll/mouse parallax. All backdrop
-  particles (twinkling stars, floating motes, soft falling feathers, occasional shooting
-  stars) are drawn on one `<canvas>` with one animation loop. Keep runtime scripts
-  focused on the backdrop; content must stay fully visible and readable without
-  JavaScript. CSS animations/keyframes are allowed for ambient loops such as cloud
-  drift, water shimmer, and mist.
+- The scene is one `<canvas>` rendering a single WebGL shader ported verbatim from the
+  approved design, driven by `src/scripts/scene.ts`. Do not rewrite, simplify, or restyle
+  the fragment shader, colour keyframes, sun and moon paths, shooting stars, or torii
+  values.
+- Keep runtime work focused on the scene and time controls; content must stay fully visible
+  and readable without JavaScript.
 - No React/Vue/Svelte integrations and no font packages. Fonts are self-hosted static
   assets in `public/fonts/`.
 
@@ -67,27 +71,25 @@ src/
   data/site.ts            factual content, typed projects, milestones, skills, placeholders
   layouts/BaseLayout.astro  head, meta, font preloads, skip link
   components/
-    Backdrop.astro        fixed background: luminous sky, particle canvas, layered clouds,
-                          crystal-art shattering SVG moon, calm water reflection, scrim
-    Hero.astro            hero copy + hero-only torii silhouette over the backdrop
-    Projects.astro        DualKey + PayGuard cards
+    Backdrop.astro        fixed single-canvas scene, CSS gradient fallback, time controls
+    Hero.astro            navigation, hero copy, rotating role
+    Projects.astro        Selected work editorial rows
     About.astro           education facts + current JLPT N3 study
     Journey.astro         newest-first timeline with dates
     Skills.astro          grouped skills derived from supplied facts
     Contact.astro         GitHub link + clearly marked email/LinkedIn placeholders
-    Footer.astro          wordmark, copyright, meta, back-to-top
+    Footer.astro          copyright, meta, back-to-top
   scripts/
-    motion.ts             GSAP + ScrollTrigger + Lenis, moon shatter, parallax, canvas
+    scene.ts              WebGL shader, time-of-day cycle, pause/resume, reduced motion
   pages/index.astro       page composition in the required order
   styles/
     global.css            import order
     fonts.css             @font-face declarations
-    base.css              tokens, reset, glass primitives, shared labels/buttons/sections
-    backdrop.css          fixed scene layers, sky, clouds, moon shards, water, scrim,
-                          reduced motion
-    hero.css              hero layout, copy, hero-only torii
+    base.css              design tokens, reset, shared editorial rows/typography
+    scene.css             fixed canvas, CSS fallback, time controls
+    hero.css              navigation, hero, rotating role
     projects.css, about.css, journey.css, skills.css, contact.css, footer.css
-    responsive.css        shared section-head/mobile adjustments
+    responsive.css        shared mobile adjustments
 public/
   CNAME                   taturag.me
   favicon.svg
@@ -97,98 +99,68 @@ public/
 
 ## Page composition
 
-`src/pages/index.astro` renders `<Backdrop />` as a fixed aria-hidden scene behind
-`<main>`, which contains in order: `Hero`, `Projects`, `About`, `Journey`, `Skills`,
-`Contact`, followed by `Footer`. Each content section keeps a small Japanese subtitle in
-its eyebrow: `作品` (Projects), `自己紹介` (About), `経歴` (Journey), `技術` (Skills),
-`連絡先` (Contact).
+`src/pages/index.astro` renders `<Backdrop />` as a fixed aria-hidden scene and the time
+controls, then the site content: navigation and hero header, followed by `<main>` with
+`Projects`, `About`, `Journey`, `Skills`, `Contact`, and ending with `Footer`. Projects uses
+the editorial `Selected work` row list from the approved design.
 
 ## Theme tokens
 
-Defined in `src/styles/base.css`:
+Defined in `src/styles/base.css` and taken directly from the approved design:
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--night` | `#0a1038` | page background, top of sky |
-| `--violet` | `#3b4a9e` | glows, panels, mid-sky |
-| `--moon` | `#c0d2ff` | accents, labels |
-| `--frost` | `#f6f4ff` | primary text |
-| `--lavender` | `#e4d4ff` | secondary accent, badges, seals |
+| `--ink` | `#060b15` | page background, sea-night base |
+| `--text` | `#f4efe6` | primary text |
+| `--line` | `#f4efe633` | hairline rules and borders |
+| `--accent` | `#e9a178` | highlights, small labels, focus outlines |
 
-Glass panels use `--panel-bg` (deep translucent indigo), `--panel-border`,
-`--panel-shadow`, and `--glass-blur` (`blur(16px) saturate(1.15)`), with radius
-`--panel-radius` (10px).
-
-Fonts: **Shippori Mincho** (500/600) for display/headings, Japanese subtitles, and seals;
-**Zen Kaku Gothic New** (400/500/700) for body. Declared in `src/styles/fonts.css`.
+Fonts: **Shippori Mincho** for display/headings, the hero role, and Japanese subtitles;
+**Zen Kaku Gothic New** (300/400) for body. Declared in `src/styles/fonts.css`.
 
 ## Visual, motion and accessibility requirements
 
-- **Luminous light:** the sky must read as a bright, glowing night gradient, not a flat
-  dark background: deep indigo at the top through periwinkle to a soft lavender-white glow
-  near the horizon, with moon bloom and a wide halo. Keep text at WCAG AA contrast over
-  the brightened scene using the gentle scrim and crisp dark glass panels on section
-  headers, cards, and the journey timeline so shards, clouds, and water never muddy copy.
-- **Moon artwork:** original stylised anime-fantasy crystal-art moon rendered with layered
-  SVG gradients and painterly shapes (not a photo, spottier craters, or flat circles):
-  pearly white to ice blue, faint iridescent sheen, soft painterly swirls, bright rim
-  light, layered bloom and wide halo.
-- **Moon shatter:** the moon is inline SVG with 24 organic Voronoi shards (14 largest kept
-  on phones ≤640px) carrying deterministic shared-edge jitter that tiles the circle
-  exactly. The shared `#moonBody` artwork is clipped per shard so every piece is cut from
-  the same artwork. Shards form three depth layers (far/mid/near) with different scale,
-  scatter, float, and opacity, plus a translucent crystal sheen and thin sharp glowing
-  edges. A base moon underlay hides hairline seams while whole. Shard drift/rotation/scale
-  is tied directly to scroll position with GSAP ScrollTrigger `scrub` so it reverses
-  perfectly. Once apart, shards get a gentle float and glowing seams, stay faint behind
-  text, and settle back to the exact whole state when scrolled to the top.
-- **Scenery:** no smooth blob hills. Use layered soft clouds (SVG with gradients and blur)
-  and a calm water band at the bottom with a moon reflection column and fine shimmer.
-  The torii silhouette lives inside the hero section only, so it scrolls away with the
-  hero rather than staying fixed.
-- **Feathers:** drawn in our own code on the single canvas as realistic soft feathers —
-  curved rachis and bare quill, fine soft barbs, slender notched vanes (never leaf-like),
-  pale ice-blue/white with a soft glow, several sizes/depths, sparse like the reference,
-  rocking and swaying gently as they fall.
-- **Canvas particles:** stars, motes, feathers, and shooting stars are drawn on one
-  `<canvas>` with one animation loop and fewer particles on phones. Skip bright stars over
-  the moon disc. Pause/avoid work when the tab is hidden.
-- **Calm layout:** keep the hero name clear of the moon (smaller, calmer heading sizes,
-  constrained hero copy width, moon positioned in the top-right), use generous spacing,
-  and crisp glass panels so text stays sharp over the shards. Hero torii sits in the
-  water at the lower right of the hero, clear of copy.
-- **Reduced motion:** honor `prefers-reduced-motion: reduce`. With reduced motion the moon
-  stays whole (shards hidden, base visible), the shatter/float/parallax tweens, Lenis
-  smooth scrolling, canvas particle loop, shooting stars, feathers, CSS cloud drift, and
-  water shimmer/ripple animations are all disabled. Stars may render as a single static
-  frame. Content stays fully visible and readable.
-- Fixed backdrop layers (`Backdrop.astro`) are `aria-hidden`, `pointer-events: none`, and
-  sit behind a scrim so copy stays readable over the scene.
+- **Match the approved sea-shrine design exactly:** ink `#060b15` background, warm text
+  `#f4efe6`, accent `#e9a178`, hairline `#f4efe633`, editorial rows, Shippori Mincho
+  headings, and the time-of-day pill fixed at the lower right (centred at ≤700px).
+- **Scene:** `Backdrop.astro` contains exactly one `<canvas>`. `scene.ts` copies the
+  approved design's WebGL fragment shader, vertex shader, colour keyframes `K`, RGB helper,
+  initial time, sun and moon path formulas, shooting-star shader code, and torii geometry
+  values verbatim. Do not alter the shader or constants.
+- **Time controls:** Dawn (`data-h="6"`), Day (`12`), Dusk (`18.3`), Night (`22`), and Auto
+  (`#auto`) buttons match the design. `Auto` is pressed initially unless reduced motion is
+  active.
+- **Performance:** one canvas and one animation loop. Stop drawing when the browser tab is
+  hidden or the canvas is fully covered by opaque content, and resume automatically when it
+  becomes visible again. Handle `visibilitychange`, intersection, and scroll coverage.
+- **WebGL fallback:** if WebGL is unavailable or shader setup fails, show a CSS gradient
+  behind the content. The page must remain usable and readable with no WebGL and no
+  JavaScript.
+- **Reduced motion:** honor `prefers-reduced-motion: reduce`. Draw a single still frame,
+  keep Auto off, and redraw that still frame when any time button is pressed.
+- Fixed scene layers (`Backdrop.astro`) are `aria-hidden`, `pointer-events: none`, and sit
+  behind the content. Time controls remain accessible and keyboard operable.
 - Prefer `transform` and `opacity` for motion. Content must remain visible without
   JavaScript, and hidden initial motion states must not hide content.
 - Keyboard support: skip link to `#main` is the first focusable element, `:focus-visible`
-  outlines are visible, and `main` has `tabindex="-1"` as the skip target. In-page anchor
-  links (including skip link) keep working with Lenis enabled.
-- External links (`DualKey`, `GitHub`) use `target="_blank"`,
+  outlines are visible (`1px solid var(--accent)`), and `main` has `tabindex="-1"` as the
+  skip target. In-page anchor links keep working with smooth scrolling.
+- External links (`EWU AI Assistant`, `DualKey`, `GitHub`) use `target="_blank"`,
   `rel="noopener noreferrer"`, and accessible labels that mention the new tab.
 - Japanese text carries `lang="ja"`.
-- Section headings follow `h1` (hero) → `h2` (sections) → `h3` (cards/roles). Sections use
+- Section headings follow `h1` (hero) → `h2` (sections) → `h3` (items/roles). Sections use
   `aria-labelledby`.
 
 Responsive notes:
 
-- Backdrop: moon placement/size is driven by `--moon-size`, `--moon-right`, and
-  `--moon-top` on `.backdrop`, which shrink at ≤960px, ≤820px, and ≤420px; the water
-  reflection follows the moon variables. At ≤820px the hero copy moves below the fixed
-  moon, clouds reposition to the moon/horizon edges, and the scrim switches to a vertical
-  gradient. The vertical `作品集`/`月` mark hides at ≤960px. Phones (≤640px) keep fewer
-  moon shards and fewer canvas particles.
-- Hero torii shrinks at ≤820px and ≤420px, staying clear of the footer note.
-- Project cards and About cards stack at ≤760px and ≤860px respectively.
-- Journey timeline becomes single-column at ≤680px with the date above the role.
-- Skills: Backend/Payments/Study go full-width at ≤920px with Web + Operations paired;
-  everything is single-column at ≤620px.
-- Contact cards stack at ≤840px; footer bottom row stacks at ≤640px.
+- Design breakpoint: at ≤700px the editorial rows collapse to `36px 1fr`, the row detail
+  and trailing cell move to column 2, and the time pill centres with tighter button
+  padding.
+- Navigation, header, and sections use the design's `7vw` inline padding; the header is at
+  least `88vh` tall with `9vh` top padding; sections use `170px 150px` block padding and
+  the transparent-to-ink gradient over the first `140px`.
+- Footer bottom row stacks cleanly on narrow screens; project/contact rows keep their
+  `aria-labelledby` and external link labels.
 - Test at 320px and wider for horizontal overflow before finishing.
 
 ## Font subsets — caveat
@@ -196,11 +168,11 @@ Responsive notes:
 The woff2 files in `public/fonts/` are **hand-subsetted** (generated with `fontTools` /
 `pyftsubset` from the Google Fonts OFL originals) to the glyphs the site currently uses:
 printable ASCII, punctuation, the kana already present, and the Japanese characters needed
-by the current copy, including `自己紹介経歴技術連絡先` and the hero/decoration glyphs
-(`作品集月夜` etc.). If you add new Japanese text or special glyphs, either regenerate the
-subsets from the original OFL fonts (Google Fonts: Shippori Mincho, Zen Kaku Gothic New)
-or replace the files. Keep the OFL license files alongside them and re-verify all five
-weights contain the new glyphs.
+by the current copy, including `自己紹介経歴技術連絡先` and other decoration glyphs. If you
+add new Japanese text or special glyphs, either regenerate the subsets from the original
+OFL fonts (Google Fonts: Shippori Mincho, Zen Kaku Gothic New) or replace the files. Keep
+the OFL license files alongside them and re-verify all declared weights contain the new
+glyphs.
 
 ## Deployment
 
@@ -224,6 +196,6 @@ npm run preview   # preview dist/
 
 ## Known advisories
 
-`npm audit` reports 5 advisories (3 moderate, 2 high) in transitive Astro tooling
-(`svgo`, `css-select`, `css-what`, `domutils`). The only automated remediation offered is a
-breaking downgrade to Astro 5.15.9; do not run `npm audit fix --force` without reviewing it.
+`npm audit` reports advisories in transitive Astro tooling (`svgo`, `css-select`,
+`css-what`, `domutils`). Do not run `npm audit fix --force` without reviewing the breaking
+downgrade it proposes.

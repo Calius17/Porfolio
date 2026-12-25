@@ -3,32 +3,15 @@ import { skillGroups } from "../data/site";
 ---
 
 <section class="section skills" id="skills" aria-labelledby="skills-title">
-  <div class="shell">
-    <header class="section-head">
-      <div class="section-head__main">
-        <p class="eyebrow">
-          <span class="eyebrow__num" aria-hidden="true">04</span>
-          <span class="eyebrow__line" aria-hidden="true"></span>
-          <span class="eyebrow__ja" lang="ja">技術</span>
-        </p>
-        <h2 class="section-title" id="skills-title">Skills</h2>
-      </div>
-      <p class="section-intro">Tools and areas drawn from the projects, roles, and study listed here.</p>
-    </header>
+  <h2 id="skills-title">Skills</h2>
 
-    <div class="skills-grid">
-      {
-        skillGroups.map((group) => (
-          <article class:list={["skill-group", `skill-group--${group.label.toLowerCase()}`]}>
-            <h3 class="skill-group__label">{group.label}</h3>
-            <ul class="skill-list">
-              {group.items.map((item) => (
-                <li class="skill-list__item">{item}</li>
-              ))}
-            </ul>
-          </article>
-        ))
-      }
-    </div>
-  </div>
+  {
+    skillGroups.map((group, index) => (
+      <div class="row">
+        <span>{String(index + 1).padStart(2, "0")}</span>
+        <h3>{group.label}</h3>
+        <div>{group.items.join(" · ")}</div>
+      </div>
+    ))
+  }
 </section>

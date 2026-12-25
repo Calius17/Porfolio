@@ -1,0 +1,70 @@
+/* Fixed WebGL sea-shrine scene, CSS fallback and time controls */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  background: var(--ink);
+}
+
+.backdrop__fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 40% at 50% 43%, rgba(255, 210, 166, 0.72), transparent 70%),
+    linear-gradient(
+      180deg,
+      #232a56 0%,
+      #e5785a 40%,
+      #1a1b36 52%,
+      #071428 76%,
+      #060b15 100%
+    );
+}
+
+.backdrop > canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.backdrop[data-scene="fallback"] .backdrop__canvas {
+  display: none;
+}
+
+.time {
+  position: fixed;
+  right: 5vw;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  display: flex;
+  gap: 4px;
+  background: #060b1599;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 4px;
+}
+
+@media (max-width: 700px) {
+  .time {
+    right: 50%;
+    translate: 50%;
+    white-space: nowrap;
+  }
+
+  .time button {
+    padding: 7px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

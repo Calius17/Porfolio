@@ -5,24 +5,9 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="shell">
-    <p class="site-footer__wordmark" aria-hidden="true">{site.shortName}</p>
-
-    <div class="site-footer__bottom">
-      <p>© {year} {site.name}</p>
-      <p class="site-footer__meta">{site.location} · {site.availability}</p>
-      <a class="to-top" href="#top">
-        <span>Back to top</span>
-        <svg viewBox="0 0 14 14" aria-hidden="true">
-          <path
-            d="M7 12V2M2.8 6.2 7 2l4.2 4.2"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.35"
-            stroke-linecap="round"
-            stroke-linejoin="round"></path>
-        </svg>
-      </a>
-    </div>
+  <div class="site-footer__bottom">
+    <p>© {year} {site.name}</p>
+    <p>{site.location} · {site.availability}</p>
+    <a href="#top">Back to top ↑</a>
   </div>
 </footer>

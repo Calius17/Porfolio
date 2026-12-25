@@ -1,4 +1,12 @@
-/* Self-hosted subsets — SIL Open Font License, see /fonts */
+/* Self-hosted subsets - SIL Open Font License, see /fonts */
+
+@font-face {
+  font-family: "Shippori Mincho";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/shippori-mincho-500.woff2") format("woff2");
+}
 
 @font-face {
   font-family: "Shippori Mincho";
@@ -14,6 +22,14 @@
   font-weight: 600;
   font-display: swap;
   src: url("/fonts/shippori-mincho-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/zen-kaku-gothic-new-400.woff2") format("woff2");
 }
 
 @font-face {

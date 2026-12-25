@@ -1,48 +1,7 @@
-/* Shared layout adjustments */
+/* Shared responsive adjustments */
 
-@media (max-width: 960px) {
-  .section-head {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.3rem;
-    align-items: start;
-  }
-
-  .section-intro {
-    justify-self: start;
-    max-width: 34rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .section {
-    padding-block: clamp(4.5rem, 15vw, 6.5rem);
-  }
-
-  .section-head {
-    margin-bottom: 2.4rem;
-    padding: 1.35rem 1.35rem 1.45rem;
-  }
-
-  .section-title {
-    font-size: clamp(2rem, 9.5vw, 3rem);
-  }
-
-  .eyebrow {
-    gap: 0.6rem;
-    letter-spacing: 0.16em;
-  }
-
-  .eyebrow__line {
-    width: 1.8rem;
-  }
-
-  .eyebrow__ja {
-    font-size: 0.94rem;
-  }
-
-  .section-intro {
-    padding-left: 0;
-    border-left: 0;
-    font-size: 0.92rem;
+@media (max-width: 700px) {
+  section {
+    padding-block: 130px 110px;
   }
 }

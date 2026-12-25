@@ -3,46 +3,23 @@ import { about } from "../data/site";
 ---
 
 <section class="section about" id="about" aria-labelledby="about-title">
-  <div class="shell">
-    <header class="section-head">
-      <div class="section-head__main">
-        <p class="eyebrow">
-          <span class="eyebrow__num" aria-hidden="true">02</span>
-          <span class="eyebrow__line" aria-hidden="true"></span>
-          <span class="eyebrow__ja" lang="ja">自己紹介</span>
-        </p>
-        <h2 class="section-title" id="about-title">About</h2>
-      </div>
-      <p class="section-intro">Education and current study.</p>
-    </header>
+  <h2 id="about-title">About</h2>
 
-    <div class="about-grid">
-      <article class="about-card about-card--education" aria-labelledby="about-education-title">
-        <p class="card-label">Education</p>
-        <h3 class="about-card__lead" id="about-education-title">{about.school}</h3>
+  <div class="row">
+    <span>01</span>
+    <h3>{about.school}</h3>
+    <div>
+      Major · {about.major}
+      <small>Minor · {about.minor}</small>
+    </div>
+  </div>
 
-        <dl class="about-facts">
-          <div>
-            <dt>Major</dt>
-            <dd>{about.major}</dd>
-          </div>
-          <div>
-            <dt>Minor</dt>
-            <dd>{about.minor}</dd>
-          </div>
-          <div>
-            <dt>Expected</dt>
-            <dd>{about.expected}</dd>
-          </div>
-        </dl>
-      </article>
-
-      <article class="about-card about-card--current" aria-labelledby="about-current-title">
-        <p class="card-label">Currently</p>
-        <h3 class="about-card__lead" id="about-current-title">
-          Studying for <em>JLPT N3</em>
-        </h3>
-      </article>
+  <div class="row">
+    <span>02</span>
+    <h3>Currently</h3>
+    <div>
+      Studying for JLPT N3
+      <small>Expected {about.expected}</small>
     </div>
   </div>
 </section>

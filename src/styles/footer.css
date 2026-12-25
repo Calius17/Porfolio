@@ -2,47 +2,8 @@
 
 .site-footer {
   position: relative;
-  padding: clamp(3.5rem, 8vw, 6rem) 0 clamp(1.5rem, 3vw, 2.2rem);
-  overflow: clip;
-}
-
-.site-footer::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: min(calc(100% - (var(--gutter) * 2)), var(--shell-max));
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    rgba(206, 222, 255, 0) 0%,
-    rgba(206, 222, 255, 0.22) 16%,
-    rgba(206, 222, 255, 0.22) 84%,
-    rgba(206, 222, 255, 0) 100%
-  );
-  transform: translateX(-50%);
-}
-
-.site-footer__wordmark {
-  overflow: hidden;
-  font-family: var(--font-display);
-  font-size: clamp(3.6rem, 15.5vw, 14rem);
-  font-weight: 600;
-  line-height: 0.86;
-  letter-spacing: -0.05em;
-  white-space: nowrap;
-  color: transparent;
-  background: linear-gradient(
-    180deg,
-    rgba(250, 248, 255, 0.96) 0%,
-    rgba(204, 218, 255, 0.8) 46%,
-    rgba(120, 138, 214, 0.42) 82%,
-    rgba(60, 78, 160, 0.14) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  user-select: none;
-  pointer-events: none;
+  padding: 120px 7vw 34px;
+  background: linear-gradient(transparent, #060b15f2 140px);
 }
 
 .site-footer__bottom {
@@ -51,37 +12,16 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.7rem 2rem;
-  margin-top: clamp(1.5rem, 3vw, 2.2rem);
-  padding-top: 1.35rem;
-  border-top: 1px solid rgba(206, 222, 255, 0.16);
-  font-size: 0.68rem;
-  font-weight: 500;
-  line-height: 1.7;
-  letter-spacing: 0.13em;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(246, 244, 255, 0.86);
-  text-shadow: 0 1px 14px rgba(5, 9, 32, 0.6);
+  color: var(--text);
 }
 
-.site-footer__meta {
-  color: rgba(214, 226, 255, 0.92);
-}
-
-.to-top {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.2rem 0;
-  color: var(--moon);
-}
-
-.to-top:hover {
-  color: var(--frost);
-}
-
-.to-top svg {
-  width: 0.8rem;
-  height: 0.8rem;
+.site-footer__bottom a:hover {
+  color: var(--accent);
 }
 
 @media (max-width: 640px) {
@@ -89,9 +29,5 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 0.45rem;
-  }
-
-  .site-footer__wordmark {
-    font-size: clamp(3.4rem, 16vw, 5.4rem);
   }
 }

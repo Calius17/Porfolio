@@ -29,6 +29,7 @@ export const site = {
   name: "Tanvin Adnan Turag",
   shortName: "Taturag",
   role: "Backend developer",
+  roles: ["Full Stack Developer", "AI Engineer", "Backend Developer"],
   location: "Dhaka",
   availability: "Open to remote work",
   github: "https://github.com/Calius17",
@@ -45,8 +46,15 @@ export const about = {
 
 export const projects: readonly Project[] = [
   {
+    title: "EWU AI Assistant",
+    summary: "Answers university questions in Bengali, Banglish and English.",
+    stack: ["React", "TypeScript", "Gemini API"],
+    href: "https://github.com/Calius17/ewu-ai-assistant",
+    linkLabel: "github.com/Calius17/ewu-ai-assistant",
+  },
+  {
     title: "DualKey",
-    summary: "Python/Flask payment authorization prototype.",
+    summary: "Payment authorization prototype.",
     stack: ["Python", "Flask"],
     href: "https://github.com/Calius17/Dualkey",
     linkLabel: "github.com/Calius17/Dualkey",

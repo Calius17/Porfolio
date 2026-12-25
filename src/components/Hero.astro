@@ -1,105 +1,53 @@
 ---
 import { site } from "../data/site";
 
-const [firstName = site.name, ...restName] = site.name.split(" ");
-const remainingName = restName.join(" ");
+const nameParts = site.name.split(" ");
+const lastWord = nameParts.pop() ?? "";
+const leadingNames = nameParts.join(" ");
+const initialRole = site.roles[0] ?? site.role;
 ---
 
-<section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="hero__inner shell">
-    <div class="hero__copy">
-      <p class="hero__role">{site.role}</p>
-
-      <h1 class="hero__title" id="hero-title" aria-label={site.name}>
-        <span class="hero__line">{firstName}</span>{" "}
-        <span class="hero__line hero__line--indent">{remainingName}</span>
-      </h1>
-
-      <p class="hero__meta">
-        <span class="hero__meta-item">
-          <svg class="hero__pin" viewBox="0 0 16 16" aria-hidden="true">
-            <path
-              d="M8 14.2c2.7-3.1 4.4-5.5 4.4-8A4.4 4.4 0 0 0 3.6 6.2c0 2.5 1.7 4.9 4.4 8Z"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.25"
-              stroke-linejoin="round"></path>
-            <circle cx="8" cy="6.2" r="1.45" fill="none" stroke="currentColor" stroke-width="1.25"></circle>
-          </svg>
-          <span>{site.location}</span>
-        </span>
-        <span class="hero__meta-sep" aria-hidden="true"></span>
-        <span class="hero__meta-item">
-          <span class="hero__dot" aria-hidden="true"></span>
-          <span>{site.availability}</span>
-        </span>
-      </p>
-
-      <div class="hero__actions">
-        <a class="button button--primary" href="#projects">
-          <span>See my projects</span>
-          <svg viewBox="0 0 14 14" aria-hidden="true">
-            <path
-              d="M7 2v10M3 8l4 4 4-4"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.4"
-              stroke-linecap="round"
-              stroke-linejoin="round"></path>
-          </svg>
-        </a>
-      </div>
-    </div>
-
-    <aside class="hero__aside" aria-hidden="true">
-      <div class="hero__vertical">
-        <span class="hero__vertical-text" lang="ja">作品集</span>
-        <span class="hero__seal" lang="ja">月</span>
-      </div>
-    </aside>
+<nav aria-label="Primary">
+  <span>T · A · T</span>
+  <div>
+    <a href="#work">Work</a>
+    <a
+      href={site.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`GitHub — ${site.githubLabel} (opens in a new tab)`}
+    >
+      GitHub
+    </a>
   </div>
+</nav>
 
-  <div class="hero__footer shell">
-    <p class="hero__note">
-      <span lang="ja">月夜</span>
-      <span aria-hidden="true">—</span>
-      <span>Moonlit night</span>
-    </p>
-  </div>
+<header class="hero" id="top">
+  <p class="eye">{site.location} · {site.availability}</p>
+  <h1>{leadingNames}{lastWord && <><br />{lastWord}</>}</h1>
+  <p id="role">{initialRole}</p>
+</header>
 
-  <div class="hero__torii" aria-hidden="true">
-    <svg class="hero__torii-svg" viewBox="0 0 260 320" focusable="false">
-      <defs>
-        <g id="toriiSilhouette">
-          <path d="M12 50 C60 36 98 31 130 31 C162 31 200 36 248 50 L250 64 C204 52 164 47 130 47 C96 47 56 52 10 64 Z"></path>
-          <path d="M38 78 C76 72 102 70 130 70 C158 70 184 72 222 78 L219 91 C182 85 157 83 130 83 C103 83 78 85 41 91 Z"></path>
-          <path d="M121 47 H139 V79 H121 Z"></path>
-          <path d="M115 84 H145 V108 H115 Z"></path>
-          <path d="M64 57 L81 57 L78 204 L56 204 Z"></path>
-          <path d="M179 57 L196 57 L204 204 L182 204 Z"></path>
-          <path d="M48 193 H86 V204 H48 Z"></path>
-          <path d="M174 193 H212 V204 H174 Z"></path>
-        </g>
-        <linearGradient id="toriiFadeGrad" x1="0" y1="204" x2="0" y2="320" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"></stop>
-          <stop offset="0.4" stop-color="#ffffff" stop-opacity="0.35"></stop>
-          <stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop>
-        </linearGradient>
-        <mask id="toriiReflectMask" maskUnits="userSpaceOnUse" x="0" y="204" width="260" height="116">
-          <rect x="0" y="204" width="260" height="116" fill="url(#toriiFadeGrad)"></rect>
-        </mask>
-      </defs>
-      <use href="#toriiSilhouette" fill="#070b28"></use>
-      <path
-        d="M12 50 C60 36 98 31 130 31 C162 31 200 36 248 50"
-        fill="none"
-        stroke="rgba(228, 238, 255, 0.32)"
-        stroke-width="1.4"
-      ></path>
-      <g mask="url(#toriiReflectMask)" opacity="0.42">
-        <use href="#toriiSilhouette" transform="translate(0 408) scale(1 -1)" fill="#070b28"></use>
-      </g>
-      <path d="M30 206 H230" stroke="rgba(228, 238, 255, 0.24)" stroke-width="1"></path>
-    </svg>
-  </div>
-</section>
+<script>
+  import { site } from "../data/site";
+
+  const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const roles = site.roles;
+  const el = document.querySelector<HTMLElement>("#role");
+
+  if (el) {
+    let r = 0;
+    if (still) {
+      el.textContent = roles.join(" · ");
+    } else {
+      setInterval(() => {
+        el.className = "off";
+        setTimeout(() => {
+          r = (r + 1) % roles.length;
+          el.textContent = roles[r] ?? roles[0] ?? "";
+          el.className = "";
+        }, 800);
+      }, 3600);
+    }
+  }
+</script>

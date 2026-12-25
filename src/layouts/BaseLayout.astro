@@ -15,12 +15,12 @@ const canonical = new URL(Astro.url.pathname, site);
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#121338" />
+    <meta name="theme-color" content="#060b15" />
     <meta name="color-scheme" content="dark" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Taturag" />
@@ -36,7 +36,7 @@ const canonical = new URL(Astro.url.pathname, site);
     />
     <link
       rel="preload"
-      href="/fonts/shippori-mincho-600.woff2"
+      href="/fonts/shippori-mincho-500.woff2"
       as="font"
       type="font/woff2"
       crossorigin
