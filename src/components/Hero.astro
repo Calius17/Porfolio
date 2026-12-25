@@ -5,12 +5,15 @@ const nameParts = site.name.split(" ");
 const lastWord = nameParts.pop() ?? "";
 const leadingNames = nameParts.join(" ");
 const initialRole = site.roles[0] ?? site.role;
+const allRoles = site.roles.join(" · ");
 ---
 
 <nav aria-label="Primary">
   <span>T · A · T</span>
   <div>
     <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
     <a
       href={site.github}
       target="_blank"
@@ -25,7 +28,7 @@ const initialRole = site.roles[0] ?? site.role;
 <header class="hero" id="top">
   <p class="eye">{site.location} · {site.availability}</p>
   <h1>{leadingNames}{lastWord && <><br />{lastWord}</>}</h1>
-  <p id="role">{initialRole}</p>
+  <p id="role"><span class="role__all">{allRoles}</span><span class="role__current" aria-hidden="true">{initialRole}</span></p>
 </header>
 
 <script>
@@ -34,20 +37,17 @@ const initialRole = site.roles[0] ?? site.role;
   const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const roles = site.roles;
   const el = document.querySelector<HTMLElement>("#role");
+  const current = document.querySelector<HTMLElement>(".role__current");
 
-  if (el) {
+  if (el && current && !still) {
     let r = 0;
-    if (still) {
-      el.textContent = roles.join(" · ");
-    } else {
-      setInterval(() => {
-        el.className = "off";
-        setTimeout(() => {
-          r = (r + 1) % roles.length;
-          el.textContent = roles[r] ?? roles[0] ?? "";
-          el.className = "";
-        }, 800);
-      }, 3600);
-    }
+    setInterval(() => {
+      el.className = "off";
+      setTimeout(() => {
+        r = (r + 1) % roles.length;
+        current.textContent = roles[r] ?? roles[0] ?? "";
+        el.className = "";
+      }, 800);
+    }, 3600);
   }
 </script>

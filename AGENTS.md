@@ -9,7 +9,7 @@ Static Astro portfolio for Tanvin Adnan Turag ("Taturag"), deployed to GitHub Pa
 calm sea, mountain haze, rippling reflections, a day/night cycle, and an editorial project
 list.
 
-Match design/sea-shrine.html exactly. The approved design is committed at
+Match `design/taturag-sea-shrine.html` exactly. The approved design is committed at
 `design/taturag-sea-shrine.html`; treat it as the source of truth for layout, typography,
 colour, spacing, the time controls, and the WebGL scene.
 
@@ -29,14 +29,14 @@ colour, spacing, the time controls, and the WebGL scene.
   job titles, organisations, clients, testimonials, metrics, contact addresses, or social
   links.
 - Current facts in `src/data/site.ts` come from the owner's brief and the approved design:
-  - Role, location, availability: Backend developer, Dhaka, open to work. The approved
-    design's rotating hero roles are `Full Stack Developer`, `AI Engineer`, and
-    `Backend Developer`.
+  - Role, location, availability: Backend Engineer, Dhaka, open to work. The rotating
+    hero roles are `Full Stack Engineer`, `AI Engineer`, and `Backend Engineer` (these
+    replace the role labels in the design file).
   - Projects: EWU AI Assistant (answers university questions in Bengali, Banglish, and
     English; React, TypeScript, Gemini API), DualKey (Python/Flask payment authorization
     prototype, `github.com/Calius17/Dualkey`), and PayGuard (payment ledger, in progress).
-  - About: CSE at East West University; Software Engineering major, AI minor; expected
-    Sep 2027; studying for JLPT N3.
+  - About: BSc. in Computer Science & Engineering at East West University; Software
+    Engineering major, AI minor; expected graduation Sep 2027; studying for JLPT N3.
   - Journey (newest first): four roles with organisations and exact month/year ranges.
   - Contact: `github.com/Calius17`, `turag17@gmail.com`, and
     `https://www.linkedin.com/in/taturag/`.
@@ -113,7 +113,8 @@ Defined in `src/styles/base.css` and taken directly from the approved design:
 | `--accent` | `#e9a178` | highlights, small labels, focus outlines |
 
 Fonts: **Shippori Mincho** for display/headings, the hero role, and Japanese subtitles;
-**Zen Kaku Gothic New** (300/400) for body. Declared in `src/styles/fonts.css`.
+**Zen Kaku Gothic New** (300/400) for body. Declared in `src/styles/fonts.css` and
+self-hosted from `public/fonts/`.
 
 ## Visual, motion and accessibility requirements
 
@@ -127,6 +128,16 @@ Fonts: **Shippori Mincho** for display/headings, the hero role, and Japanese sub
 - **Time controls:** Dawn (`data-h="6"`), Day (`12`), Dusk (`18.3`), Night (`22`), and Auto
   (`#auto`) buttons match the design. `Auto` is pressed initially unless reduced motion is
   active.
+- **Navigation and hero:** `T · A · T`, Work, About, Contact, and GitHub
+  (`https://github.com/Calius17`) match the design's spacing on wide screens, tightening
+  tracking and gaps at ≤480px and ≤360px so the nav fits at 360px and 320px without
+  overflow. The eyebrow reads `Dhaka · Open to work`. The name is `Tanvin Adnan
+  Turag`, and the role rotates through `Full Stack Engineer`, `AI Engineer`, and
+  `Backend Engineer`. All three roles are present once for screen readers; with reduced
+  motion they are shown together in one line of text and the visual rotation is off.
+  Fonts and weights match the design: Zen Kaku Gothic New 300 body/labels and Shippori
+  Mincho 400 display/role, with the time pill following the same styling and ≤700px
+  centred phone layout.
 - **Performance:** one canvas and one animation loop. Stop drawing when the browser tab is
   hidden or the canvas is fully covered by opaque content, and resume automatically when it
   becomes visible again. Handle `visibilitychange`, intersection, and scroll coverage.
@@ -164,13 +175,15 @@ Responsive notes:
 ## Font subsets — caveat
 
 The woff2 files in `public/fonts/` are **hand-subsetted** (generated with `fontTools` /
-`pyftsubset` from the Google Fonts OFL originals) to the glyphs the site currently uses:
-printable ASCII, punctuation, the kana already present, and the Japanese characters needed
-by the current copy, including `自己紹介経歴技術連絡先` and other decoration glyphs. If you
-add new Japanese text or special glyphs, either regenerate the subsets from the original
-OFL fonts (Google Fonts: Shippori Mincho, Zen Kaku Gothic New) or replace the files. Keep
-the OFL license files alongside them and re-verify all declared weights contain the new
-glyphs.
+`pyftsubset` from the Google Fonts OFL originals). The files carry the real design weights:
+Shippori Mincho 400/500/600 and Zen Kaku Gothic New 300/400/500/700. Each subset covers
+printable ASCII, punctuation, the arrows present in the source fonts (`↑`, `←`, `→`, `↓`),
+the kana already present, and the Japanese decoration characters needed by the current
+copy, including `自己紹介経歴技術連絡先`. `↗` is not present in either upstream font and
+falls back to a system symbol font. If you add new Japanese text or special glyphs, either
+regenerate the subsets from the original OFL fonts (Google Fonts: Shippori Mincho, Zen Kaku
+Gothic New) or replace the files. Keep the OFL license files alongside them and re-verify
+all declared weights contain the new glyphs.
 
 ## Deployment
 

@@ -35,13 +35,14 @@ Built with Astro and deployed to GitHub Pages at [taturag.me](https://taturag.me
 
 All facts live in `src/data/site.ts`:
 
-- **Hero:** Tanvin Adnan Turag, Backend developer, Dhaka, open to work; approved rotating
-  hero roles (Full Stack Developer, AI Engineer, Backend Developer).
+- **Hero:** Tanvin Adnan Turag, Backend Engineer, Dhaka, open to work; rotating
+  hero roles (Full Stack Engineer, AI Engineer, Backend Engineer).
+- Navigation: T · A · T, Work, About, Contact, GitHub (`https://github.com/Calius17`).
 - **Projects:** EWU AI Assistant (answers university questions in Bengali, Banglish, and
   English; React, TypeScript, Gemini API), DualKey (payment authorization prototype,
   `github.com/Calius17/Dualkey`), and PayGuard (payment ledger, in progress).
-- **About:** CSE at East West University; Software Engineering major, AI minor; expected
-  Sep 2027; studying for JLPT N3.
+- **About:** BSc. in Computer Science & Engineering at East West University; Software
+  Engineering major, AI minor; expected graduation Sep 2027; studying for JLPT N3.
 - **Journey:** four roles, newest first, each with month/year dates.
 - **Skills:** grouped strictly from the supplied facts (no proficiency ratings or extra tools).
 - **Contact:** GitHub (`github.com/Calius17`), email (`turag17@gmail.com`), and LinkedIn

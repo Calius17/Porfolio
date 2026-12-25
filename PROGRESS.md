@@ -28,17 +28,23 @@ GSAP/Lenis dependencies were removed.
   - Tokens and layout match the design: `#060b15` ink, `#f4efe6` text, `#f4efe633` lines,
     `#e9a178` accent, `7vw` inline padding, `88vh` hero, editorial rows with the `700px`
     breakpoint, Shippori Mincho headings, and the fixed time pill.
-  - Navigation (`T · A · T`, Work, GitHub), hero copy, and Selected work rows match the
-    approved design. EWU AI Assistant from the design was added to `src/data/site.ts`;
-    existing About, Journey, Skills, Contact, and Footer content was retained and restyled
-    in the same editorial language.
+  - Navigation (`T · A · T`, Work, About, Contact, GitHub), hero copy
+    (`Dhaka · Open to work`, name, and reduced-motion/all-role markup), and Selected
+    work rows match the approved design. The rotating role cycles through
+    `Full Stack Engineer`, `AI Engineer`, and `Backend Engineer`; all three are available to
+    screen readers once and shown together under reduced motion. EWU AI Assistant from the
+    design was added to `src/data/site.ts`; existing About, Journey, Skills, Contact, and
+    Footer content was retained and restyled in the same editorial language.
   - Content rules remain in place: newest-first Journey with `<time datetime="YYYY-MM">`,
-    derived Skills, and direct GitHub, email, and LinkedIn contact links. Availability now
-    reads "Open to work".
+    derived Skills, and direct GitHub, email, and LinkedIn contact links. Role is
+    `Backend Engineer`; availability reads "Open to work".
   - Removed `src/scripts/motion.ts` and `src/styles/backdrop.css`; `package.json` and
     `package-lock.json` no longer include `gsap` or `lenis`.
-- **Fonts**: existing self-hosted subset woff2 files and OFL licenses remain; `fonts.css`
-  aliases the 400/300 display weights to the available 500/400 subset files.
+- **Fonts**: regenerated self-hosted subset woff2 files from the Google Fonts OFL originals
+  with real Shippori Mincho 400/500/600 and Zen Kaku Gothic New 300/400/500/700 weights,
+  covering the site's ASCII/punctuation, source arrows (`↑←→↓`), and existing Japanese
+  decoration glyphs; OFL licenses remain. `fonts.css` and preloads now point at the actual
+  400/300 faces used by the design.
 - **Docs**: `AGENTS.md` rewritten for the sea-shrine design (content, accessibility, and
   deployment rules kept; old visual direction rules removed); README updated.
 
@@ -46,6 +52,15 @@ GSAP/Lenis dependencies were removed.
 
 - `npm run check`: 0 errors, 0 warnings, 0 hints.
 - `npm run build`: succeeds; static output in `dist/`.
+- Built HTML/browser check: title `Tanvin Adnan Turag — Backend Engineer`, meta description
+  `Tanvin Adnan Turag is a backend engineer in Dhaka, open to work.`, nav links
+  Work/About/Contact/GitHub, hero `Dhaka · Open to work`, and role list all present.
+  Shippori Mincho 400 and Zen Kaku Gothic New 300 loaded; no console errors.
+- Nav width measured with the loaded font in-browser: at 360px wide the tightened <=360px
+  rule needs ~264px of the 309.6px content width; at 320px it still fits (275.2px content).
+- About facts corrected: BSc. in Computer Science & Engineering at East West University;
+  expected graduation Sep 2027 is shown with the degree, and the JLPT N3 row no longer
+  shows an expected date.
 - Shader string equality confirmed with a script against `design/taturag-sea-shrine.html`.
 - `package.json` / `package-lock.json` contain no `gsap` or `lenis` entries.
 
@@ -61,7 +76,8 @@ GSAP/Lenis dependencies were removed.
   from the supplied projects, roles, and education. If the owner wants a specific skills
   list, add only those facts.
 - **Font subset coverage.** Any new Japanese or special glyph beyond the current subset
-  needs regenerated woff2 files (keep OFL licenses). See `AGENTS.md`.
+  needs regenerated woff2 files (keep OFL licenses). `↗` is not in either upstream font and
+  falls back to a system symbol font; see `AGENTS.md`.
 - **npm audit advisories.** 5 advisories (3 moderate, 2 high) remain in transitive Astro
   tooling (`svgo`, `css-select`, `css-what`, `domutils`); the only automated fix is a
   breaking downgrade to Astro 5.15.9, so it was left unchanged.

@@ -28,8 +28,8 @@ export interface SkillGroup {
 export const site = {
   name: "Tanvin Adnan Turag",
   shortName: "Taturag",
-  role: "Backend developer",
-  roles: ["Full Stack Developer", "AI Engineer", "Backend Developer"],
+  role: "Backend Engineer",
+  roles: ["Full Stack Engineer", "AI Engineer", "Backend Engineer"],
   location: "Dhaka",
   availability: "Open to work",
   github: "https://github.com/Calius17",
@@ -43,10 +43,11 @@ export const contact = {
 } as const;
 
 export const about = {
-  school: "CSE at East West University",
+  degree: "BSc. in Computer Science & Engineering",
+  school: "East West University",
   major: "Software Engineering",
   minor: "AI",
-  expected: "Sep 2027",
+  graduation: "Sep 2027",
   current: "Studying for JLPT N3",
 } as const;
 
@@ -117,5 +118,5 @@ export const skillGroups: readonly SkillGroup[] = [
   { label: "Payments", items: ["Payment authorization", "Payment ledger"] },
   { label: "Web", items: ["Full Stack Web Development", "Frontend Development"] },
   { label: "Operations", items: ["TechOps", "Tech Support"] },
-  { label: "Study", items: ["CSE", "Software Engineering", "AI"] },
+  { label: "Study", items: ["Computer Science & Engineering", "Software Engineering", "AI"] },
 ];

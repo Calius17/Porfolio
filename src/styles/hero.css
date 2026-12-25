@@ -8,12 +8,23 @@ nav a:hover {
   color: var(--accent);
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   nav {
     gap: 1rem;
+    letter-spacing: 0.16em;
   }
 
   nav div {
-    gap: 18px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  nav {
+    letter-spacing: 0.09em;
+  }
+
+  nav div {
+    gap: 7px;
   }
 }

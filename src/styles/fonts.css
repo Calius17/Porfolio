@@ -5,7 +5,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/shippori-mincho-500.woff2") format("woff2");
+  src: url("/fonts/shippori-mincho-400.woff2") format("woff2");
 }
 
 @font-face {
@@ -29,7 +29,7 @@
   font-style: normal;
   font-weight: 300;
   font-display: swap;
-  src: url("/fonts/zen-kaku-gothic-new-400.woff2") format("woff2");
+  src: url("/fonts/zen-kaku-gothic-new-300.woff2") format("woff2");
 }
 
 @font-face {
