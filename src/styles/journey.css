@@ -1,1 +1,42 @@
-/* Journey list uses the shared editorial row styles in base.css. */
+/* Journey is a simple newest-first vertical list using the Selected work row
+   language: thin top rules, serif headings, generous spacing, and a soft
+   fade-in on scroll when JavaScript and motion are available. */
+
+.journey-list {
+  display: grid;
+}
+
+.journey-item h3 {
+  text-wrap: balance;
+}
+
+.journey-detail {
+  max-width: 46ch;
+  line-height: 1.8;
+}
+
+.journey-dates {
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.journey-list--reveal .journey-item {
+  opacity: 0;
+  translate: 0 18px;
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--journey-delay, 0ms),
+    translate 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--journey-delay, 0ms);
+}
+
+.journey-list--reveal .journey-item.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-list--reveal .journey-item {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}

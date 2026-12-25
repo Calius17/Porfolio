@@ -1,1 +1,17 @@
-/* Skills rows use the shared editorial row styles in base.css. */
+/* Skills keeps the owner-confirmed groups in the Selected work editorial
+   layout: shared section dark fade, serif headings, thin top rules, and
+   generous spacing. */
+
+.skills-list {
+  display: grid;
+}
+
+.skill-row h3 {
+  text-wrap: balance;
+}
+
+.skill-items {
+  max-width: 48ch;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+}

@@ -5,15 +5,15 @@ import { milestones } from "../data/site";
 <section class="section journey" id="journey" aria-labelledby="journey-title">
   <h2 id="journey-title">Journey</h2>
 
-  <ol class="journey-list">
+  <ol class="journey-list" data-journey-list>
     {
       milestones.map((milestone, index) => (
-        <li class="row">
+        <li class="row journey-item" data-journey-item>
           <span>{String(index + 1).padStart(2, "0")}</span>
           <h3>{milestone.role}</h3>
-          <div>
+          <div class="journey-detail">
             {milestone.organization}
-            <small>
+            <small class="journey-dates">
               <time datetime={milestone.startDateTime}>{milestone.start}</time>
               {" – "}
               <time datetime={milestone.endDateTime}>{milestone.end}</time>
@@ -24,3 +24,34 @@ import { milestones } from "../data/site";
     }
   </ol>
 </section>
+
+<script is:inline>
+  (() => {
+    const list = document.querySelector("[data-journey-list]");
+    const items = list
+      ? Array.from(list.querySelectorAll("[data-journey-item]"))
+      : [];
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!list || items.length === 0 || reduce || !("IntersectionObserver" in window)) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
+    );
+
+    list.classList.add("journey-list--reveal");
+    items.forEach((item, index) => {
+      item.style.setProperty("--journey-delay", `${index * 70}ms`);
+      observer.observe(item);
+    });
+  })();
+</script>

@@ -5,13 +5,15 @@ import { skillGroups } from "../data/site";
 <section class="section skills" id="skills" aria-labelledby="skills-title">
   <h2 id="skills-title">Skills</h2>
 
-  {
-    skillGroups.map((group, index) => (
-      <div class="row">
-        <span>{String(index + 1).padStart(2, "0")}</span>
-        <h3>{group.label}</h3>
-        <div>{group.items.join(" · ")}</div>
-      </div>
-    ))
-  }
+  <div class="skills-list">
+    {
+      skillGroups.map((group, index) => (
+        <div class="row skill-row">
+          <span>{String(index + 1).padStart(2, "0")}</span>
+          <h3>{group.label}</h3>
+          <div class="skill-items">{group.items.join(" · ")}</div>
+        </div>
+      ))
+    }
+  </div>
 </section>

@@ -44,8 +44,12 @@ colour, spacing, the time controls, and the WebGL scene.
   - Journey (newest first): four roles with organisations and exact month/year ranges.
   - Contact: `github.com/Calius17`, `turag17@gmail.com`, and
     `https://www.linkedin.com/in/taturag/`.
-- The Skills groups are derived strictly from those facts and must not gain tools,
-  proficiency ratings, or unstated experience. Keep them traceable to supplied details.
+- The Skills groups are owner-confirmed as the current five groups: Backend (Python,
+  Flask), Payments (Payment authorization, Payment ledger), Web (Full Stack Web
+  Development, Frontend Development), Operations (TechOps, Tech Support), and Study
+  (Computer Science & Engineering, Software Engineering, AI). The owner chose to keep
+  these groups; do not add technologies, proficiency ratings, or unstated experience
+  they have not named. Keep them traceable to supplied details.
 - **Journey stays newest first**, and every milestone keeps its dates displayed using
   `<time datetime="YYYY-MM">`.
 - To add or change a fact, update `src/data/site.ts` and its TypeScript interfaces; avoid
@@ -76,8 +80,8 @@ src/
     Hero.astro            navigation, hero copy, rotating role
     Projects.astro        Selected work numbered editorial rows with labelled project links
     About.astro           education facts + current JLPT N3 study
-    Journey.astro         newest-first timeline with dates
-    Skills.astro          grouped skills derived from supplied facts
+    Journey.astro         newest-first vertical list with dates and scroll fade-in
+    Skills.astro          owner-confirmed skill groups in editorial rows
     Contact.astro         GitHub, email, and LinkedIn links
     Footer.astro          copyright, meta, back-to-top
   scripts/
@@ -108,6 +112,11 @@ top rules, no cards). Project data lives in `src/data/site.ts`: EWU AI Assistant
 its `Live` and `Code` links, DualKey shows a visible `Code` link to its repository, and
 PayGuard has no link. Works without a live site show a labelled repository link rather than
 a bare arrow.
+
+About, Journey, and Skills share the Selected work editorial language: the same dark section
+fade, Shippori Mincho headings, thin top rules, and generous spacing. Journey is a simple
+vertical list, newest first, preserving its `<time datetime="YYYY-MM">` dates, with a soft
+fade-in on scroll. Skills renders the owner-confirmed groups unchanged.
 
 ## Theme tokens
 
@@ -146,6 +155,11 @@ self-hosted from `public/fonts/`.
   Fonts and weights match the design: Zen Kaku Gothic New 300 body/labels and Shippori
   Mincho 400 display/role, with the time pill following the same styling and ≤700px
   centred phone layout.
+- **About, Journey, Skills:** match the Selected work editorial section styling: the shared
+  dark fade, serif headings, thin lines, and generous space. Journey stays a simple
+  newest-first vertical list with a soft fade-in on scroll. Hidden reveal states apply only
+  after JavaScript enhances the list, so content stays visible without JavaScript, and
+  reduced motion disables the fade.
 - **Performance:** one canvas and one animation loop. Stop drawing when the browser tab is
   hidden or the canvas is fully covered by opaque content, and resume automatically when it
   becomes visible again. Handle `visibilitychange`, intersection, and scroll coverage.

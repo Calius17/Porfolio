@@ -41,9 +41,15 @@ GSAP/Lenis dependencies were removed.
     screen readers once and shown together under reduced motion. Existing About, Journey,
     Skills, Contact, and Footer content was retained and restyled in the same editorial
     language.
+  - About, Journey, and Skills were restyled to share the Selected work editorial
+    language: the same section dark fade, Shippori Mincho headings, thin top rules, and
+    generous spacing. Journey is a simple newest-first vertical list with a soft fade-in
+    on scroll (`IntersectionObserver`; content stays visible without JavaScript and under
+    reduced motion). Skills keeps the five owner-confirmed groups unchanged (the owner
+    chose `Keep the current groups`), and `AGENTS.md` records that confirmation.
   - Content rules remain in place: newest-first Journey with `<time datetime="YYYY-MM">`,
-    derived Skills, and direct GitHub, email, and LinkedIn contact links. Role is
-    `Backend Engineer`; availability reads "Open to work".
+    owner-confirmed Skills groups, and direct GitHub, email, and LinkedIn contact links.
+    Role is `Backend Engineer`; availability reads "Open to work".
   - Removed `src/scripts/motion.ts` and `src/styles/backdrop.css`; `package.json` and
     `package-lock.json` no longer include `gsap` or `lenis`.
 - **Fonts**: regenerated self-hosted subset woff2 files from the Google Fonts OFL originals
@@ -58,6 +64,10 @@ GSAP/Lenis dependencies were removed.
 
 - `npm run check`: 0 errors, 0 warnings, 0 hints.
 - `npm run build`: succeeds; static output in `dist/`.
+- Built HTML check after the About/Journey/Skills restyle: Journey has
+  `data-journey-list`/`data-journey-item` markup, all four `<time datetime="YYYY-MM">`
+  values (`2026-01` through `2019-03`), and the reveal script; Skills still lists the
+  five owner-confirmed groups (Backend, Payments, Web, Operations, Study).
 - Projects data/HTML check: built `dist/index.html` contains numbered rows `01`–`03` with
   no card markup; EWU AI Assistant has the tuition fee calculator summary, full stack
   (`React` through `Google Gemini API`), and both `Live`
@@ -85,9 +95,9 @@ GSAP/Lenis dependencies were removed.
   Chromium at minimum.
 - **Live deployment not yet updated.** The previous moonlit redesign is still what is live;
   the new design has not been committed/pushed or deployed.
-- **Skills list has no separate owner-supplied inventory.** The five groups are derived
-  from the supplied projects, roles, and education. If the owner wants a specific skills
-  list, add only those facts.
+- **Skills list:** the owner was asked which technologies to list and chose to keep the
+  current five groups, so no separate technology inventory was added. Any future list
+  still needs the owner to name the exact technologies.
 - **Font subset coverage.** Any new Japanese or special glyph beyond the current subset
   needs regenerated woff2 files (keep OFL licenses). `↗` is not in either upstream font and
   falls back to a system symbol font; see `AGENTS.md`.
