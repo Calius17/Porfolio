@@ -31,7 +31,10 @@ const allRoles = site.roles.join(" · ");
   <p class="eye">{site.location} · <SwapLabel {...labels.remote} /></p>
   <h1>
     <span class="swap swap--name">
-      <span class="swap__en">{leadingNames}{lastWord && <><br />{lastWord}</>}</span>
+      <span class="swap__en">
+        <span class="hero-line">{leadingNames}</span>{" "}
+        {lastWord && <span class="hero-line">{lastWord}</span>}
+      </span>
       <span class="swap__ja" lang="ja" aria-hidden="true">{labels.name.ja}</span>
     </span>
   </h1>

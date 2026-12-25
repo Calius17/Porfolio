@@ -1,6 +1,9 @@
 @import "./fonts.css";
 @import "./base.css";
 @import "./scene.css";
+@import "./intro.css";
+@import "./tide.css";
+@import "./headings.css";
 @import "./hero.css";
 @import "./projects.css";
 @import "./project-page.css";

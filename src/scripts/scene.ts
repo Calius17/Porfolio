@@ -1,4 +1,4 @@
-const F = `precision highp float;uniform vec2 R;uniform float t,n;uniform vec3 Z,H,S,L;uniform vec2 sun,moon;
+const F = `precision highp float;uniform vec2 R;uniform float t,n;uniform vec3 Z,H,S,L;uniform vec2 sun,moon;uniform float ripCount;uniform vec4 rip[5];uniform float wakeCount;uniform vec4 wake[16];uniform vec2 hover;uniform float hoverAmt;uniform float bird,birdCount;uniform float cam,dark;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}
 float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*no(p);p*=2.03;a*=.5;}return v;}
@@ -30,13 +30,32 @@ c=mix(c,red,smoothstep(e,-e,d));
 c=mix(c,vec3(.045,.035,.042)+L*.12*smoothstep(.015,.035,yy-.945),smoothstep(e,-e,roof));
 float tab=box(vec2(p.x,y-.775),vec2(.062,.07));c=mix(c,vec3(.72,.56,.28)*(1.-n*.55),smoothstep(e,-e,tab));c=mix(c,vec3(.05,.05,.09),smoothstep(e,-e,tab+.014));
 return c;}
-void main(){vec2 u=vec2(gl_FragCoord.x-.5*R.x,gl_FragCoord.y-.4*R.y)/R.y;vec3 c;
-if(u.y>0.)c=scene(u);else{float d=-u.y;vec2 q=vec2(u.x/(d+.06),1./(d+.06));
+void main(){float A=R.x/R.y;vec2 u=vec2(gl_FragCoord.x-.5*R.x,gl_FragCoord.y-.4*R.y)/R.y;vec2 fc=vec2(A*.2,.12);u=(u-fc)*(1.+.055*cam)+fc;vec3 c;
+if(u.y>0.){c=scene(u);if(bird>.001){for(int i=0;i<5;i++){if(float(i)>=birdCount)break;
+float fi=float(i);float rank=ceil(fi*.5);float side=mod(fi,2.);
+float cyc=fract(t/17.+.18);float p=(cyc-rank*.008)/.36;
+if(p>0.&&p<1.){
+float fade=smoothstep(0.,.12,p)*smoothstep(1.,.9,p);
+float bx=mix(-A*.62-.15,A*.62+.15,p)-.045*rank;
+float by=.30+.05*sin(p*3.1416)+.016*sin(t*.5+fi)+(side<.5?1.:-1.)*.018*rank;
+vec2 bp=(u-vec2(bx,by))/.014;
+float flap=sin(t*7.+fi*1.7+p*3.)*.6;
+float curve=(.15+.55*flap)*(abs(bp.x)-.35*bp.x*bp.x);
+float thick=.085*(1.-.55*clamp(abs(bp.x),0.,1.));
+float wings=smoothstep(thick,thick*.35,abs(bp.y-curve))*smoothstep(1.08,.72,abs(bp.x));
+float bodyM=smoothstep(.8,.2,length(vec2(bp.x/.18,bp.y/.22)));
+c=mix(c,vec3(.05,.055,.09),max(wings,bodyM)*.62*fade*bird);
+}}}}
+else{float d=-u.y;vec2 q=vec2(u.x/(d+.06),1./(d+.06));
+float rw=0.;float rg=0.;for(int i=0;i<5;i++){if(float(i)>=ripCount)break;vec4 rp=rip[i];float age=t-rp.w;if(age>0.&&age<3.2){float p=age/3.2;float r=length(q-rp.xy);float front=.018+.34*(1.-pow(1.-p,2.));float x=r-front;float wd=.05+.11*p;float env=smoothstep(0.,.22,age)*pow(1.-p,1.5)*rp.z;float band=exp(-(x*x)/(wd*wd));rw+=env*sin(x*19.-.4)*band;rg+=env*exp(-(x*x)/(wd*wd*1.8))*(.55+.45*sin(q.y*34.+q.x*18.+t*2.2));}}
+for(int i=0;i<16;i++){if(float(i)>=wakeCount)break;vec4 wp=wake[i];float age=t-wp.w;if(age>0.&&age<.72){float p=age/.72;float r=length(q-wp.xy);float front=.014+.24*(1.-pow(1.-p,2.3));float x=r-front;float wd=.028+.068*p;float env=smoothstep(0.,.055,age)*pow(1.-p,1.35)*wp.z;float band=exp(-(x*x)/(wd*wd));rw+=env*sin(x*24.-.5)*band*1.5;rg+=env*exp(-(x*x)/(wd*wd*1.8))*(.55+.45*sin(q.y*36.+q.x*19.+t*2.6+wp.x*11.))*2.1;}}
+if(hoverAmt>.001){vec2 hq=q-hover;float hr=length(hq);float hf=exp(-(hr*hr)/.016);float hb=exp(-(hr*hr)/.03);float hp=smoothstep(-.25,.75,sin(hr*52.-t*5.2));rw+=hoverAmt*hf*(sin(hr*46.-t*4.6)+.3*sin(hr*88.-t*6.4))*.58;rg+=hoverAmt*hb*(.4+.6*hp)*(.55+.45*sin(q.y*34.+q.x*18.+t*2.4))*1.2;}
 float w=no(q*vec2(3.,5.)+vec2(t*.2,t*.9))+.5*no(q*vec2(7.,11.)-t*.7)-.75;
-vec2 m=vec2(u.x+w*.025*d,d+w*(.008+.09*d));m.y=max(m.y,.001);
+vec2 m=vec2(u.x+w*.025*d+rw*.01,d+w*(.008+.09*d)+rw*.0035);m.y=max(m.y,.001);
 c=mix(scene(m),S,clamp(.22+d*1.5,0.,.82));c+=w*.05*H;
 vec2 l=n>.5?moon:sun;float col=exp(-abs(u.x-l.x+w*.04)/(.015+d*.16));
-c+=L*col*smoothstep(.08,.5,w+.12*sin(q.y*9.+t*2.))*.9;c=mix(c,H,exp(-d*70.)*.5);}
+c+=L*col*smoothstep(.08,.5,w+.12*sin(q.y*9.+t*2.))*.9;
+c+=mix(H,L,.5)*rg*.085;c=mix(c,H,exp(-d*70.)*.5);c=mix(c,vec3(.024,.043,.082),dark*.46);}
 c*=1.-.22*pow(length((gl_FragCoord.xy/R-.5)*1.25),3.);c+=(h(gl_FragCoord.xy)-.5)*.018;
 gl_FragColor=vec4(c,1.);}`;
 
@@ -61,7 +80,26 @@ const rgb = (x: string): [number, number, number] =>
     number,
   ];
 
-type UniformName = "R" | "t" | "n" | "Z" | "H" | "S" | "L" | "sun" | "moon";
+type UniformName =
+  | "R"
+  | "t"
+  | "n"
+  | "Z"
+  | "H"
+  | "S"
+  | "L"
+  | "sun"
+  | "moon"
+  | "ripCount"
+  | "rip"
+  | "wakeCount"
+  | "wake"
+  | "hover"
+  | "hoverAmt"
+  | "bird"
+  | "birdCount"
+  | "cam"
+  | "dark";
 
 function colorAlpha(color: string): number {
   const match = color.match(/rgba?\(([^)]+)\)/);
@@ -93,7 +131,9 @@ function computeCovered(): boolean {
     let el: Element | null = document.elementFromPoint(x, y);
     let covered = false;
     while (el && el !== document.body && el !== document.documentElement) {
-      if (el.classList.contains("backdrop")) break;
+      // The opening and tide layers are transient; keep drawing underneath them
+      // so the scene is ready when they fade away.
+      if (el.classList.contains("backdrop") || el.closest(".intro, .tide")) break;
       const style = getComputedStyle(el);
       if (colorAlpha(style.backgroundColor) >= 0.95) {
         covered = true;
@@ -137,6 +177,52 @@ export function initScene(): void {
 
   let draw: (ms?: number) => void = () => {};
   let ready = false;
+
+  // Water ripples: up to five slots on desktop, two on phones.
+  const RIP_SLOTS = 5;
+  const rippleData = new Float32Array(RIP_SLOTS * 4);
+  for (let i = 0; i < RIP_SLOTS; i++) rippleData[i * 4 + 3] = -1e6;
+  let ripNext = 0;
+  const rippleCount = (): number => (window.innerWidth <= 700 ? 2 : RIP_SLOTS);
+
+  // Hover stroke: a ring buffer of points along the pointer path plus a soft
+  // local ripple field around the cursor. The wake buffer is off at phone widths.
+  const WAKE_SLOTS = 16;
+  const wakeData = new Float32Array(WAKE_SLOTS * 4);
+  for (let i = 0; i < WAKE_SLOTS; i++) wakeData[i * 4 + 3] = -1e6;
+  let wakeNext = 0;
+  let hoverX = 0;
+  let hoverY = 0;
+  let hoverAmt = 0;
+  let hoverTarget = 0;
+  const wakeCount = (): number => (window.innerWidth <= 700 ? 0 : WAKE_SLOTS);
+
+  // Scroll camera: eased towards the gate and darkens the water as the hero leaves.
+  const scrollCam = !!document.querySelector("#work");
+  let cam = 0;
+  let dark = 0;
+  let camTarget = 0;
+  let darkTarget = 0;
+  let lastMs: number | null = null;
+  const smoothstep = (a: number, b: number, x: number): number => {
+    const v = Math.min(1, Math.max(0, (x - a) / (b - a)));
+    return v * v * (3 - 2 * v);
+  };
+  const updateScroll = (): void => {
+    if (still || !scrollCam) {
+      camTarget = 0;
+      darkTarget = 0;
+      return;
+    }
+    const hero = document.querySelector<HTMLElement>(".hero");
+    const heroH = hero?.offsetHeight ?? innerHeight * 0.88;
+    const p = Math.min(1, Math.max(0, scrollY / Math.max(1, heroH * 0.9)));
+    camTarget = smoothstep(0, 1, p);
+    darkTarget = smoothstep(0.15, 1, p);
+  };
+  updateScroll();
+  cam = camTarget;
+  dark = darkTarget;
 
   if (gl) {
     const pr = gl.createProgram();
@@ -190,9 +276,23 @@ export function initScene(): void {
         "L",
         "sun",
         "moon",
+        "ripCount",
+        "wakeCount",
+        "hover",
+        "hoverAmt",
+        "bird",
+        "birdCount",
+        "cam",
+        "dark",
       ] as const) {
         U[k] = gl.getUniformLocation(pr, k);
       }
+      U.rip =
+        gl.getUniformLocation(pr, "rip[0]") ??
+        gl.getUniformLocation(pr, "rip");
+      U.wake =
+        gl.getUniformLocation(pr, "wake[0]") ??
+        gl.getUniformLocation(pr, "wake");
       root?.setAttribute("data-scene", "ready");
     } else {
       ready = false;
@@ -232,6 +332,22 @@ export function initScene(): void {
             x.map((v, q) => v + (y[q]! - v) * f),
           );
         });
+        const now = performance.now();
+        const dt =
+          lastMs === null ? 0 : Math.min(0.05, Math.max(0, (now - lastMs) / 1000));
+        lastMs = now;
+        if (!still) {
+          const ease = 1 - Math.exp(-dt * 5.5);
+          cam += (camTarget - cam) * ease;
+          dark += (darkTarget - dark) * ease;
+          hoverAmt += (hoverTarget - hoverAmt) * (1 - Math.exp(-dt * 6.5));
+        }
+        gl.uniform1f(U.cam ?? null, still ? 0 : cam);
+        gl.uniform1f(U.dark ?? null, still ? 0 : dark);
+        gl.uniform1f(U.hoverAmt ?? null, still ? 0 : hoverAmt);
+        gl.uniform2f(U.hover ?? null, hoverX, hoverY);
+        gl.uniform1f(U.wakeCount ?? null, still ? 0 : wakeCount());
+        gl.uniform4fv(U.wake ?? null, wakeData);
         const asp = W / Ht;
         const pos = (p: number): [number, number] => [
           asp * (asp < 1 ? 0.05 + 0.4 * p : -0.05 + 0.5 * p),
@@ -255,6 +371,19 @@ export function initScene(): void {
                   ? (T - 18.5) / 1.3
                   : 0,
         );
+        const smooth = (a: number, b: number, x: number): number => {
+          const v = Math.min(1, Math.max(0, (x - a) / (b - a)));
+          return v * v * (3 - 2 * v);
+        };
+        const bump = (x: number, a: number, b: number, c: number, d: number): number =>
+          smooth(a, b, x) * (1 - smooth(c, d, x));
+        const birds = still
+          ? 0
+          : Math.max(bump(T, 5.1, 5.9, 6.7, 7.6), bump(T, 17.0, 17.8, 18.6, 19.4));
+        gl.uniform1f(U.bird ?? null, birds);
+        gl.uniform1f(U.birdCount ?? null, window.innerWidth <= 700 ? 3 : 5);
+        gl.uniform1f(U.ripCount ?? null, rippleCount());
+        gl.uniform4fv(U.rip ?? null, rippleData);
         gl.drawArrays(4, 0, 3);
       };
     }
@@ -315,9 +444,14 @@ export function initScene(): void {
     if (active) {
       draw(performance.now());
       if (!raf) raf = requestAnimationFrame(frame);
-    } else if (raf) {
-      cancelAnimationFrame(raf);
-      raf = 0;
+    } else {
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+      // Do not keep a stale hover ring when drawing resumes later.
+      hoverAmt = 0;
+      hoverTarget = 0;
     }
   };
 
@@ -361,8 +495,123 @@ export function initScene(): void {
     });
   };
 
-  window.addEventListener("scroll", queueCoverageCheck, { passive: true });
+  // Clicks/taps drop a large ripple; pointer strokes leave a soft wake trail.
+  if (!still) {
+    const seaPoint = (x: number, y: number): [number, number] | null => {
+      const W = innerWidth;
+      const H = innerHeight;
+      if (W <= 0 || H <= 0) return null;
+      const ux0 = (x - W * 0.5) / H;
+      const uy0 = 0.6 - y / H;
+      const A = W / H;
+      const fx = A * 0.2;
+      const fy = 0.12;
+      const z = 1 + 0.055 * cam;
+      const ux = (ux0 - fx) * z + fx;
+      const uy = (uy0 - fy) * z + fy;
+      if (uy >= -0.004) return null;
+      const d = -uy;
+      return [ux / (d + 0.06), 1 / (d + 0.06)];
+    };
+    const overUi = (target: EventTarget | null): boolean =>
+      target instanceof Element &&
+      !!target.closest(
+        "a,button,input,textarea,select,label,.row,.time,.intro,.tide",
+      );
+    const spawnRipple = (x: number, y: number, strength: number): boolean => {
+      const p = seaPoint(x, y);
+      if (!p) return false;
+      const count = rippleCount();
+      const slot = ripNext % count;
+      ripNext++;
+      const o = slot * 4;
+      rippleData[o] = p[0];
+      rippleData[o + 1] = p[1];
+      rippleData[o + 2] = strength;
+      rippleData[o + 3] = performance.now() / 1000;
+      return true;
+    };
+
+    window.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (overUi(e.target)) return;
+        const strength = e.pointerType === "mouse" ? 0.8 : 0.95;
+        if (spawnRipple(e.clientX, e.clientY, strength) && !active) sync();
+      },
+      { passive: true },
+    );
+
+    let lastWake = 0;
+    let lastWakeX = 0;
+    let lastWakeY = 0;
+    const sampleWake = (
+      p: [number, number],
+      x: number,
+      y: number,
+      now: number,
+    ): void => {
+      const count = wakeCount();
+      if (count <= 0) return;
+      const slot = wakeNext % count;
+      wakeNext++;
+      const o = slot * 4;
+      const dist = Math.hypot(x - lastWakeX, y - lastWakeY);
+      wakeData[o] = p[0];
+      wakeData[o + 1] = p[1];
+      wakeData[o + 2] = 0.22 + Math.min(0.22, dist * 0.004);
+      wakeData[o + 3] = now / 1000;
+      lastWake = now;
+      lastWakeX = x;
+      lastWakeY = y;
+    };
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType !== "mouse") return;
+        if (covered || overUi(e.target)) {
+          hoverTarget = 0;
+          return;
+        }
+        const p = seaPoint(e.clientX, e.clientY);
+        if (!p) {
+          hoverTarget = 0;
+          return;
+        }
+        hoverTarget = 1;
+        hoverX = p[0];
+        hoverY = p[1];
+        const now = performance.now();
+        if (now - lastWake >= 42) sampleWake(p, e.clientX, e.clientY, now);
+      },
+      { passive: true },
+    );
+    window.addEventListener(
+      "pointerout",
+      (e) => {
+        if (!e.relatedTarget) hoverTarget = 0;
+      },
+      { passive: true },
+    );
+    window.addEventListener("blur", () => {
+      hoverTarget = 0;
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      hoverTarget = 0;
+      updateScroll();
+      queueCoverageCheck();
+    },
+    { passive: true },
+  );
   window.addEventListener("resize", () => {
+    hoverAmt = 0;
+    hoverTarget = 0;
+    updateScroll();
     if (still) draw(0);
     queueCoverageCheck();
   });

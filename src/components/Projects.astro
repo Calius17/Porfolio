@@ -37,7 +37,7 @@ const { projects } = Astro.props;
               aria-label={`${project.title} — documentation`}
             >
               Docs
-              <span aria-hidden="true">↗</span>
+              <span class="row-arrow" aria-hidden="true">↗</span>
             </a>
             {links.map((link) => (
               <a
@@ -47,7 +47,7 @@ const { projects } = Astro.props;
                 aria-label={`${project.title} — ${link.label} (opens in a new tab)`}
               >
                 {link.label}
-                <span aria-hidden="true">↗</span>
+                <span class="row-arrow" aria-hidden="true">↗</span>
               </a>
             ))}
           </div>

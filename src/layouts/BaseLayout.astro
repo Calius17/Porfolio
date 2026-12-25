@@ -1,12 +1,14 @@
 ---
 import "../styles/global.css";
+import Tide from "../components/Tide.astro";
 
 interface Props {
   title: string;
   description: string;
+  intro?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, intro = false } = Astro.props;
 const site = Astro.site ?? new URL("https://taturag.me");
 const canonical = new URL(Astro.url.pathname, site);
 ---
@@ -27,6 +29,30 @@ const canonical = new URL(Astro.url.pathname, site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <script is:inline>
+      try {
+        if (
+          sessionStorage.getItem("taturag-tide") &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          document.documentElement.dataset.tide = "arrive";
+        }
+        sessionStorage.removeItem("taturag-tide");
+      } catch {}
+    </script>
+    {intro && (
+      <script is:inline>
+        try {
+          if (
+            !document.documentElement.dataset.tide &&
+            !sessionStorage.getItem("taturag-intro") &&
+            !matchMedia("(prefers-reduced-motion: reduce)").matches
+          ) {
+            document.documentElement.dataset.intro = "pending";
+          }
+        } catch {}
+      </script>
+    )}
     <link
       rel="preload"
       href="/fonts/zen-kaku-gothic-new-300.woff2"
@@ -45,5 +71,13 @@ const canonical = new URL(Astro.url.pathname, site);
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
+    <Tide />
+    <script>
+      import { initHeadings } from "../scripts/headings";
+      import { initTide } from "../scripts/tide";
+
+      initHeadings();
+      initTide();
+    </script>
   </body>
 </html>

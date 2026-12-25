@@ -1,0 +1,142 @@
+/* Once-per-session opening: thin horizon line draws, the scene fades up and
+   the hero name rises line by line. Everything is hidden unless JS marks the
+   page pending, and the whole sequence completes in about one second. */
+
+.intro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  background: var(--ink);
+  pointer-events: auto;
+}
+
+.intro[hidden] {
+  display: none !important;
+}
+
+html[data-intro="pending"] .intro,
+html[data-intro="run"] .intro,
+html[data-intro="skip"] .intro {
+  display: block;
+}
+
+.intro__line {
+  position: absolute;
+  top: 60%;
+  left: 7vw;
+  right: 7vw;
+  height: 1px;
+  transform: scaleX(0);
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #f4efe6b3 22%,
+    var(--accent) 50%,
+    #f4efe6b3 78%,
+    transparent
+  );
+}
+
+.intro__skip {
+  position: absolute;
+  right: 7vw;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text);
+  opacity: 0.42;
+}
+
+html[data-intro="pending"] .hero-line {
+  opacity: 0;
+  transform: translateY(0.55em);
+}
+
+html[data-intro="run"] .hero-line {
+  animation: intro-line-up 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-intro="run"] .hero-line:nth-child(1) {
+  animation-delay: 0.4s;
+}
+
+html[data-intro="run"] .hero-line:nth-child(2) {
+  animation-delay: 0.52s;
+}
+
+html[data-intro="run"] .intro {
+  animation: intro-veil 0.46s cubic-bezier(0.4, 0, 0.2, 1) 0.34s forwards;
+}
+
+html[data-intro="run"] .intro__line {
+  animation: intro-line 0.35s cubic-bezier(0.25, 0.8, 0.3, 1) both;
+}
+
+html[data-intro="skip"] .intro {
+  animation: intro-skip 0.14s ease forwards;
+  pointer-events: auto;
+}
+
+html[data-intro="skip"] .hero-line {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+@keyframes intro-line {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes intro-veil {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-3vh);
+  }
+}
+
+@keyframes intro-line-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.55em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-skip {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-intro] .intro {
+    display: none !important;
+  }
+
+  .hero-line {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,89 @@
+---
+// Once-per-session opening: horizon line, scene fade, name line by line.
+// The visual layer is hidden unless the head script marks the page pending.
+---
+
+<div class="intro" data-intro-overlay aria-hidden="true">
+  <span class="intro__line"></span>
+  <span class="intro__skip">Skip</span>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    if (root.dataset.intro !== "pending") return;
+    const overlay = document.querySelector("[data-intro-overlay]");
+    if (!overlay) {
+      root.removeAttribute("data-intro");
+      return;
+    }
+
+    try {
+      sessionStorage.setItem("taturag-intro", "1");
+    } catch {
+      // Session storage can be unavailable in private contexts; still play once.
+    }
+
+    let done = false;
+    let autoTimer = 0;
+    let cleanupTimer = 0;
+
+    const removeListeners = () => {
+      window.removeEventListener("pointerdown", skip, true);
+      window.removeEventListener("click", skip, true);
+      window.removeEventListener("keydown", skip, true);
+      window.removeEventListener("wheel", skip, true);
+      window.removeEventListener("touchstart", skip, true);
+      window.removeEventListener("scroll", skip, true);
+    };
+
+    const finish = (instant) => {
+      if (done) return;
+      done = true;
+      removeListeners();
+      window.clearTimeout(autoTimer);
+      if (instant) {
+        root.removeAttribute("data-intro");
+        overlay.hidden = true;
+        return;
+      }
+      const cs = getComputedStyle(overlay);
+      overlay.style.opacity = cs.opacity;
+      overlay.style.transform = cs.transform;
+      root.dataset.intro = "skip";
+      cleanupTimer = window.setTimeout(() => {
+        root.removeAttribute("data-intro");
+        overlay.hidden = true;
+      }, 150);
+    };
+
+    const skip = (e) => {
+      if (done) return;
+      if (e.type === "pointerdown" || e.type === "click" || e.type === "touchstart" || e.type === "wheel") {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        finish(false);
+        return;
+      }
+      if (e.type === "keydown" && e.key === "Tab") {
+        finish(true);
+        return;
+      }
+      finish(false);
+    };
+
+    window.addEventListener("pointerdown", skip, true);
+    window.addEventListener("click", skip, true);
+    window.addEventListener("keydown", skip, true);
+    window.addEventListener("wheel", skip, { capture: true, passive: false });
+    window.addEventListener("touchstart", skip, true);
+    window.addEventListener("scroll", skip, true);
+
+    autoTimer = window.setTimeout(() => finish(true), 1150);
+
+    requestAnimationFrame(() => {
+      window.clearTimeout(cleanupTimer);
+      if (!done && root.dataset.intro === "pending") root.dataset.intro = "run";
+    });
+  })();
+</script>

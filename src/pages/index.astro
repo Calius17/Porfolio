@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Backdrop from "../components/Backdrop.astro";
+import Intro from "../components/Intro.astro";
 import Hero from "../components/Hero.astro";
 import Projects from "../components/Projects.astro";
 import About from "../components/About.astro";
@@ -15,7 +16,8 @@ const title = `${site.name} — ${site.role}`;
 const description = `${site.name} is a ${site.role.toLowerCase()} in ${site.location}, ${site.availability.toLowerCase()}.`;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} intro>
+  <Intro />
   <Backdrop />
 
   <div class="site">

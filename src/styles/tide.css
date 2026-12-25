@@ -1,0 +1,64 @@
+/* Tide transition between home and project pages: a soft wave of water colour
+   rises to cover the outgoing page and falls away from the arriving one.
+   The layer is inert unless the head script marks an arrival or a qualifying
+   link click marks a departure; reduced motion keeps it hidden. */
+
+.tide {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+html[data-tide="depart"] .tide,
+html[data-tide="arrive"] .tide {
+  display: block;
+}
+
+.tide__water {
+  position: absolute;
+  top: 0;
+  left: -4vw;
+  width: 108vw;
+  height: 118vh;
+  display: block;
+  will-change: transform;
+}
+
+html[data-tide="depart"] .tide__water {
+  animation: tide-rise 0.36s cubic-bezier(0.38, 0, 0.2, 1) both;
+}
+
+html[data-tide="arrive"] .tide__water {
+  animation: tide-fall 0.36s cubic-bezier(0.38, 0, 0.2, 1) both;
+}
+
+@keyframes tide-rise {
+  from {
+    transform: translate3d(-1.4%, 104%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tide-fall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(1.4%, 104%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-tide] .tide {
+    display: none !important;
+  }
+
+  .tide__water {
+    animation: none !important;
+  }
+}

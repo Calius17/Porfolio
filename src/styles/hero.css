@@ -1,5 +1,9 @@
 /* Navigation and hero are shared from base.css to match the approved design. */
 
+.hero-line {
+  display: block;
+}
+
 header h1 {
   text-wrap: balance;
 }

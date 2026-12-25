@@ -74,10 +74,12 @@ colour, spacing, the time controls, and the WebGL scene.
 - Astro static output, strict TypeScript (`astro/tsconfigs/strictest`).
 - Plain CSS only, split into files under `src/styles/` and imported in order by
   `src/styles/global.css`. **No UI kits, Tailwind, CSS-in-JS, or component libraries.**
-- The scene is one `<canvas>` rendering a single WebGL shader ported verbatim from the
-  approved design, driven by `src/scripts/scene.ts`. Do not rewrite, simplify, or restyle
-  the fragment shader, colour keyframes, sun and moon paths, shooting stars, or torii
-  values.
+- The scene is one `<canvas>` rendering the approved design's WebGL shader with approved
+  additive motion layers in `src/scripts/scene.ts` (water ripples, far-sky birds, scroll
+  camera and water dimming). Those layers contribute zero when idle or under reduced
+  motion, so the approved base look is unchanged. Do not rewrite, simplify, or restyle the
+  base fragment shader, colour keyframes, sun and moon paths, shooting stars, or torii
+  values. Night lanterns were tried and removed at the owner's request.
 - Keep runtime work focused on the scene and time controls; content must stay fully visible
   and readable without JavaScript.
 - No React/Vue/Svelte integrations and no font packages. Fonts are self-hosted static
@@ -91,6 +93,8 @@ src/
   layouts/BaseLayout.astro  head, meta, font preloads, skip link
   components/
     Backdrop.astro        fixed single-canvas scene, CSS gradient fallback, time controls
+    Intro.astro           once-per-session opening overlay (home only)
+    Tide.astro            wave layer for home ↔ project transitions
     Hero.astro            navigation, hero copy, rotating role
     SwapLabel.astro       English/Japanese label pair with hidden Japanese
     Projects.astro        Selected work numbered editorial rows with labelled project links
@@ -103,7 +107,10 @@ src/
     Resume.astro          last section: View resume (new tab) + Download for /resume/cv.pdf
     Footer.astro          copyright, meta, back-to-top
   scripts/
-    scene.ts              WebGL shader, time-of-day cycle, pause/resume, reduced motion
+    scene.ts              WebGL shader, time-of-day cycle, pause/resume, reduced motion,
+                          ripples, birds, scroll camera
+    headings.ts           desktop sticky section headings (reveal + stuck state)
+    tide.ts               home ↔ project tide transition
   pages/index.astro       page composition in the required order
   pages/projects/[slug].astro  static project detail pages, rendered sections only
   styles/
@@ -111,6 +118,9 @@ src/
     fonts.css             @font-face declarations
     base.css              design tokens, reset, shared editorial rows/typography
     scene.css             fixed canvas, CSS fallback, calm dimmed scrim, time controls
+    intro.css             opening overlay line/scene/name reveal
+    headings.css          desktop sticky heading reveal, mask and stuck state
+    tide.css              home ↔ project wave transition
     hero.css              navigation, hero, rotating role
     projects.css, project-page.css, about.css, journey.css, skills.css, contact.css, resume.css, footer.css
     responsive.css        shared mobile adjustments
@@ -183,10 +193,15 @@ self-hosted from `public/fonts/`.
 - **Match the approved sea-shrine design exactly:** ink `#060b15` background, warm text
   `#f4efe6`, accent `#e9a178`, hairline `#f4efe633`, editorial rows, Shippori Mincho
   headings, and the time-of-day pill fixed at the lower right (centred at ≤700px).
-- **Scene:** `Backdrop.astro` contains exactly one `<canvas>`. `scene.ts` copies the
+- **Scene:** `Backdrop.astro` contains exactly one `<canvas>`. `scene.ts` keeps the
   approved design's WebGL fragment shader, vertex shader, colour keyframes `K`, RGB helper,
   initial time, sun and moon path formulas, shooting-star shader code, and torii geometry
-  values verbatim. Do not alter the shader or constants.
+  values, then adds approved motion layers that evaluate to zero at rest or under reduced
+  motion: click/tap ripple slots (`ripCount`: 5 desktop / 2 phone), a mouse-only hover
+  stroke wake (`wakeCount`: 16-point ring buffer disabled at ≤700px, plus a local
+  `hoverAmt` shimmer field; absent over UI and at rest), far-sky birds (`birdCount`: 5
+  desktop / 3 phone), and a subtle scroll camera plus water dimming. Do not alter the base
+  shader or constants, and do not reintroduce night lanterns.
 - **Time controls:** Dawn (`data-h="6"`), Day (`12`), Dusk (`18.3`), Night (`22`), and Auto
   (`#auto`) buttons match the design. `Auto` is pressed initially unless reduced motion is
   active. Dawn, Day, Dusk, and Night fade between English and Japanese on hover/focus.
@@ -212,7 +227,32 @@ self-hosted from `public/fonts/`.
   behind the content. The page must remain usable and readable with no WebGL and no
   JavaScript.
 - **Reduced motion:** honor `prefers-reduced-motion: reduce`. Draw a single still frame,
-  keep Auto off, and redraw that still frame when any time button is pressed.
+  keep Auto off, and redraw that still frame when any time button is pressed. Ripples,
+  birds, scroll camera/dimming, the opening overlay, row motion, sticky heading motion and
+  the tide transition are all off or static under reduced motion.
+- **Approved motion touches (subtle; base look unchanged when idle):**
+  - Ripples: click/tap on the sea spawns a soft multi-ring distortion and shimmer lasting
+    ~3s. With a mouse, stroking across the sea leaves a trailing wake of expanding ripple
+    rings (~0.7s, fewer on ≤700px) and a small concentric shimmer under the cursor; touch
+    has no hover effect and no hover wake appears over UI controls/links. Idle and reduced
+    motion stay unchanged.
+  - Far-sky birds: a small dark flock crosses the far sky on a 17s cycle around dawn and
+    dusk (5 desktop / 3 phone silhouettes), absent under reduced motion.
+  - Scroll camera (home): leaving the hero eases the view slightly toward the gate and
+    darkens the water behind Selected work; reverses on scroll up.
+  - Opening (`Intro.astro`, `intro.css`, home only): once per session via
+    `sessionStorage("taturag-intro")`; a head script marks `data-intro="pending"` before
+    paint; a horizon line draws, veil fades, and name lines rise over ~1.1s. Skippable by
+    pointer, key, wheel or Tab; content stays visible without JS; not run on tide arrivals.
+  - Work rows (`Projects.astro`, `projects.css`): linked project rows draw a top accent line
+    from the left and glide their arrows on hover/focus-within.
+  - Sticky headings (`headings.ts`, `headings.css`): at ≥900px section `h2`s stick at 28px
+    with an opaque ink mask once stuck and reveal with a masked rise on entry; mobile and
+    reduced motion leave them static and fully visible.
+  - Tide transition (`Tide.astro`, `tide.ts`, `tide.css`): home ↔ project navigations play
+    a 0.36s water-colour rise on depart and a 0.36s fall on arrival; flag
+    `sessionStorage("taturag-tide")`, cleared on arrival; bfcache restores clear the layer;
+    other links and reduced motion navigate normally.
 - Fixed scene layers (`Backdrop.astro`) are `aria-hidden`, `pointer-events: none`, and sit
   behind the content. Time controls remain accessible and keyboard operable.
 - Prefer `transform` and `opacity` for motion. Content must remain visible without

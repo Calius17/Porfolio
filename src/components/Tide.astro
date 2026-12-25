@@ -1,0 +1,30 @@
+---
+// Decorative water-colour wave used for the tide transition between the home
+// page and project detail pages. Hidden unless the document is marked.
+---
+
+<div class="tide" aria-hidden="true">
+  <svg
+    class="tide__water"
+    viewBox="0 0 1440 900"
+    preserveAspectRatio="none"
+    focusable="false"
+  >
+    <defs>
+      <linearGradient id="tide-fill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3a7189"></stop>
+        <stop offset=".36" stop-color="#1a4a63"></stop>
+        <stop offset="1" stop-color="#0a1c30"></stop>
+      </linearGradient>
+    </defs>
+    <path
+      d="M0 86 C 160 34 300 142 480 92 C 660 42 800 138 990 90 C 1160 48 1310 132 1440 82 L1440 900 L0 900 Z"
+      fill="url(#tide-fill)"
+    ></path>
+    <path
+      d="M0 106 C 180 60 330 152 520 110 C 720 66 880 154 1060 110 C 1210 74 1340 146 1440 104 L1440 900 L0 900 Z"
+      fill="#0a1c30"
+      opacity=".55"
+    ></path>
+  </svg>
+</div>

@@ -13,9 +13,11 @@ GSAP/Lenis dependencies were removed.
 - **Scene (`src/components/Backdrop.astro`, `src/scripts/scene.ts`, `src/styles/scene.css`)**:
   - One fixed `<canvas>` inside an `aria-hidden`, `pointer-events: none` backdrop, plus an
     explicit CSS gradient fallback layer.
-  - WebGL fragment shader copied verbatim from the approved design (verified byte-for-byte
-    equal to the design's shader string), including colour keyframes, sun/moon paths,
-    shooting stars, and torii geometry values.
+  - WebGL fragment shader keeps the approved design's base shader, colour keyframes,
+    sun/moon paths, shooting stars, and torii geometry values, plus approved additive motion
+    layers that evaluate to zero when idle or under reduced motion (water ripples, far-sky
+    birds, scroll camera and water dimming). Night lanterns were implemented, reviewed, and
+    removed at the owner's request; no lantern code or uniforms remain.
   - Time-of-day controls (Dawn, Day, Dusk, Night, Auto) match the design and update the
     scene; Auto is off under reduced motion.
   - Bilingual label swaps (`src/components/SwapLabel.astro`, `labels` in `src/data/site.ts`,
@@ -36,6 +38,32 @@ GSAP/Lenis dependencies were removed.
   - WebGL failure or missing context marks the backdrop as fallback, hides the canvas, and
     leaves the CSS gradient visible.
   - Reduced motion draws one still frame and redraws it on time-button presses and resize.
+  - **Approved motion touches** (implemented one at a time; subtle, base look unchanged
+    when idle; off or static under reduced motion):
+    - **Water ripples** (`scene.ts`): click/tap on the sea (5 desktop / 2 phone slots) drops
+      a soft multi-ring wave packet lasting ~3.2s. On mouse-only desktop hover, stroking
+      the pointer across the water leaves a trailing wake of soft expanding rings (a
+      16-point ring buffer sampled every 42ms, fading over ~0.7s; disabled at ≤700px) plus
+      a small concentric shimmer field under the cursor, eased in and out and absent over
+      UI. The first single-ring/click-marker version was replaced after owner feedback;
+      this wave packet and hover stroke read as gentle water movement.
+    - **Far-sky birds** (`scene.ts`): 5 desktop / 3 phone dark silhouettes cross the far
+      sky on a 17s cycle around dawn and dusk.
+    - **Scroll camera** (`scene.ts`): leaving the home hero eases the view slightly toward
+      the gate and darkens the water behind Selected work; reverses on scroll up.
+    - **Opening** (`Intro.astro`, `intro.css`, home only): once per session in a head
+      script before paint; horizon line draws, veil fades, name lines rise, total ~1.1s;
+      skipped by pointer/key/wheel/Tab; no run on tide arrivals or reduced motion.
+    - **Work rows** (`Projects.astro`, `projects.css`): linked project rows draw an accent
+      top line from the left and glide arrows on hover/focus-within.
+    - **Sticky headings** (`headings.ts`, `headings.css`, desktop ≥900px): section `h2`s
+      stick at 28px with an opaque ink mask while content scrolls under, and reveal with a
+      masked rise on entry. The hidden reveal state avoids `clip-path` (which stopped
+      `IntersectionObserver` from ever intersecting).
+    - **Tide transition** (`Tide.astro`, `tide.ts`, `tide.css`): home ↔ project links raise
+      a water-colour wave (0.36s), then the next page's head script marks the arrival so
+      the wave falls away (0.36s); `sessionStorage("taturag-tide")` flag, bfcache cleanup,
+      reduced-motion bypass, other links unaffected.
 - **Page styling (`src/styles/base.css`, section CSS, `src/components/*`)**:
   - Tokens and layout match the design: `#060b15` ink, `#f4efe6` text, `#f4efe633` lines,
     `#e9a178` accent, `7vw` inline padding, `88vh` hero, editorial rows with the `700px`
@@ -112,6 +140,30 @@ GSAP/Lenis dependencies were removed.
 
 ## Verified
 
+- Motion touches final verification (headless Chromium, 2026-12-25): `npm run check` passed
+  with 0 errors, 0 warnings, 0 hints; `npm run build` succeeded (4 static pages). No console
+  or page errors on home or project pages.
+  - Ripples: click/tap at 100–2900ms after click (day, dusk, night; torii reflection and
+    open water) shows a soft multi-ring distortion/shimmer rising and fading smoothly with
+    no hard click ring; phone tap/click produces no errors. Hover strokes across open
+    water at day, dusk, and night leave a moving concentric shimmer patch under the cursor
+    and a short trailing wake of expanding ripple glints; the effect fades after the
+    pointer stops, is absent over UI, and reduced-motion screenshots are byte-identical
+    before/after pointer strokes (single still frame).
+  - Night lanterns: removed; night scene has no lantern shapes and no lantern uniforms.
+  - Birds and scroll camera: far-sky birds visible at dusk; scroll at 280/520px and back
+    to 0 eases the view toward the gate, darkens water behind Selected work, and restores.
+  - Work rows: hover computed `::before` transform `scaleX(0)` → `scaleX(1)` and arrow
+    translate `none` → `4px -4px`; reduced motion removes both.
+  - Opening: pending → run → cleared lifecycle completed in ~1.0s after page start; sets
+    `sessionStorage("taturag-intro")`, reload skips, click skips, reduced motion hides it;
+    no-JS content remains visible (hidden states only under `html[data-intro]`).
+  - Sticky headings: desktop heading sticks at `top: 28px`, gets opaque ink backing and
+    reveals after entering view; phone 390px and reduced motion keep headings static and
+    visible; 320px/390px home and project pages have 0 horizontal overflow.
+  - Tide: home → project plays depart (0.36s) then arrival (0.36s) and clears the flag;
+    project → home via `/#work` arrives and scrolls to Selected work; direct project load
+    and bfcache back are clean; reduced motion navigates immediately with no overlay.
 - Project detail page check: `npm run check` (0 errors, 0 warnings, 0 hints) and
   `npm run build` (4 pages: home plus three project pages) succeed. Built HTML has
   links from the three project titles to their pages, no `TODO` text in `dist/`, and
@@ -171,7 +223,9 @@ GSAP/Lenis dependencies were removed.
 - About facts corrected: BSc. in Computer Science & Engineering at East West University;
   expected graduation Sep 2027 is shown with the degree, and the JLPT N3 row no longer
   shows an expected date.
-- Shader string equality confirmed with a script against `design/taturag-sea-shrine.html`.
+- Base shader, colour keyframes, sun/moon paths, and torii constants still match the
+  approved design; approved motion additions contribute zero when idle/reduced motion.
+  Night lanterns were intentionally removed after review.
 - `package.json` / `package-lock.json` contain no `gsap` or `lenis` entries.
 
 ## Still broken / blocked / open
@@ -184,10 +238,11 @@ GSAP/Lenis dependencies were removed.
   - Also ask the owner to confirm the code-derived Problem/Design decisions/Architecture
     drafts for EWU and DualKey before treating them as final personal narrative.
 - **Broader browser QA not yet run for the rest of the sea-shrine scene.** Bilingual swap,
-  touch first-tap, overflow, and reduced-motion label checks passed in headless Chromium;
-  still verify WebGL rendering/fallback, hidden-tab and covered-canvas pause/resume,
-  reduced-motion still frames for the scene, copy-email behavior, portrait frame, resume
-  links, contrast, and full keyboard navigation across the page.
+  touch first-tap, overflow, reduced-motion label checks, and the motion touches above were
+  verified in headless Chromium; still verify WebGL rendering/fallback, hidden-tab and
+  covered-canvas pause/resume, reduced-motion still frames for the scene, copy-email
+  behavior, portrait frame, resume links, contrast, and full keyboard navigation across the
+  page (and cross-browser Safari/Firefox).
 - **Optional `portrait-moon.jpg` reveal was explicitly dropped** at the owner's request
   ("avoid the moon reveal animation"); only `public/portrait.jpg` is used.
 - **Live deployment not yet updated.** The previous moonlit redesign is still what is live;
