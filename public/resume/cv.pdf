@@ -1,128 +1,661 @@
-%PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
+%PDF-1.3
+%âãÏÓ
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R /F3 9 0 R
+/PageMode /UseNone
+/Pages 2 0 R
+/Type /Catalog
 >>
 endobj
 2 0 obj
 <<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+/Count 1
+/Kids [ 3 0 R ]
+/Type /Pages
 >>
 endobj
 3 0 obj
 <<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R ]
+/Contents 10 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Parent 2 0 R
+/Resources <<
+/Font 11 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
 >>
 endobj
 4 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (mailto:turag17@gmail.com)
->> /Border [ 0 0 0 ] /Rect [ 213.5757 756.7298 296.9223 767.8898 ] /Subtype /Link /Type /Annot
+/S /URI
+/Type /Action
+/URI (mailto\072turag17\100gmail\056com)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 213.5757 756.7298 296.9223 767.8898 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 5 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://www.linkedin.com/in/taturag/)
->> /Border [ 0 0 0 ] /Rect [ 42 745.1298 135.0372 756.2898 ] /Subtype /Link /Type /Annot
+/S /URI
+/Type /Action
+/URI (https\072\057\057www\056linkedin\056com\057in\057taturag\057)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 42 745.1298 135.0372 756.2898 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 6 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Calius17)
->> /Border [ 0 0 0 ] /Rect [ 142.626 745.1298 226.8747 756.2898 ] /Subtype /Link /Type /Annot
+/S /URI
+/Type /Action
+/URI (https\072\057\057github\056com\057Calius17)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 142.626 745.1298 226.8747 756.2898 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 7 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://taturag.me)
->> /Border [ 0 0 0 ] /Rect [ 234.4635 745.1298 278.9175 756.2898 ] /Subtype /Link /Type /Annot
+/S /URI
+/Type /Action
+/URI (https\072\057\057taturag\056me)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 234.4635 745.1298 278.9175 756.2898 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 8 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://signalslip.app)
->> /Border [ 0 0 0 ] /Rect [ 253.8709 547.9298 310.2103 559.0898 ] /Subtype /Link /Type /Annot
+/S /URI
+/Type /Action
+/URI (https\072\057\057signalslip\056app)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 253.8709 547.9298 310.2103 559.0898 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 9 0 obj
 <<
-/BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057github\056com\057Calius17\057Dualkey)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 42.1378 449.1298 162.5635 460.2898 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 10 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Calius17/Dualkey)
->> /Border [ 0 0 0 ] /Rect [ 42.1378 449.1298 162.5635 460.2898 ] /Subtype /Link /Type /Annot
+/Length 10735
 >>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 42 782.8898 cm
+q
+.078431 .239216 .4 rg
+BT 1 0 0 1 0 3 Tm /F2 20 Tf 23 TL (Tanvin Adnan Turag) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 767.8898 cm
+q
+BT 1 0 0 1 0 4.5 Tm 15 TL /F2 10.5 Tf 0 0 0 rg (Software Engineer | Full-Stack & Backend) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 756.2898 cm
+q
+BT 1 0 0 1 0 2.3 Tm 11.6 TL /F1 9.3 Tf 0 0 0 rg (Dhaka, Bangladesh | +880 1612889085 | ) Tj (turag17@gmail.com) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 744.6898 cm
+q
+BT 1 0 0 1 0 2.3 Tm 11.6 TL /F1 9.3 Tf 0 0 0 rg (linkedin.com/in/taturag) Tj ( | ) Tj (github.com/Calius17) Tj ( | ) Tj (taturag.me) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 727.0898 cm
+q
+.078431 .239216 .4 rg
+BT 1 0 0 1 0 1.1 Tm /F2 10.5 Tf 11.6 TL (SUMMARY) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 725.4898 cm
+q
+.6 w
+1 J
+.078431 .239216 .4 RG
+n 0 0 m 511.2756 0 l S
+Q
+Q
+q
+1 0 0 1 42 676.0898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 37.1 Tm /F1 9.3 Tf 11.6 TL (Software engineer and CSE undergraduate \(Software Engineering major, AI minor\) focused on backend and full-stack) Tj T* (development. Built SignalSlip, a fintech analytics platform using Next.js, TypeScript and PostgreSQL, and DualKey, a) Tj T* (Python/Flask payment-security prototype with TOTP, role-based access and anomaly detection. Most recently led a junior) Tj T* (TechOps team of 7\22610 at Doin Tech, applying AI tools to automate repetitive work.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 658.4898 cm
+q
+.078431 .239216 .4 rg
+BT 1 0 0 1 0 1.1 Tm /F2 10.5 Tf 11.6 TL (TECHNICAL SKILLS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 656.8898 cm
+q
+.6 w
+1 J
+.078431 .239216 .4 RG
+n 0 0 m 511.2756 0 l S
+Q
+Q
+q
+1 0 0 1 42 642.2898 cm
+q
+BT 1 0 0 1 0 2.3 Tm 11.6 TL /F2 9.3 Tf 0 0 0 rg (Languages:) Tj /F1 9.3 Tf ( TypeScript, JavaScript \(ES6+\), Python, SQL, HTML, CSS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 630.6898 cm
+q
+BT 1 0 0 1 0 2.3 Tm 11.6 TL /F2 9.3 Tf 0 0 0 rg (Frontend:) Tj /F1 9.3 Tf ( React, Next.js, Redux, Tailwind CSS, Material UI) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 619.0898 cm
+q
+BT 1 0 0 1 0 2.3 Tm 11.6 TL /F2 9.3 Tf 0 0 0 rg (Backend:) Tj /F1 9.3 Tf ( Node.js, Express.js, Flask, REST APIs) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 607.4898 cm
+q
+BT 1 0 0 1 0 2.3 Tm 11.6 TL /F2 9.3 Tf 0 0 0 rg (Data & cloud:) Tj /F1 9.3 Tf ( PostgreSQL, Supabase, Prisma, MongoDB, SQLite, Docker, AWS, Oracle Cloud, Linux, Git, GitHub, CI/CD) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 595.8898 cm
+q
+BT 1 0 0 1 0 2.3 Tm 11.6 TL /F2 9.3 Tf 0 0 0 rg (AI:) Tj /F1 9.3 Tf ( LLMs, NLP fundamentals, scikit-learn, anomaly detection, workflow automation) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 584.2898 cm
+q
+BT 1 0 0 1 0 2.3 Tm 11.6 TL /F2 9.3 Tf 0 0 0 rg (Security & testing:) Tj /F1 9.3 Tf ( RBAC, TOTP/MFA, signed tokens, SHA-256, tenant isolation, pytest, Playwright) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 566.6898 cm
+q
+.078431 .239216 .4 rg
+BT 1 0 0 1 0 1.1 Tm /F2 10.5 Tf 11.6 TL (PROJECTS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 565.0898 cm
+q
+.6 w
+1 J
+.078431 .239216 .4 RG
+n 0 0 m 511.2756 0 l S
+Q
+Q
+q
+1 0 0 1 42.1378 535.8898 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 0 cm
+q
+.078431 .239216 .4 RG
+n 211.7331 12.7375 m 268.0725 12.7375 l S
+BT 1 0 0 1 0 13.9 Tm 11.6 TL /F2 9.3 Tf 0 0 0 rg (SignalSlip) Tj /F1 9.3 Tf ( \227 Full-stack fintech analytics platform | ) Tj .078431 .239216 .4 rg (signalslip.app) Tj 0 0 0 rg  T* /F3 9.3 Tf (Next.js, TypeScript, Prisma, PostgreSQL, Supabase, Oracle Cloud) Tj T* ET
+Q
+Q
+q
+1 0 0 1 393 23.2 cm
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 42 511.6898 cm
+q
+BT 1 0 0 1 1 13.9 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 10 13.9 Tm /F1 9.3 Tf 11.6 TL .5 0 Td -0.102976 Tw (Built a platform that audits Telegram trading signals by reconstructing their history, replaying independent market data and) Tj T* 0 Tw -0.5 0 Td (producing performance scorecards.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 487.4898 cm
+q
+BT 1 0 0 1 1 13.9 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 10 13.9 Tm /F1 9.3 Tf 11.6 TL .5 0 Td (Implemented asynchronous processing, signed market-data ingestion, tenant-isolated access and configurable) Tj T* -0.5 0 Td (trade-outcome modeling.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 474.8898 cm
+q
+BT 1 0 0 1 1 2.3 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 10 2.3 Tm /F1 9.3 Tf 11.6 TL .5 0 Td (Private repository, available to recruiters on request.) Tj T* -0.5 0 Td ET
+Q
+Q
+q
+1 0 0 1 42.1378 437.0898 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 0 cm
+q
+.078431 .239216 .4 RG
+n 0 12.7375 m 120.4257 12.7375 l S
+BT 1 0 0 1 0 25.5 Tm 11.6 TL /F2 9.3 Tf 0 0 0 rg (DualKey) Tj /F1 9.3 Tf ( \227 AI fraud defense and payment authorization prototype) Tj  T* .078431 .239216 .4 rg (github.com/Calius17/Dualkey) Tj 0 0 0 rg  T* /F3 9.3 Tf (Python, Flask, scikit-learn, pytest) Tj T* ET
+Q
+Q
+q
+1 0 0 1 393 34.8 cm
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 42 412.8898 cm
+q
+BT 1 0 0 1 1 13.9 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 10 13.9 Tm /F1 9.3 Tf 11.6 TL .5 0 Td (Secured mock transfers with two-person approval, TOTP, role-based access, signed single-use tokens and SHA-256) Tj T* -0.5 0 Td (hash-chained audit logs.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 388.6898 cm
+q
+BT 1 0 0 1 1 13.9 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 10 13.9 Tm /F1 9.3 Tf 11.6 TL .5 0 Td (Added IsolationForest anomaly detection and social-engineering indicators with fail-safe callback verification, using) Tj T* -0.5 0 Td (synthetic transactions.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 371.0898 cm
+q
+.078431 .239216 .4 rg
+BT 1 0 0 1 0 1.1 Tm /F2 10.5 Tf 11.6 TL (EXPERIENCE) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 369.4898 cm
+q
+.6 w
+1 J
+.078431 .239216 .4 RG
+n 0 0 m 511.2756 0 l S
+Q
+Q
+q
+1 0 0 1 42.1378 351.8898 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 0 cm
+q
+BT 1 0 0 1 0 2.3 Tm 11.6 TL /F2 9.3 Tf 0 0 0 rg (TechOps Specialist \(Lead\)) Tj /F1 9.3 Tf ( \227 Doin Tech) Tj T* ET
+Q
+Q
+q
+1 0 0 1 393 0 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.3 Tm /F1 9.3 Tf 11.6 TL 29.5942 0 Td (Jan 2026 \226 Dec 2026) Tj T* -29.5942 0 Td ET
+Q
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 42 339.2898 cm
+q
+BT 1 0 0 1 1 2.3 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 10 2.3 Tm /F1 9.3 Tf 11.6 TL .5 0 Td (Led a junior team of 7\22610, guiding technical escalations and service quality.) Tj T* -0.5 0 Td ET
+Q
+Q
+q
+1 0 0 1 42 326.6898 cm
+q
+BT 1 0 0 1 1 2.3 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 10 2.3 Tm /F1 9.3 Tf 11.6 TL .5 0 Td (Applied AI tools and workflow automation to repetitive operations, technical analysis and SOP documentation.) Tj T* -0.5 0 Td ET
+Q
+Q
+q
+1 0 0 1 42 314.0898 cm
+q
+BT 1 0 0 1 1 2.3 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 10 2.3 Tm /F1 9.3 Tf 11.6 TL .5 0 Td (Received a Certificate of Recognition.) Tj T* -0.5 0 Td ET
+Q
+Q
+q
+1 0 0 1 42.1378 299.4898 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 0 cm
+q
+BT 1 0 0 1 0 2.3 Tm 11.6 TL /F2 9.3 Tf 0 0 0 rg (Technical Support) Tj /F1 9.3 Tf ( \227 Doin Tech) Tj T* ET
+Q
+Q
+q
+1 0 0 1 393 0 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.3 Tm /F1 9.3 Tf 11.6 TL 29.5942 0 Td (Jan 2025 \226 Dec 2025) Tj T* -29.5942 0 Td ET
+Q
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 42 286.8898 cm
+q
+BT 1 0 0 1 1 2.3 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 10 2.3 Tm /F1 9.3 Tf 11.6 TL .5 0 Td (Supported 10,000+ clients while maintaining strong first response times and clear case ownership.) Tj T* -0.5 0 Td ET
+Q
+Q
+q
+1 0 0 1 42 274.2898 cm
+q
+BT 1 0 0 1 1 2.3 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 10 2.3 Tm /F1 9.3 Tf 11.6 TL .5 0 Td (Troubleshot MT4, MT5, cTrader and TradingView issues, analyzed recurring faults and maintained SOPs.) Tj T* -0.5 0 Td ET
+Q
+Q
+q
+1 0 0 1 42.1378 259.6898 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 0 cm
+q
+BT 1 0 0 1 0 2.3 Tm 11.6 TL /F2 9.3 Tf 0 0 0 rg (Freelance Web Developer) Tj /F1 9.3 Tf ( \227 Fiverr) Tj T* ET
+Q
+Q
+q
+1 0 0 1 393 0 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.3 Tm /F1 9.3 Tf 11.6 TL 28.5712 0 Td (Mar 2021 \226 Dec 2024) Tj T* -28.5712 0 Td ET
+Q
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 42 235.4898 cm
+q
+BT 1 0 0 1 1 13.9 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 10 13.9 Tm /F1 9.3 Tf 11.6 TL .5 0 Td (Delivered responsive web apps with React, Next.js, Tailwind CSS and Material UI, turning Figma designs into working) Tj T* -0.5 0 Td (interfaces and optimizing assets.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42.1378 220.8898 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 0 cm
+q
+BT 1 0 0 1 0 2.3 Tm 11.6 TL /F2 9.3 Tf 0 0 0 rg (Front-End Developer) Tj /F1 9.3 Tf ( \227 CZX Inc.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 393 0 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.3 Tm /F1 9.3 Tf 11.6 TL 30.115 0 Td (Jan 2018 \226 Mar 2019) Tj T* -30.115 0 Td ET
+Q
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 42 196.6898 cm
+q
+BT 1 0 0 1 1 13.9 Tm /F1 10 Tf 12 TL 0 0 0 rg (\177) Tj ET
+0 0 0 rg
+BT 1 0 0 1 10 13.9 Tm /F1 9.3 Tf 11.6 TL .5 0 Td (Developed and tested customer-facing interfaces from concept to delivery, with exposure to PHP, SQL and Node.js) Tj T* -0.5 0 Td (backend work.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 179.0898 cm
+q
+.078431 .239216 .4 rg
+BT 1 0 0 1 0 1.1 Tm /F2 10.5 Tf 11.6 TL (EDUCATION) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 177.4898 cm
+q
+.6 w
+1 J
+.078431 .239216 .4 RG
+n 0 0 m 511.2756 0 l S
+Q
+Q
+q
+1 0 0 1 42.1378 148.2898 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 0 cm
+q
+BT 1 0 0 1 0 13.9 Tm 11.6 TL /F2 9.3 Tf 0 0 0 rg (B.Sc. Computer Science & Engineering) Tj /F1 9.3 Tf ( \227 East West University) Tj  T* (Major: Software Engineering | Minor: Artificial Intelligence) Tj T* ET
+Q
+Q
+q
+1 0 0 1 393 11.6 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.3 Tm /F1 9.3 Tf 11.6 TL 36.8296 0 Td (Expected Sep 2027) Tj T* -36.8296 0 Td ET
+Q
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 42.1378 133.6898 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 0 cm
+q
+BT 1 0 0 1 0 2.3 Tm 11.6 TL /F2 9.3 Tf 0 0 0 rg (Higher Secondary Certificate \(HSC\)) Tj /F1 9.3 Tf ( \227 Comilla Victoria Government College | GPA 5.00/5.00) Tj T* ET
+Q
+Q
+q
+1 0 0 1 393 0 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.3 Tm /F1 9.3 Tf 11.6 TL 97.3168 0 Td (2022) Tj T* -97.3168 0 Td ET
+Q
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 42.1378 119.0898 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 0 cm
+q
+BT 1 0 0 1 0 2.3 Tm 11.6 TL /F2 9.3 Tf 0 0 0 rg (Secondary School Certificate \(SSC\)) Tj /F1 9.3 Tf ( \227 Comilla Zilla School | GPA 5.00/5.00) Tj T* ET
+Q
+Q
+q
+1 0 0 1 393 0 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.3 Tm /F1 9.3 Tf 11.6 TL 97.3168 0 Td (2020) Tj T* -97.3168 0 Td ET
+Q
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 42 101.4898 cm
+q
+BT 1 0 0 1 0 1.1 Tm 11.6 TL /F2 10.5 Tf .078431 .239216 .4 rg (CERTIFICATIONS & LANGUAGES) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 99.88976 cm
+q
+.6 w
+1 J
+.078431 .239216 .4 RG
+n 0 0 m 511.2756 0 l S
+Q
+Q
+q
+1 0 0 1 42 73.68976 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 13.9 Tm /F1 9.3 Tf 11.6 TL (React \(HackerRank, 2021\); Front End Libraries, JavaScript Algorithms and Data Structures, Responsive Web Design) Tj T* (\(freeCodeCamp, 2021\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 42 62.08976 cm
+q
+BT 1 0 0 1 0 2.3 Tm 11.6 TL /F2 9.3 Tf 0 0 0 rg (Languages:) Tj /F1 9.3 Tf ( English, Japanese \(currently pursuing JLPT N3\)) Tj T* ET
+Q
+Q
+ 
+
+endstream
 endobj
 11 0 obj
 <<
-/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 10 0 R ] /Contents 15 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 14 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
+/F1 12 0 R
+/F2 13 0 R
+/F3 14 0 R
 >>
 endobj
 12 0 obj
 <<
-/PageMode /UseNone /Pages 14 0 R /Type /Catalog
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 13 0 obj
 <<
-/Author (Tanvin Adnan Turag) /CreationDate (D:20261222080416+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261222080416+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (\(unspecified\)) /Title (Tanvin Adnan Turag \204 CV) /Trapped /False
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 14 0 obj
 <<
-/Count 1 /Kids [ 11 0 R ] /Type /Pages
+/BaseFont /Helvetica-Oblique
+/Encoding /WinAnsiEncoding
+/Name /F3
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 15 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 3522
+/Author (Tanvin Adnan Turag)
+/CreationDate (D\07220261222080416\05300\04700\047)
+/Creator (\050unspecified\051)
+/Keywords ()
+/ModDate (D\07220261222080416\05300\04700\047)
+/Producer (ReportLab PDF Library \055 \050opensource\051)
+/Subject (\050unspecified\051)
+/Title (Tanvin Adnan Turag \204 CV)
+/Trapped /False
 >>
-stream
-Gb!#^>Beg[&q801R&:p8/()"#Ussfq7@%G[nti53G'j,g;il["+rC<eURqJ[*Inhufb@rJNjHdH[!BPo0_<OJ!$/<6a"bVJ%IefN#=f7`0$G*hFKI1>VD+UTq=;NST'X$"oNeNT+8#(4]OBJZ^[!mf\_b,EI)'sEndQ)iP[f%o>N<4G\@*I1p%52b)+e^J!lK:M&t!6^/Dn;11X,ip"oaBD]0cIh,'7JmY1:u&S=Ud&MfEQ]ARQXa;&a2&I%bG7TJ0-,/>6%Yhf+h!E@4^2\q[]`*rjSthP``d\(l9=>g&Mu30p3&i4qTbWiC$J,1iWMJs'\=k#AK[KqJ3i*5Hc'[*7t4n;:)9V6i1Oi'5CB@BgR;Fe`:!Y3#\)]jd:4dlC(.QiiWo.&+kpBU'JfR9F0'k*Zg<=XK]th@mkTes\KHlNW[RPh9t,B,a"gC#,6,$9t)O$nqV7/?`]/n)X:`Mg%D:$,63(-8FtkTna7cS8LHG+ac8J+8?Qq[][7Zo>+JtdcYh#DkiG4UQHgC(klJ@OuX7M609%^'J:KI/PDD6-D.h^_f,ZmQ>gj>%Mh1L,b5$5i$o7J1ZC_k\C;,)F\upLDeRAD2,0;=mkY_0#h^sVE>Z$h%0RFt;)DJ8q]t#H(.h&,U)%"8+d6++.K-9Jca""d9hN;oYZ)KKk?P$`T]**'[Q-Rr8GikOi(5BqI%s_)3B2nQ]S;YeZkaZRUJ*ALJQ-U-'b1S[(i1lfS"7#Sn<eC%Lc18]&XCe'9bP00ojCNl=2fDn_$Pu(5pI?^DoDKtpm`XhMc0H]m5dld-q`(+(D'i_Y4(".'HD-],(1Q`:"+?^%7U:Hc=;6n"3D6L`$l9TV2?^FK3E;8D)K;(hs4?Rms20%)ip"T-_oW7_I"Y=C"OuhY6+>("b#!N2#Olp@:kD,Q]WSZ59%itC!iqK;B%f_)cB)SASW:^5@)!=6QS4(0Yqlo42Kr*Cj(AB58k5OZoo$Adib(1.!n6OKR/quE'`[?=3Lk:l<@lK3,HJ=`en.LL/4"&/Y,028=lno;7()&4QUX!Zl=Kh"_NbihrGe-4:Z!X4J0\ac0V)9]2.#EO=5]\22ZZ[Vd:)g_CQuo_/YbEPA;_3-TkQ&_tRcSRDKnu*:;73pH,t[9TU["0[`=t@EK5Mr=;Si_f9jRTeSPE*B"ee)t`iDM8pGlSCEo_SXuL4:T*B3]#gIUBHo6<OV,3;WY8;TP4h9$C)\!m`;Fe:0mKs#pO;isBc(a8p+=.S</>U<+oZpMC)[.:3&qnO%9Obb:_h#a6^,CI@E7d2D&`SURfXp^9QFXkN?/h41+&Jp_3QV%BT)=\P4Y.BH%'c,EBK[IU-d2p<S>EN!2JY#5p(DZ25I7:_!l'UHSqk<a/3q7?#RAQ_+!=6k@mPKItJg-j8+1Og?k/lZrXeVnuT[:,G?[c%g)e>A!$:l_]G7;5sbNc-P'D/#a$OR_RaKR/2be<FE$<+;JV*-*@B8\7MQ=)cFZ%)YiW)om:^qHf:'4rSuPF5VtB*LBtSNJV%_op(a[dR6-%h"j;o2W.)o-Id'51CFpA%S]L??ib`(>f=fmd^ODN4,7%P#ijG8$mM5"T3KpUb5UDXV=U_6h+EuSJ]9YcNW`<B-oA1s=;q?BtMA28DFr*9tU9bkl0As9hJaOZf%m&bjkjCe'8dP%LtBVe64;8bDR15VCA7P<3Xn#7\<kMb!&S]4V2ZR1HJP=-q&niW,)H"q)NVNk8MqkR_LK%DkZC4+2:YEL3f/gj*&0A$nATW>ThJ1BF)F%&/Q;qOE6=CZd!`bX8oZ_1N0VOT6f5KdW'1%ol$ZgXc!]j.j*L6/%4=<"5b0i#F'YXT#"HOiEWAEYK.U%pS.jga":Jj$6co5N0]!2ef1<nH^BqZ.A"`87s`:#=7`5tgP[('5-`9D\dk,W.;RoJjFhYIItiR4<L6ka8'NU\:?n:"+N`[C@irfF+N[^0EA+>n3%LkXN)S0^p"=ZKo$t!qXs*fao$lW5oE*&12FkUX6B.lBZW*UEo[SX,c*s,]<):-d.J#l&YSCO"Q6KRDFL@e0O[DaAjTk&Z/nna:'e12PZqsn,MT4di-NpW:4?@fo?WXV0Y[+NV/H)fYhlFAaod/#E&jS6/h,5U-V;4"bhcNZ!Mj/)gl\"+#8pl<XigALB*:`$->S!Hc/JRLAM&8jVEosJ"2QQ-KES&\5B%dGk(I%*;R7=o.7oVAEpp8rWlH&B,*E-G1]_ck*PQ1?s:)jdKgV3dk]ST,3'07h>f^/8&IiK>h=.I/_GhG)O[oeCj$jP[A\X'cPtBC8$>rLVj4*Vqb'Y#=D#cR2GL(_b`Na@`1tG>*-!5=2[kPn(Bf&#e/h[b_/oR'aRVrH&(<@IBR@:+VN%QhDKFN.Y+fn=lJ25Z`@7\3OK?7UZZDN*-o4#o=m^R3:Rl>$lH61'jFTi8NRRt`U-dt?89I2U*PP5"j/pEh_];_8k`nCXT+^M%;D-K!%92tCTVD1&W,VY5&#Rs49//UA)Jn1-#pN':"C&On'gmSd7WP3lfCX:pS!>:Cikhd<bEQe*WS!XTm>#:t=G-,f^J0gfXK^l:>b8IASgC47F2UcA$p+g,iX/Fmh)6=#D2;f8B?E/'ApLHS)l'mXUr50dSV+jfkWPWMTOB2UP/SnpaOYXd!/Q##QLtFs0R\X+3tddtVOd^W?=?Bo4W5gD/^,?5#k:%jc-qR^fI.JkQC1.Io0bZ,c1&q+rODH<A"n7^+5Zl:@_7V+1VmO@a6_`W8_>."9_SJ&IW\*:6r[_p+)=k'9O8dFjdI</em3qsG)XsG(VP.?X-_5PJj`&QneC\^rM>8m;Gu&dIZ)Rk?M7B%UY,t<N:hq^2o9V-k8uBLUAZu41GGB%(\7^do^fRT6.j)]_+n5rpJ\^O/=jU`b4LR"RJShuYLS%]rYoD]aV#=/N0M!:.\gT!pfajX75S#58Bpb1hR)kcVI*7SYq=P9cB$;r%Z2.7fFOtgamFQI2g7'K@.8cmfAWXTE&K^<D3c#dVr#V]p+$mHR9B0\eb8`<(g/QPlSQN$KJ:8(O)Y--]!9!tYJp\qrpREis-2`hQIlq:.n?]Tr@u+6;#?s%hf,;S&GR,t3VV%U28N[XA%'nH)`-$3o?WR7H'LJ\MZ=]G`I:a@F\#G:5_?U9XZk?uWPtBQhWks=A%#Y,WR<<^F!<M('`PC\*00_Nc8a-$NX>X',/pft^^#l5Q^G1r&W^G5Uc:@VcA0cQD#6I>^'AB_!m>Z_IPDGuHaiYGcE2$^IV5;L'mtMooIsHW2gNaDi?NaMV`>Nrrs38l:NeXBdb2+q?D)#_CKjcoZ[+_P?d'ieP8n4&KUV/poY[TcLN2>i.5mR70*;/B^E!VSl3<5mdSMQ#L77@se&=paOQ<ui\EN%dItJmmTF&c*>mV^BD@J(&OUU7rVP%+pF3\@29F/lI)&>j9rC4m6F7QH$>kuXkASZkPI"^U&7+UU'C?(WoY"k7aXY9OA$t=S-j@Yo.P(ZGu$G,iN^NiF-+YsT)+/e9X3;">k$#feJ_j#a"~>endstream
 endobj
 xref
 0 16
 0000000000 65535 f 
-0000000061 00000 n 
-0000000112 00000 n 
-0000000219 00000 n 
-0000000331 00000 n 
-0000000507 00000 n 
-0000000689 00000 n 
-0000000867 00000 n 
-0000001037 00000 n 
-0000001211 00000 n 
-0000001326 00000 n 
-0000001513 00000 n 
-0000001768 00000 n 
-0000001838 00000 n 
-0000002137 00000 n 
-0000002198 00000 n 
+0000000015 00000 n 
+0000000083 00000 n 
+0000000142 00000 n 
+0000000391 00000 n 
+0000000576 00000 n 
+0000000782 00000 n 
+0000000975 00000 n 
+0000001157 00000 n 
+0000001343 00000 n 
+0000001547 00000 n 
+0000012336 00000 n 
+0000012391 00000 n 
+0000012499 00000 n 
+0000012612 00000 n 
+0000012728 00000 n 
 trailer
 <<
-/ID 
-[<539a80e34d60e98fac08dac140df6487><539a80e34d60e98fac08dac140df6487>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 13 0 R
-/Root 12 0 R
 /Size 16
+/Root 1 0 R
+/Info 15 0 R
+/ID [ <539a80e34d60e98fac08dac140df6487> <539a80e34d60e98fac08dac140df6487> ]
 >>
 startxref
-5812
+13063
 %%EOF
