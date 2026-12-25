@@ -17,31 +17,34 @@ const { projects } = Astro.props;
       const detail = project.stack?.length
         ? project.stack.join(" · ")
         : (project.status ?? "");
+      const links = project.links ?? [];
 
-      return project.href ? (
-        <a
-          class="row"
-          href={project.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${project.title} — ${project.linkLabel ?? project.href} (opens in a new tab)`}
+      return (
+        <div
+          class:list={[
+            "row",
+            "project-row",
+            links.length > 0 && "project-row--linked",
+          ]}
         >
           <span>{number}</span>
           <h3>{project.title}</h3>
-          <div>
-            {project.summary}
-            {detail && <small>{detail}</small>}
-          </div>
-          <span aria-hidden="true">↗</span>
-        </a>
-      ) : (
-        <div class="row">
-          <span>{number}</span>
-          <h3>{project.title}</h3>
-          <div>
-            {project.summary}
-            {detail && <small>{detail}</small>}
-          </div>
+          <div>{project.summary}{detail && <small>{detail}</small>}</div>
+          {links.length > 0 && (
+            <div class="project-links">
+              {links.map((link) => (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.title} — ${link.label} (opens in a new tab)`}
+                >
+                  {link.label}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       );
     })

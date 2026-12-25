@@ -1,1 +1,49 @@
-/* Selected work rows use the shared editorial row styles in base.css. */
+/* Selected work rows use the shared editorial row styles in base.css:
+   numbered rows with thin top rules and no cards. */
+
+.project-row--linked {
+  grid-template-columns: 60px minmax(0, 1fr) minmax(0, 1fr) auto;
+  transition: translate 0.5s, border-color 0.5s;
+}
+
+.project-row--linked:hover,
+.project-row--linked:focus-within {
+  translate: 18px 0;
+  border-color: var(--accent);
+}
+
+.project-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.project-links a {
+  color: var(--accent);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.project-links a:hover {
+  border-color: currentColor;
+}
+
+@media (max-width: 700px) {
+  .project-row--linked {
+    grid-template-columns: 36px 1fr;
+  }
+
+  .project-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 6px 18px;
+    grid-column: 2;
+  }
+}

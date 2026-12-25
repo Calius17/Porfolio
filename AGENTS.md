@@ -32,9 +32,13 @@ colour, spacing, the time controls, and the WebGL scene.
   - Role, location, availability: Backend Engineer, Dhaka, open to work. The rotating
     hero roles are `Full Stack Engineer`, `AI Engineer`, and `Backend Engineer` (these
     replace the role labels in the design file).
-  - Projects: EWU AI Assistant (answers university questions in Bengali, Banglish, and
-    English; React, TypeScript, Gemini API), DualKey (Python/Flask payment authorization
-    prototype, `github.com/Calius17/Dualkey`), and PayGuard (payment ledger, in progress).
+  - Projects: EWU AI Assistant (an educational web app answering questions about East
+    West University in Bengali, Banglish and English, with a tuition fee calculator;
+    React, TypeScript, Vite, Tailwind CSS, Node.js, Express, Vercel Functions, Google
+    Gemini API; Live `https://ewu-ai-assistant.vercel.app` and Code
+    `https://github.com/Calius17/ewu-ai-assistant`), DualKey (Python/Flask payment
+    authorization prototype, Code `github.com/Calius17/Dualkey`), and PayGuard (payment
+    ledger, in progress, no link).
   - About: BSc. in Computer Science & Engineering at East West University; Software
     Engineering major, AI minor; expected graduation Sep 2027; studying for JLPT N3.
   - Journey (newest first): four roles with organisations and exact month/year ranges.
@@ -70,7 +74,7 @@ src/
   components/
     Backdrop.astro        fixed single-canvas scene, CSS gradient fallback, time controls
     Hero.astro            navigation, hero copy, rotating role
-    Projects.astro        Selected work editorial rows
+    Projects.astro        Selected work numbered editorial rows with labelled project links
     About.astro           education facts + current JLPT N3 study
     Journey.astro         newest-first timeline with dates
     Skills.astro          grouped skills derived from supplied facts
@@ -99,7 +103,11 @@ public/
 `src/pages/index.astro` renders `<Backdrop />` as a fixed aria-hidden scene and the time
 controls, then the site content: navigation and hero header, followed by `<main>` with
 `Projects`, `About`, `Journey`, `Skills`, `Contact`, and ending with `Footer`. Projects uses
-the editorial `Selected work` row list from the approved design.
+the editorial `Selected work` row list from the approved design (numbered rows with thin
+top rules, no cards). Project data lives in `src/data/site.ts`: EWU AI Assistant shows both
+its `Live` and `Code` links, DualKey shows a visible `Code` link to its repository, and
+PayGuard has no link. Works without a live site show a labelled repository link rather than
+a bare arrow.
 
 ## Theme tokens
 
@@ -153,7 +161,7 @@ self-hosted from `public/fonts/`.
 - Keyboard support: skip link to `#main` is the first focusable element, `:focus-visible`
   outlines are visible (`1px solid var(--accent)`), and `main` has `tabindex="-1"` as the
   skip target. In-page anchor links keep working with smooth scrolling.
-- External links (`EWU AI Assistant`, `DualKey`, `GitHub`, `LinkedIn`) use
+- External links (EWU AI Assistant live site and code, DualKey code, GitHub, LinkedIn) use
   `target="_blank"`, `rel="noopener noreferrer"`, and accessible labels that mention the
   new tab.
 - Japanese text carries `lang="ja"`.
@@ -163,8 +171,8 @@ self-hosted from `public/fonts/`.
 Responsive notes:
 
 - Design breakpoint: at ≤700px the editorial rows collapse to `36px 1fr`, the row detail
-  and trailing cell move to column 2, and the time pill centres with tighter button
-  padding.
+  and trailing cell (including project `Live`/`Code` links) move to column 2, and the time
+  pill centres with tighter button padding.
 - Navigation, header, and sections use the design's `7vw` inline padding; the header is at
   least `88vh` tall with `9vh` top padding; sections use `170px 150px` block padding and
   the transparent-to-ink gradient over the first `140px`.

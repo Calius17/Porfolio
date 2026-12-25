@@ -1,10 +1,14 @@
+export interface ProjectLink {
+  readonly label: string;
+  readonly href: string;
+}
+
 export interface Project {
   readonly title: string;
   readonly summary: string;
   readonly status?: string;
   readonly stack?: readonly string[];
-  readonly href?: string;
-  readonly linkLabel?: string;
+  readonly links?: readonly ProjectLink[];
 }
 
 export interface Milestone {
@@ -54,17 +58,31 @@ export const about = {
 export const projects: readonly Project[] = [
   {
     title: "EWU AI Assistant",
-    summary: "Answers university questions in Bengali, Banglish and English.",
-    stack: ["React", "TypeScript", "Gemini API"],
-    href: "https://github.com/Calius17/ewu-ai-assistant",
-    linkLabel: "github.com/Calius17/ewu-ai-assistant",
+    summary:
+      "An educational web app answering questions about East West University in Bengali, Banglish and English, with a tuition fee calculator.",
+    stack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Vercel Functions",
+      "Google Gemini API",
+    ],
+    links: [
+      { label: "Live", href: "https://ewu-ai-assistant.vercel.app" },
+      {
+        label: "Code",
+        href: "https://github.com/Calius17/ewu-ai-assistant",
+      },
+    ],
   },
   {
     title: "DualKey",
     summary: "Payment authorization prototype.",
     stack: ["Python", "Flask"],
-    href: "https://github.com/Calius17/Dualkey",
-    linkLabel: "github.com/Calius17/Dualkey",
+    links: [{ label: "Code", href: "https://github.com/Calius17/Dualkey" }],
   },
   {
     title: "PayGuard",

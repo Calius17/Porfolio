@@ -30,11 +30,17 @@ GSAP/Lenis dependencies were removed.
     breakpoint, Shippori Mincho headings, and the fixed time pill.
   - Navigation (`T · A · T`, Work, About, Contact, GitHub), hero copy
     (`Dhaka · Open to work`, name, and reduced-motion/all-role markup), and Selected
-    work rows match the approved design. The rotating role cycles through
+    work rows match the approved design. Projects is rebuilt as the design's numbered
+    editorial rows with thin top rules and no cards, driven by `src/data/site.ts`:
+    EWU AI Assistant shows both `Live` and `Code` links plus its full stack and tuition
+    fee calculator summary, DualKey shows a visible `Code` link to its repository, and
+    PayGuard is an unlinked row marked `In progress`. Works without a live site show a
+    labelled repository link instead of a bare arrow. Linked project rows shift with
+    `translate` on hover/focus so descriptions never reflow. The rotating role cycles through
     `Full Stack Engineer`, `AI Engineer`, and `Backend Engineer`; all three are available to
-    screen readers once and shown together under reduced motion. EWU AI Assistant from the
-    design was added to `src/data/site.ts`; existing About, Journey, Skills, Contact, and
-    Footer content was retained and restyled in the same editorial language.
+    screen readers once and shown together under reduced motion. Existing About, Journey,
+    Skills, Contact, and Footer content was retained and restyled in the same editorial
+    language.
   - Content rules remain in place: newest-first Journey with `<time datetime="YYYY-MM">`,
     derived Skills, and direct GitHub, email, and LinkedIn contact links. Role is
     `Backend Engineer`; availability reads "Open to work".
@@ -52,6 +58,13 @@ GSAP/Lenis dependencies were removed.
 
 - `npm run check`: 0 errors, 0 warnings, 0 hints.
 - `npm run build`: succeeds; static output in `dist/`.
+- Projects data/HTML check: built `dist/index.html` contains numbered rows `01`–`03` with
+  no card markup; EWU AI Assistant has the tuition fee calculator summary, full stack
+  (`React` through `Google Gemini API`), and both `Live`
+  (`https://ewu-ai-assistant.vercel.app`) and `Code`
+  (`https://github.com/Calius17/ewu-ai-assistant`) links; DualKey shows a visible `Code`
+  link to `https://github.com/Calius17/Dualkey` (no bare arrow-only row link); PayGuard
+  has no link and shows `In progress` with no leading whitespace in its summary.
 - Built HTML/browser check: title `Tanvin Adnan Turag — Backend Engineer`, meta description
   `Tanvin Adnan Turag is a backend engineer in Dhaka, open to work.`, nav links
   Work/About/Contact/GitHub, hero `Dhaka · Open to work`, and role list all present.
