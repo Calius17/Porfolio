@@ -18,6 +18,18 @@ GSAP/Lenis dependencies were removed.
     shooting stars, and torii geometry values.
   - Time-of-day controls (Dawn, Day, Dusk, Night, Auto) match the design and update the
     scene; Auto is off under reduced motion.
+  - Bilingual label swaps (`src/components/SwapLabel.astro`, `labels` in `src/data/site.ts`,
+    `.swap` styles in `src/styles/base.css`): nav links (Work/作品, About/自己紹介,
+    Contact/連絡先, Resume/履歴書), section headings (Selected work/主な作品,
+    About/自己紹介, Journey/経歴, Skills/技術, Contact/連絡先, Resume/履歴書), hero
+    availability (Open to remote work/リモート勤務希望) and name
+    (Tanvin Adnan Turag/タンヴィン・アドナン・トゥラグ), and Dawn/Day/Dusk/Night time
+    buttons (夜明け/昼/夕暮れ/夜) fade from English to Japanese and back on hover (hover-capable
+    pointers only) or keyboard `:focus-visible`. Both strings share one grid cell (name
+    uses an overlaid centered Japanese line) so no box changes size; Japanese spans carry
+    `lang="ja"` and `aria-hidden="true"` so screen readers receive the English label once.
+    Touch first taps were verified on nav links and time buttons. GitHub and Auto stay
+    English-only.
   - Drawing stops when the document is hidden, when the canvas is not intersecting, or when
     the canvas is fully covered by opaque content (checked with viewport samples on scroll
     and resize). It resumes automatically.
@@ -28,8 +40,8 @@ GSAP/Lenis dependencies were removed.
   - Tokens and layout match the design: `#060b15` ink, `#f4efe6` text, `#f4efe633` lines,
     `#e9a178` accent, `7vw` inline padding, `88vh` hero, editorial rows with the `700px`
     breakpoint, Shippori Mincho headings, and the fixed time pill.
-  - Navigation (`T · A · T`, Work, About, Contact, GitHub), hero copy
-    (`Dhaka · Open to work`, name, and reduced-motion/all-role markup), and Selected
+  - Navigation (`T · A · T`, Work, About, Contact, Resume, GitHub), hero copy
+    (`Dhaka · Open to remote work`, name, and reduced-motion/all-role markup), and Selected
     work rows match the approved design. Projects is rebuilt as the design's numbered
     editorial rows with thin top rules and no cards, driven by `src/data/site.ts`:
     EWU AI Assistant shows both `Live` and `Code` links plus its full stack and tuition
@@ -49,7 +61,9 @@ GSAP/Lenis dependencies were removed.
     chose `Keep the current groups`), and `AGENTS.md` records that confirmation.
   - Content rules remain in place: newest-first Journey with `<time datetime="YYYY-MM">`,
     owner-confirmed Skills groups, and direct GitHub, email, and LinkedIn contact links.
-    Role is `Backend Engineer`; availability reads "Open to work".
+    Role is `Backend Engineer`; availability reads "Open to remote work".
+    `.about-row` now uses `minmax(0, 1fr)` tracks above 700px (with `min-width: 0` on
+    `.about-list`), fixing horizontal overflow at 701–900px viewport widths.
   - **Contact (`Contact.astro`, `contact.css`)**: rebuilt in the editorial row style with
     email (`01`), LinkedIn (`02`), and GitHub (`03`), using the owner-confirmed
     `turag17@gmail.com` and `https://www.linkedin.com/in/taturag/`. The email row keeps a
@@ -58,7 +72,8 @@ GSAP/Lenis dependencies were removed.
   - **Resume (`Resume.astro`, `resume.css`)**: last section before the footer, added to the
     nav. Data points at the fixed path `/resume/cv.pdf` (`public/resume/cv.pdf`, supplied
     by the owner). `View resume` opens the PDF in a new tab with an accessible label; a
-    `Download` link uses the same path with `download`.
+    `Download` link uses the same path with `download`. The detail column shows only
+    `PDF document` in the accent colour; the raw `cv.pdf` filename label was removed.
   - **About portrait (`About.astro`, `about.css`)**: `public/portrait.jpg` (owner-supplied,
     1280×1280) is shown in a simple thin-lined frame beside the About rows. The owner asked
     to avoid the earlier portrait-moon reveal animation; no moon overlay or animation is
@@ -69,9 +84,11 @@ GSAP/Lenis dependencies were removed.
     `package-lock.json` no longer include `gsap` or `lenis`.
 - **Fonts**: regenerated self-hosted subset woff2 files from the Google Fonts OFL originals
   with real Shippori Mincho 400/500/600 and Zen Kaku Gothic New 300/400/500/700 weights,
-  covering the site's ASCII/punctuation, source arrows (`↑←→↓`), and existing Japanese
-  decoration glyphs; OFL licenses remain. `fonts.css` and preloads now point at the actual
-  400/300 faces used by the design.
+  covering the site's ASCII/punctuation, source arrows (`↑←→↓`), existing Japanese
+  decoration glyphs, and the new bilingual label glyphs (including `履 主 な リ モ ー ト
+  勤 務 希 望 昼 夕 暮 れ タ ン ヴ ィ ・ ア ド ナ ゥ ラ グ`); OFL licenses remain.
+  `fonts.css` and preloads point at the actual 400/300 faces used by the design. All seven
+  regenerated files were verified to contain every current bilingual label glyph.
 - **Docs**: `AGENTS.md` rewritten for the sea-shrine design (content, accessibility, and
   deployment rules kept; old visual direction rules removed); README updated.
 
@@ -106,10 +123,25 @@ GSAP/Lenis dependencies were removed.
   `Tanvin Adnan Turag is a backend engineer in Dhaka, open to work.`, nav links
   Work/About/Contact/GitHub, hero `Dhaka · Open to work`, and role list all present.
   Shippori Mincho 400 and Zen Kaku Gothic New 300 loaded; no console errors.
-- Nav width measured with the loaded font in-browser (before Resume was added): at 360px
-  wide the tightened <=360px rule needed ~264px of the 309.6px content width. After adding
-  Resume, the widths were re-estimated from subset font metrics; in-browser re-measurement
-  is still pending with the rest of browser QA.
+- Nav width measured in-browser with the loaded font: 5-link nav with bilingual swap
+  labels fits at 320px (nav content right edge 297.6px within 22.4–297.6px padded area;
+  no overlap) and across 320–1920px with no horizontal overflow.
+- Bilingual swap QA (headless Chromium): all 16 swap labels show English by default
+  (`opacity: 1`/Japanese `0`), transition `opacity`, swap to Japanese on hover and on
+  keyboard focus (Dawn/Day/Dusk/Night and nav links verified with Tab + `:focus-visible`),
+  restore on unhover/blur, and keep host/swap/nav/time/section geometry unchanged.
+  Reduced motion disables the transition. CDP accessibility tree contains only English
+  names (including Work, About, Contact, Resume, Selected work, Journey, Skills, Dawn, Day,
+  Dusk, Night, Tanvin Adnan Turag) and no Japanese; every swap has one English span and one
+  `lang="ja"` `aria-hidden="true"` Japanese span. Touch context (`hover: none`) confirmed
+  first-tap navigation for About/Contact/Resume and first-tap Dawn button activation.
+  Overflow sweep at 320, 360, 375, 390, 480, 600, 700, 701, 720, 750, 768, 800, 850, 900,
+  950, 1024, 1280, 1440, and 1920px reported no horizontal overflow or time-pill clipping.
+- Built HTML/browser check: title `Tanvin Adnan Turag — Backend Engineer`, meta description
+  `Tanvin Adnan Turag is a backend engineer in Dhaka, open to remote work.`, nav links
+  Work/About/Contact/Resume/GitHub, hero `Dhaka · Open to remote work` with bilingual
+  availability/name, and role list all present.
+  Shippori Mincho 400 and Zen Kaku Gothic New 300 loaded; no console errors.
 - About facts corrected: BSc. in Computer Science & Engineering at East West University;
   expected graduation Sep 2027 is shown with the degree, and the JLPT N3 row no longer
   shows an expected date.
@@ -118,11 +150,11 @@ GSAP/Lenis dependencies were removed.
 
 ## Still broken / blocked / open
 
-- **Browser QA not yet run for the new sea-shrine scene or the latest sections.** Verify
-  WebGL rendering, time buttons, hidden-tab pause/resume, covered-canvas pause/resume, WebGL
-  fallback, reduced motion still frames, 320px+ horizontal overflow (especially the
-  5-link nav), copy-email button behavior, portrait frame, resume links, contrast, and
-  keyboard navigation in Chromium at minimum.
+- **Broader browser QA not yet run for the rest of the sea-shrine scene.** Bilingual swap,
+  touch first-tap, overflow, and reduced-motion label checks passed in headless Chromium;
+  still verify WebGL rendering/fallback, hidden-tab and covered-canvas pause/resume,
+  reduced-motion still frames for the scene, copy-email behavior, portrait frame, resume
+  links, contrast, and full keyboard navigation across the page.
 - **Optional `portrait-moon.jpg` reveal was explicitly dropped** at the owner's request
   ("avoid the moon reveal animation"); only `public/portrait.jpg` is used.
 - **Live deployment not yet updated.** The previous moonlit redesign is still what is live;

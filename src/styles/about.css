@@ -28,6 +28,13 @@
 
 .about-list {
   display: grid;
+  min-width: 0;
+}
+
+@media (min-width: 701px) {
+  .about-row {
+    grid-template-columns: 60px minmax(0, 1fr) minmax(0, 1fr) 30px;
+  }
 }
 
 .about-row h3 {

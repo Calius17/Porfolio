@@ -25,6 +25,11 @@ export interface SkillGroup {
   readonly items: readonly string[];
 }
 
+export interface BilingualLabel {
+  readonly en: string;
+  readonly ja: string;
+}
+
 /**
  * Public facts about the site owner and the site itself.
  * Only include details the owner has explicitly supplied.
@@ -35,10 +40,27 @@ export const site = {
   role: "Backend Engineer",
   roles: ["Full Stack Engineer", "AI Engineer", "Backend Engineer"],
   location: "Dhaka",
-  availability: "Open to work",
+  availability: "Open to remote work",
   github: "https://github.com/Calius17",
   githubLabel: "github.com/Calius17",
 } as const;
+
+/** Owner-supplied English/Japanese label pairs for hover and focus swaps. */
+export const labels = {
+  work: { en: "Work", ja: "作品" },
+  about: { en: "About", ja: "自己紹介" },
+  journey: { en: "Journey", ja: "経歴" },
+  skills: { en: "Skills", ja: "技術" },
+  contact: { en: "Contact", ja: "連絡先" },
+  resume: { en: "Resume", ja: "履歴書" },
+  selectedWork: { en: "Selected work", ja: "主な作品" },
+  remote: { en: "Open to remote work", ja: "リモート勤務希望" },
+  dawn: { en: "Dawn", ja: "夜明け" },
+  day: { en: "Day", ja: "昼" },
+  dusk: { en: "Dusk", ja: "夕暮れ" },
+  night: { en: "Night", ja: "夜" },
+  name: { en: site.name, ja: "タンヴィン・アドナン・トゥラグ" },
+} as const satisfies Record<string, BilingualLabel>;
 
 export const contact = {
   email: "turag17@gmail.com",

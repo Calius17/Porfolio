@@ -1,9 +1,10 @@
 ---
-import { skillGroups } from "../data/site";
+import { labels, skillGroups } from "../data/site";
+import SwapLabel from "./SwapLabel.astro";
 ---
 
 <section class="section skills" id="skills" aria-labelledby="skills-title">
-  <h2 id="skills-title">Skills</h2>
+  <h2 id="skills-title"><SwapLabel {...labels.skills} /></h2>
 
   <div class="skills-list">
     {

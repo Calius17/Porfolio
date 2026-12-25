@@ -1,5 +1,7 @@
 ---
 import type { Project } from "../data/site";
+import { labels } from "../data/site";
+import SwapLabel from "./SwapLabel.astro";
 
 interface Props {
   projects: readonly Project[];
@@ -9,7 +11,7 @@ const { projects } = Astro.props;
 ---
 
 <section class="section projects" id="work" aria-labelledby="work-title">
-  <h2 id="work-title">Selected work</h2>
+  <h2 id="work-title"><SwapLabel {...labels.selectedWork} /></h2>
 
   {
     projects.map((project, index) => {

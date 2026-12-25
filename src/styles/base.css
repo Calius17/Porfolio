@@ -164,8 +164,70 @@ h1 {
   border: 0;
 }
 
+/* Bilingual labels stack both strings in one cell so hover/focus never shifts layout. */
+.swap {
+  display: inline-grid;
+  grid-template-areas: "label";
+  align-items: baseline;
+  vertical-align: baseline;
+}
+
+.swap > span {
+  grid-area: label;
+  transition: opacity 0.28s ease;
+}
+
+.swap__ja {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.swap--name {
+  position: relative;
+  display: inline-block;
+}
+
+.swap--name .swap__ja {
+  position: absolute;
+  inset: 0;
+  font-size: 0.65em;
+  line-height: 1.15;
+  align-content: center;
+  display: grid;
+  text-wrap: wrap;
+  word-break: keep-all;
+}
+
+@media (hover: hover) {
+  .swap:hover .swap__en,
+  a:hover .swap .swap__en,
+  button:hover .swap .swap__en {
+    opacity: 0;
+  }
+
+  .swap:hover .swap__ja,
+  a:hover .swap .swap__ja,
+  button:hover .swap .swap__ja {
+    opacity: 1;
+  }
+}
+
+a:focus-visible .swap .swap__en,
+button:focus-visible .swap .swap__en {
+  opacity: 0;
+}
+
+a:focus-visible .swap .swap__ja,
+button:focus-visible .swap .swap__ja {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   #role {
+    transition: none;
+  }
+
+  .swap > span {
     transition: none;
   }
 

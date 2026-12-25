@@ -1,9 +1,10 @@
 ---
-import { milestones } from "../data/site";
+import { labels, milestones } from "../data/site";
+import SwapLabel from "./SwapLabel.astro";
 ---
 
 <section class="section journey" id="journey" aria-labelledby="journey-title">
-  <h2 id="journey-title">Journey</h2>
+  <h2 id="journey-title"><SwapLabel {...labels.journey} /></h2>
 
   <ol class="journey-list" data-journey-list>
     {

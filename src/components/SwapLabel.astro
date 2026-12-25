@@ -1,0 +1,13 @@
+---
+interface Props {
+  en: string;
+  ja: string;
+}
+
+const { en, ja } = Astro.props;
+---
+
+<span class="swap">
+  <span class="swap__en">{en}</span>
+  <span class="swap__ja" lang="ja" aria-hidden="true">{ja}</span>
+</span>

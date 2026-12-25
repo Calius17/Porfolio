@@ -14,6 +14,9 @@ Built with Astro and deployed to GitHub Pages at [taturag.me](https://taturag.me
   and a torii gate in calm water.
 - Time-of-day pill (Dawn, Day, Dusk, Night, Auto) fixed at the lower right and centred on
   small screens.
+- Bilingual hover/focus labels: navigation, section headings, the hero name and
+  availability, and the Dawn/Day/Dusk/Night buttons fade between English and Japanese
+  without layout shift; touch links work on the first tap.
 - Scene pauses when the tab is hidden or the canvas is fully covered, then resumes.
   Reduced motion draws a still frame that still updates when a time button is pressed.
 - CSS gradient fallback when WebGL is unavailable or JavaScript is off.
@@ -38,7 +41,7 @@ Built with Astro and deployed to GitHub Pages at [taturag.me](https://taturag.me
 
 All facts live in `src/data/site.ts`:
 
-- **Hero:** Tanvin Adnan Turag, Backend Engineer, Dhaka, open to work; rotating
+- **Hero:** Tanvin Adnan Turag, Backend Engineer, Dhaka, open to remote work; rotating
   hero roles (Full Stack Engineer, AI Engineer, Backend Engineer).
 - Navigation: T · A · T, Work, About, Contact, Resume, GitHub
   (`https://github.com/Calius17`).
@@ -70,8 +73,8 @@ for `taturag.me` pointing to GitHub Pages.
 ## Project layout
 
 ```
-src/data/site.ts          facts, projects, milestones, skills, contact, resume path
-src/components/           Backdrop + Hero, Projects, About, Journey, Skills, Contact, Resume, Footer
+src/data/site.ts          facts, projects, milestones, skills, contact, resume path, label pairs
+src/components/           Backdrop + Hero, SwapLabel, Projects, About, Journey, Skills, Contact, Resume, Footer
 src/scripts/scene.ts      WebGL sea-shrine shader, time controls, pause/resume
 src/layouts/              HTML shell, meta, font preloads, skip link
 src/pages/index.astro     page composition
@@ -83,5 +86,6 @@ public/                   CNAME, favicon, portrait.jpg, resume/cv.pdf, subset fo
 ## Fonts
 
 Shippori Mincho and Zen Kaku Gothic New are self-hosted as subset woff2 files under
-`public/fonts/` with their SIL Open Font License texts. New Japanese copy may require
-regenerating the subsets (see `AGENTS.md`).
+`public/fonts/` with their SIL Open Font License texts. The current subsets include the
+bilingual label glyphs; new Japanese copy may require regenerating the subsets (see
+`AGENTS.md`).

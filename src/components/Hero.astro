@@ -1,5 +1,6 @@
 ---
-import { site } from "../data/site";
+import { labels, site } from "../data/site";
+import SwapLabel from "./SwapLabel.astro";
 
 const nameParts = site.name.split(" ");
 const lastWord = nameParts.pop() ?? "";
@@ -11,10 +12,10 @@ const allRoles = site.roles.join(" · ");
 <nav aria-label="Primary">
   <span>T · A · T</span>
   <div>
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-    <a href="#resume">Resume</a>
+    <a href="#work"><SwapLabel {...labels.work} /></a>
+    <a href="#about"><SwapLabel {...labels.about} /></a>
+    <a href="#contact"><SwapLabel {...labels.contact} /></a>
+    <a href="#resume"><SwapLabel {...labels.resume} /></a>
     <a
       href={site.github}
       target="_blank"
@@ -27,8 +28,13 @@ const allRoles = site.roles.join(" · ");
 </nav>
 
 <header class="hero" id="top">
-  <p class="eye">{site.location} · {site.availability}</p>
-  <h1>{leadingNames}{lastWord && <><br />{lastWord}</>}</h1>
+  <p class="eye">{site.location} · <SwapLabel {...labels.remote} /></p>
+  <h1>
+    <span class="swap swap--name">
+      <span class="swap__en">{leadingNames}{lastWord && <><br />{lastWord}</>}</span>
+      <span class="swap__ja" lang="ja" aria-hidden="true">{labels.name.ja}</span>
+    </span>
+  </h1>
   <p id="role"><span class="role__all">{allRoles}</span><span class="role__current" aria-hidden="true">{initialRole}</span></p>
 </header>
 

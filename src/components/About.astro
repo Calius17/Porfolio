@@ -1,9 +1,10 @@
 ---
-import { about } from "../data/site";
+import { about, labels } from "../data/site";
+import SwapLabel from "./SwapLabel.astro";
 ---
 
 <section class="section about" id="about" aria-labelledby="about-title">
-  <h2 id="about-title">About</h2>
+  <h2 id="about-title"><SwapLabel {...labels.about} /></h2>
 
   <div class="about-layout">
     <div class="about-portrait">

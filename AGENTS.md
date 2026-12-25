@@ -29,7 +29,7 @@ colour, spacing, the time controls, and the WebGL scene.
   job titles, organisations, clients, testimonials, metrics, contact addresses, or social
   links.
 - Current facts in `src/data/site.ts` come from the owner's brief and the approved design:
-  - Role, location, availability: Backend Engineer, Dhaka, open to work. The rotating
+  - Role, location, availability: Backend Engineer, Dhaka, open to remote work. The rotating
     hero roles are `Full Stack Engineer`, `AI Engineer`, and `Backend Engineer` (these
     replace the role labels in the design file).
   - Projects: EWU AI Assistant (an educational web app answering questions about East
@@ -86,6 +86,7 @@ src/
   components/
     Backdrop.astro        fixed single-canvas scene, CSS gradient fallback, time controls
     Hero.astro            navigation, hero copy, rotating role
+    SwapLabel.astro       English/Japanese label pair with hidden Japanese
     Projects.astro        Selected work numbered editorial rows with labelled project links
     About.astro           framed portrait, education facts + current JLPT N3 study
     Journey.astro         newest-first vertical list with dates and scroll fade-in
@@ -136,6 +137,17 @@ status, while the email address itself remains a `mailto:` link without JavaScri
 is one editorial row with a `View resume` link to `/resume/cv.pdf` (new tab) and a
 `Download` link to the same fixed path.
 
+Bilingual swap labels (owner-supplied pairs in `src/data/site.ts`, rendered through
+`SwapLabel.astro`) apply only to the nav links (Work, About, Contact, Resume), section
+headings (Selected work, About, Journey, Skills, Contact, Resume), the hero availability
+label and name, and the Dawn/Day/Dusk/Night time buttons. English is the visible default;
+on hover over a hover-capable pointer or on keyboard `:focus-visible`, English fades out
+and Japanese fades in over the same grid cell (the name uses an overlaid, centered
+Japanese line) so box sizes never change. Hover rules are gated by `@media (hover: hover)`
+so touch links and buttons work on the first tap. Each Japanese span carries `lang="ja"`
+and `aria-hidden="true"`, leaving the English label available once to assistive tech.
+GitHub and Auto stay English-only.
+
 ## Theme tokens
 
 Defined in `src/styles/base.css` and taken directly from the approved design:
@@ -162,11 +174,11 @@ self-hosted from `public/fonts/`.
   values verbatim. Do not alter the shader or constants.
 - **Time controls:** Dawn (`data-h="6"`), Day (`12`), Dusk (`18.3`), Night (`22`), and Auto
   (`#auto`) buttons match the design. `Auto` is pressed initially unless reduced motion is
-  active.
+  active. Dawn, Day, Dusk, and Night fade between English and Japanese on hover/focus.
 - **Navigation and hero:** `T · A · T`, Work, About, Contact, Resume, and GitHub
   (`https://github.com/Calius17`) match the design's spacing on wide screens, tightening
   tracking and gaps at ≤600px, ≤480px, and ≤360px so the nav fits at 360px and 320px
-  without overflow. The eyebrow reads `Dhaka · Open to work`. The name is `Tanvin Adnan
+  without overflow. The eyebrow reads `Dhaka · Open to remote work`. The name is `Tanvin Adnan
   Turag`, and the role rotates through `Full Stack Engineer`, `AI Engineer`, and
   `Backend Engineer`. All three roles are present once for screen readers; with reduced
   motion they are shown together in one line of text and the visual rotation is off.
@@ -220,12 +232,13 @@ The woff2 files in `public/fonts/` are **hand-subsetted** (generated with `fontT
 `pyftsubset` from the Google Fonts OFL originals). The files carry the real design weights:
 Shippori Mincho 400/500/600 and Zen Kaku Gothic New 300/400/500/700. Each subset covers
 printable ASCII, punctuation, the arrows present in the source fonts (`↑`, `←`, `→`, `↓`),
-the kana already present, and the Japanese decoration characters needed by the current
-copy, including `自己紹介経歴技術連絡先`. `↗` is not present in either upstream font and
-falls back to a system symbol font. If you add new Japanese text or special glyphs, either
-regenerate the subsets from the original OFL fonts (Google Fonts: Shippori Mincho, Zen Kaku
-Gothic New) or replace the files. Keep the OFL license files alongside them and re-verify
-all declared weights contain the new glyphs.
+the kana already present, and all Japanese glyphs needed by the current copy, including the
+decoration characters (`自己紹介経歴技術連絡先`) and the bilingual labels (`作品履歴書主な作品リモート勤務希望夜明け昼夕暮れ夜タンヴィン・アドナン・トゥラグ`).
+`↗` is not present in either upstream font and falls back to a system symbol font. If you
+add new Japanese text or special glyphs, either regenerate the subsets from the original
+OFL fonts (Google Fonts: Shippori Mincho, Zen Kaku Gothic New) or replace the files. Keep
+the OFL license files alongside them and re-verify all declared weights contain the new
+glyphs.
 
 ## Deployment
 
