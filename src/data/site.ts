@@ -46,6 +46,11 @@ export const contact = {
   linkedinLabel: "linkedin.com/in/taturag",
 } as const;
 
+/** Fixed public path; replace the file in public/resume/ without touching markup. */
+export const resume = {
+  href: "/resume/cv.pdf",
+} as const;
+
 export const about = {
   degree: "BSc. in Computer Science & Engineering",
   school: "East West University",

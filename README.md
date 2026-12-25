@@ -5,7 +5,7 @@ Built with Astro and deployed to GitHub Pages at [taturag.me](https://taturag.me
 
 ## Highlights
 
-- One-page flow: **Hero → Selected work → About → Journey → Skills → Contact → Footer**.
+- One-page flow: **Hero → Selected work → About → Journey → Skills → Contact → Resume → Footer**.
 - Approved sea-shrine design from `design/taturag-sea-shrine.html`: ink `#060b15`
   background, warm `#f4efe6` text, `#e9a178` accent, hairline rules, Shippori Mincho
   headings, and editorial project rows.
@@ -18,7 +18,10 @@ Built with Astro and deployed to GitHub Pages at [taturag.me](https://taturag.me
   Reduced motion draws a still frame that still updates when a time button is pressed.
 - CSS gradient fallback when WebGL is unavailable or JavaScript is off.
 - Strict TypeScript, plain CSS (no UI kit or CSS framework), self-hosted subset fonts.
-- Direct contact links for GitHub, email, and LinkedIn.
+- Contact rows for email, LinkedIn, and GitHub, plus a copy-email button.
+- About portrait in a thin-lined frame (`public/portrait.jpg`).
+- Resume section with a View resume link to `/resume/cv.pdf` in a new tab and a
+  Download link (`public/resume/cv.pdf`).
 - Responsive down to 320px with keyboard skip link and visible focus styles.
 
 ## Commands
@@ -37,7 +40,8 @@ All facts live in `src/data/site.ts`:
 
 - **Hero:** Tanvin Adnan Turag, Backend Engineer, Dhaka, open to work; rotating
   hero roles (Full Stack Engineer, AI Engineer, Backend Engineer).
-- Navigation: T · A · T, Work, About, Contact, GitHub (`https://github.com/Calius17`).
+- Navigation: T · A · T, Work, About, Contact, Resume, GitHub
+  (`https://github.com/Calius17`).
 - **Projects:** EWU AI Assistant (answers university questions in Bengali, Banglish, and
   English; React, TypeScript, Gemini API), DualKey (payment authorization prototype,
   `github.com/Calius17/Dualkey`), and PayGuard (payment ledger, in progress).
@@ -45,8 +49,11 @@ All facts live in `src/data/site.ts`:
   Engineering major, AI minor; expected graduation Sep 2027; studying for JLPT N3.
 - **Journey:** four roles, newest first, each with month/year dates.
 - **Skills:** grouped strictly from the supplied facts (no proficiency ratings or extra tools).
-- **Contact:** GitHub (`github.com/Calius17`), email (`turag17@gmail.com`), and LinkedIn
-  (`linkedin.com/in/taturag`).
+- **About portrait:** `public/portrait.jpg` in a simple thin-lined frame.
+- **Contact:** email (`turag17@gmail.com`) with a copy-email button, LinkedIn
+  (`linkedin.com/in/taturag`), and GitHub (`github.com/Calius17`).
+- **Resume:** fixed path `/resume/cv.pdf` (`public/resume/cv.pdf`), with View resume
+  (new tab) and Download links.
 
 Only owner-supplied facts belong here. See `AGENTS.md` for content rules, the design source
 of truth, and the font-subsetting caveat.
@@ -63,14 +70,14 @@ for `taturag.me` pointing to GitHub Pages.
 ## Project layout
 
 ```
-src/data/site.ts          facts, projects, milestones, skills, placeholders
-src/components/           Backdrop + Hero, Projects, About, Journey, Skills, Contact, Footer
+src/data/site.ts          facts, projects, milestones, skills, contact, resume path
+src/components/           Backdrop + Hero, Projects, About, Journey, Skills, Contact, Resume, Footer
 src/scripts/scene.ts      WebGL sea-shrine shader, time controls, pause/resume
 src/layouts/              HTML shell, meta, font preloads, skip link
 src/pages/index.astro     page composition
 src/styles/               plain CSS, design tokens, scene, sections, responsive rules
 design/                   approved sea-shrine design source of truth
-public/                   CNAME, favicon, subset fonts + OFL licenses
+public/                   CNAME, favicon, portrait.jpg, resume/cv.pdf, subset fonts + OFL licenses
 ```
 
 ## Fonts

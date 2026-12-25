@@ -50,6 +50,21 @@ GSAP/Lenis dependencies were removed.
   - Content rules remain in place: newest-first Journey with `<time datetime="YYYY-MM">`,
     owner-confirmed Skills groups, and direct GitHub, email, and LinkedIn contact links.
     Role is `Backend Engineer`; availability reads "Open to work".
+  - **Contact (`Contact.astro`, `contact.css`)**: rebuilt in the editorial row style with
+    email (`01`), LinkedIn (`02`), and GitHub (`03`), using the owner-confirmed
+    `turag17@gmail.com` and `https://www.linkedin.com/in/taturag/`. The email row keeps a
+    `mailto:` link and adds a keyboard-operable copy-email button (Clipboard API with a
+    legacy fallback and a polite live status). Generic placeholder copy was removed.
+  - **Resume (`Resume.astro`, `resume.css`)**: last section before the footer, added to the
+    nav. Data points at the fixed path `/resume/cv.pdf` (`public/resume/cv.pdf`, supplied
+    by the owner). `View resume` opens the PDF in a new tab with an accessible label; a
+    `Download` link uses the same path with `download`.
+  - **About portrait (`About.astro`, `about.css`)**: `public/portrait.jpg` (owner-supplied,
+    1280×1280) is shown in a simple thin-lined frame beside the About rows. The owner asked
+    to avoid the earlier portrait-moon reveal animation; no moon overlay or animation is
+    included.
+  - **Docs**: `AGENTS.md` and `README.md` updated for Contact, Resume, the portrait frame,
+    the expanded nav, fixed asset paths, and removal of stale placeholder wording.
   - Removed `src/scripts/motion.ts` and `src/styles/backdrop.css`; `package.json` and
     `package-lock.json` no longer include `gsap` or `lenis`.
 - **Fonts**: regenerated self-hosted subset woff2 files from the Google Fonts OFL originals
@@ -63,7 +78,19 @@ GSAP/Lenis dependencies were removed.
 ## Verified
 
 - `npm run check`: 0 errors, 0 warnings, 0 hints.
-- `npm run build`: succeeds; static output in `dist/`.
+- `npm run build`: succeeds; static output in `dist/`, including `dist/portrait.jpg` and
+  `dist/resume/cv.pdf` (valid `%PDF-1.4` header).
+- Built HTML check after Contact/About/Resume changes: section order is
+  `work → about → journey → skills → contact → resume`, followed by the footer; nav
+  contains Work, About, Contact, Resume, GitHub; Contact has 01 Email, 02 LinkedIn,
+  03 GitHub, the `mailto:` address, copy-email button, and live status; About has
+  `/portrait.jpg` and no moon overlay; Resume has two `/resume/cv.pdf` links (`View resume`
+  with `target="_blank"`/`rel="noopener noreferrer"` and `Download` with `download`).
+- Nav width estimated with the real subset font metrics plus the responsive rules at
+  320px–1440px (including the new Resume link): fits with at least ~32px to spare at every
+  breakpoint (320px needs ~240px of 275px content; 601px needs ~484px of 517px).
+- Placeholder grep: no remaining "Placeholder" / "To be added" copy in source or docs
+  (only the AGENTS rule forbidding it).
 - Built HTML check after the About/Journey/Skills restyle: Journey has
   `data-journey-list`/`data-journey-item` markup, all four `<time datetime="YYYY-MM">`
   values (`2026-01` through `2019-03`), and the reveal script; Skills still lists the
@@ -79,8 +106,10 @@ GSAP/Lenis dependencies were removed.
   `Tanvin Adnan Turag is a backend engineer in Dhaka, open to work.`, nav links
   Work/About/Contact/GitHub, hero `Dhaka · Open to work`, and role list all present.
   Shippori Mincho 400 and Zen Kaku Gothic New 300 loaded; no console errors.
-- Nav width measured with the loaded font in-browser: at 360px wide the tightened <=360px
-  rule needs ~264px of the 309.6px content width; at 320px it still fits (275.2px content).
+- Nav width measured with the loaded font in-browser (before Resume was added): at 360px
+  wide the tightened <=360px rule needed ~264px of the 309.6px content width. After adding
+  Resume, the widths were re-estimated from subset font metrics; in-browser re-measurement
+  is still pending with the rest of browser QA.
 - About facts corrected: BSc. in Computer Science & Engineering at East West University;
   expected graduation Sep 2027 is shown with the degree, and the JLPT N3 row no longer
   shows an expected date.
@@ -89,10 +118,13 @@ GSAP/Lenis dependencies were removed.
 
 ## Still broken / blocked / open
 
-- **Browser QA not yet run for the new sea-shrine scene.** Verify WebGL rendering, time
-  buttons, hidden-tab pause/resume, covered-canvas pause/resume, WebGL fallback, reduced
-  motion still frames, 320px+ horizontal overflow, contrast, and keyboard navigation in
-  Chromium at minimum.
+- **Browser QA not yet run for the new sea-shrine scene or the latest sections.** Verify
+  WebGL rendering, time buttons, hidden-tab pause/resume, covered-canvas pause/resume, WebGL
+  fallback, reduced motion still frames, 320px+ horizontal overflow (especially the
+  5-link nav), copy-email button behavior, portrait frame, resume links, contrast, and
+  keyboard navigation in Chromium at minimum.
+- **Optional `portrait-moon.jpg` reveal was explicitly dropped** at the owner's request
+  ("avoid the moon reveal animation"); only `public/portrait.jpg` is used.
 - **Live deployment not yet updated.** The previous moonlit redesign is still what is live;
   the new design has not been committed/pushed or deployed.
 - **Skills list:** the owner was asked which technologies to list and chose to keep the

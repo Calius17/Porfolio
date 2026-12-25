@@ -5,35 +5,22 @@ import { contact, site } from "../data/site";
 <section class="section contact" id="contact" aria-labelledby="contact-title">
   <h2 id="contact-title">Contact</h2>
 
-  <a
-    class="row"
-    href={site.github}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label={`GitHub — ${site.githubLabel} (opens in a new tab)`}
-  >
+  <div class="row contact-row contact-row--email">
     <span>01</span>
-    <h3>GitHub</h3>
-    <div>
-      {site.githubLabel}
-      <small>Profile on GitHub.</small>
+    <h3><a href={`mailto:${contact.email}`}>Email</a></h3>
+    <div class="contact-detail">
+      <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      <small>Opens your mail app</small>
     </div>
-    <span aria-hidden="true">↗</span>
-  </a>
-
-  <a
-    class="row"
-    href={`mailto:${contact.email}`}
-    aria-label={`Email ${contact.email}`}
-  >
-    <span>02</span>
-    <h3>Email</h3>
-    <div>
-      {contact.email}
-      <small>Send me an email.</small>
-    </div>
-    <span aria-hidden="true">↗</span>
-  </a>
+    <button
+      class="copy-email"
+      type="button"
+      data-copy-email={contact.email}
+      aria-label={`Copy email address ${contact.email}`}
+    >
+      Copy email
+    </button>
+  </div>
 
   <a
     class="row"
@@ -42,12 +29,91 @@ import { contact, site } from "../data/site";
     rel="noopener noreferrer"
     aria-label={`LinkedIn — ${contact.linkedinLabel} (opens in a new tab)`}
   >
-    <span>03</span>
+    <span>02</span>
     <h3>LinkedIn</h3>
     <div>
       {contact.linkedinLabel}
-      <small>Connect on LinkedIn.</small>
+      <small>Profile</small>
     </div>
     <span aria-hidden="true">↗</span>
   </a>
+
+  <a
+    class="row"
+    href={site.github}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`GitHub — ${site.githubLabel} (opens in a new tab)`}
+  >
+    <span>03</span>
+    <h3>GitHub</h3>
+    <div>
+      {site.githubLabel}
+      <small>Profile</small>
+    </div>
+    <span aria-hidden="true">↗</span>
+  </a>
+
+  <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
 </section>
+
+<script>
+  const copyButton = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+  const copyStatus = document.querySelector<HTMLElement>("[data-copy-status]");
+
+  const copyText = async (text: string): Promise<boolean> => {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Fall back to a temporary textarea below.
+      }
+    }
+
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.append(field);
+    field.select();
+
+    let copied = false;
+    try {
+      const legacyDocument = document as unknown as {
+        execCommand?: (commandId: string) => boolean;
+      };
+      copied = legacyDocument.execCommand?.("copy") ?? false;
+    } catch {
+      copied = false;
+    }
+    field.remove();
+    return copied;
+  };
+
+  if (copyButton) {
+    const email = copyButton.dataset.copyEmail ?? "";
+    let resetTimer: ReturnType<typeof setTimeout> | undefined;
+
+    copyButton.addEventListener("click", async () => {
+      const copied = await copyText(email);
+      copyButton.textContent = copied ? "Copied" : "Copy failed";
+      if (copyStatus) {
+        copyStatus.textContent = copied
+          ? `Copied ${email} to the clipboard.`
+          : `Could not copy ${email}.`;
+      }
+
+      if (resetTimer !== undefined) {
+        clearTimeout(resetTimer);
+      }
+      resetTimer = setTimeout(() => {
+        copyButton.textContent = "Copy email";
+        if (copyStatus) {
+          copyStatus.textContent = "";
+        }
+      }, 2000);
+    });
+  }
+</script>

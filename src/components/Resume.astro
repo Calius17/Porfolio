@@ -1,0 +1,35 @@
+---
+import { resume } from "../data/site";
+---
+
+<section class="section resume" id="resume" aria-labelledby="resume-title">
+  <h2 id="resume-title">Resume</h2>
+
+  <div class="row resume-row">
+    <span>01</span>
+    <h3>Curriculum Vitae</h3>
+    <div class="resume-detail">
+      cv.pdf
+      <small>PDF document</small>
+    </div>
+    <div class="resume-actions">
+      <a
+        class="resume-view"
+        href={resume.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="View resume — PDF (opens in a new tab)"
+      >
+        View resume <span aria-hidden="true">↗</span>
+      </a>
+      <a
+        class="resume-download"
+        href={resume.href}
+        download
+        aria-label="Download resume — PDF"
+      >
+        Download
+      </a>
+    </div>
+  </div>
+</section>

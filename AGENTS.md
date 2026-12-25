@@ -41,9 +41,17 @@ colour, spacing, the time controls, and the WebGL scene.
     ledger, in progress, no link).
   - About: BSc. in Computer Science & Engineering at East West University; Software
     Engineering major, AI minor; expected graduation Sep 2027; studying for JLPT N3.
+    The portrait lives at `public/portrait.jpg` and is shown in a simple thin-lined frame
+    (no moon reveal or hover animation).
   - Journey (newest first): four roles with organisations and exact month/year ranges.
-  - Contact: `github.com/Calius17`, `turag17@gmail.com`, and
-    `https://www.linkedin.com/in/taturag/`.
+  - Contact (owner-confirmed): email `turag17@gmail.com` with a copy-email button,
+    LinkedIn `https://www.linkedin.com/in/taturag/`, and GitHub
+    `https://github.com/Calius17`.
+  - Resume: fixed public path `/resume/cv.pdf`, backed by `public/resume/cv.pdf`. Keep
+    that path fixed so the owner can replace the PDF without code changes. The section has
+    a `View resume` link that opens the PDF in a new tab and a `Download` link.
+- There are no placeholder contact addresses or placeholder rows. Do not reintroduce
+  "Placeholder" / "To be added" copy.
 - The Skills groups are owner-confirmed as the current five groups: Backend (Python,
   Flask), Payments (Payment authorization, Payment ledger), Web (Full Stack Web
   Development, Frontend Development), Operations (TechOps, Tech Support), and Study
@@ -79,10 +87,11 @@ src/
     Backdrop.astro        fixed single-canvas scene, CSS gradient fallback, time controls
     Hero.astro            navigation, hero copy, rotating role
     Projects.astro        Selected work numbered editorial rows with labelled project links
-    About.astro           education facts + current JLPT N3 study
+    About.astro           framed portrait, education facts + current JLPT N3 study
     Journey.astro         newest-first vertical list with dates and scroll fade-in
     Skills.astro          owner-confirmed skill groups in editorial rows
-    Contact.astro         GitHub, email, and LinkedIn links
+    Contact.astro         email with copy-email button, LinkedIn, and GitHub links
+    Resume.astro          last section: View resume (new tab) + Download for /resume/cv.pdf
     Footer.astro          copyright, meta, back-to-top
   scripts/
     scene.ts              WebGL shader, time-of-day cycle, pause/resume, reduced motion
@@ -93,11 +102,13 @@ src/
     base.css              design tokens, reset, shared editorial rows/typography
     scene.css             fixed canvas, CSS fallback, time controls
     hero.css              navigation, hero, rotating role
-    projects.css, about.css, journey.css, skills.css, contact.css, footer.css
+    projects.css, about.css, journey.css, skills.css, contact.css, resume.css, footer.css
     responsive.css        shared mobile adjustments
 public/
   CNAME                   taturag.me
   favicon.svg
+  portrait.jpg            About portrait
+  resume/cv.pdf           resume PDF at the fixed path /resume/cv.pdf
   fonts/                  subset woff2 files + OFL licenses
 .github/workflows/deploy.yml
 ```
@@ -106,17 +117,24 @@ public/
 
 `src/pages/index.astro` renders `<Backdrop />` as a fixed aria-hidden scene and the time
 controls, then the site content: navigation and hero header, followed by `<main>` with
-`Projects`, `About`, `Journey`, `Skills`, `Contact`, and ending with `Footer`. Projects uses
+`Projects`, `About`, `Journey`, `Skills`, `Contact`, `Resume`, and ending with `Footer`.
+Resume is the last section before the footer. Projects uses
 the editorial `Selected work` row list from the approved design (numbered rows with thin
 top rules, no cards). Project data lives in `src/data/site.ts`: EWU AI Assistant shows both
 its `Live` and `Code` links, DualKey shows a visible `Code` link to its repository, and
 PayGuard has no link. Works without a live site show a labelled repository link rather than
 a bare arrow.
 
-About, Journey, and Skills share the Selected work editorial language: the same dark section
-fade, Shippori Mincho headings, thin top rules, and generous spacing. Journey is a simple
-vertical list, newest first, preserving its `<time datetime="YYYY-MM">` dates, with a soft
-fade-in on scroll. Skills renders the owner-confirmed groups unchanged.
+About, Journey, Skills, Contact, and Resume share the Selected work editorial language: the
+same dark section fade, Shippori Mincho headings, thin top rules, and generous spacing.
+About pairs its two fact rows with `public/portrait.jpg` in a simple thin-lined frame; no
+moon overlay or reveal animation is used. Journey is a simple vertical list, newest first,
+preserving its `<time datetime="YYYY-MM">` dates, with a soft fade-in on scroll. Skills
+renders the owner-confirmed groups unchanged. Contact lists email (`01`), LinkedIn (`02`),
+and GitHub (`03`); the email row has a working copy-email button with an accessible live
+status, while the email address itself remains a `mailto:` link without JavaScript. Resume
+is one editorial row with a `View resume` link to `/resume/cv.pdf` (new tab) and a
+`Download` link to the same fixed path.
 
 ## Theme tokens
 
@@ -145,10 +163,10 @@ self-hosted from `public/fonts/`.
 - **Time controls:** Dawn (`data-h="6"`), Day (`12`), Dusk (`18.3`), Night (`22`), and Auto
   (`#auto`) buttons match the design. `Auto` is pressed initially unless reduced motion is
   active.
-- **Navigation and hero:** `T · A · T`, Work, About, Contact, and GitHub
+- **Navigation and hero:** `T · A · T`, Work, About, Contact, Resume, and GitHub
   (`https://github.com/Calius17`) match the design's spacing on wide screens, tightening
-  tracking and gaps at ≤480px and ≤360px so the nav fits at 360px and 320px without
-  overflow. The eyebrow reads `Dhaka · Open to work`. The name is `Tanvin Adnan
+  tracking and gaps at ≤600px, ≤480px, and ≤360px so the nav fits at 360px and 320px
+  without overflow. The eyebrow reads `Dhaka · Open to work`. The name is `Tanvin Adnan
   Turag`, and the role rotates through `Full Stack Engineer`, `AI Engineer`, and
   `Backend Engineer`. All three roles are present once for screen readers; with reduced
   motion they are shown together in one line of text and the visual rotation is off.
@@ -175,9 +193,10 @@ self-hosted from `public/fonts/`.
 - Keyboard support: skip link to `#main` is the first focusable element, `:focus-visible`
   outlines are visible (`1px solid var(--accent)`), and `main` has `tabindex="-1"` as the
   skip target. In-page anchor links keep working with smooth scrolling.
-- External links (EWU AI Assistant live site and code, DualKey code, GitHub, LinkedIn) use
-  `target="_blank"`, `rel="noopener noreferrer"`, and accessible labels that mention the
-  new tab.
+- External links (EWU AI Assistant live site and code, DualKey code, GitHub, LinkedIn, and
+  the Resume `View resume` link) use `target="_blank"`, `rel="noopener noreferrer"`, and
+  accessible labels that mention the new tab. The Resume `Download` link uses the same
+  fixed `/resume/cv.pdf` path with the `download` attribute.
 - Japanese text carries `lang="ja"`.
 - Section headings follow `h1` (hero) → `h2` (sections) → `h3` (items/roles). Sections use
   `aria-labelledby`.
@@ -190,8 +209,9 @@ Responsive notes:
 - Navigation, header, and sections use the design's `7vw` inline padding; the header is at
   least `88vh` tall with `9vh` top padding; sections use `170px 150px` block padding and
   the transparent-to-ink gradient over the first `140px`.
-- Footer bottom row stacks cleanly on narrow screens; project/contact rows keep their
-  `aria-labelledby` and external link labels.
+- Footer bottom row stacks cleanly on narrow screens; project/contact/resume rows keep
+  their `aria-labelledby` and external link labels, and Contact/Resume trailing controls
+  move to column 2 at ≤700px.
 - Test at 320px and wider for horizontal overflow before finishing.
 
 ## Font subsets — caveat

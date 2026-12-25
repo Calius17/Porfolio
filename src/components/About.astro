@@ -5,21 +5,37 @@ import { about } from "../data/site";
 <section class="section about" id="about" aria-labelledby="about-title">
   <h2 id="about-title">About</h2>
 
-  <div class="about-list">
-    <div class="row about-row">
-      <span>01</span>
-      <h3>{about.degree}</h3>
-      <div class="about-detail">
-        {about.school}
-        <small>Major · {about.major} · Minor · {about.minor}</small>
-        <small>Expected graduation · {about.graduation}</small>
+  <div class="about-layout">
+    <div class="about-portrait">
+      <div class="about-portrait__frame">
+        <img
+          class="about-portrait__image"
+          src="/portrait.jpg"
+          alt="Portrait of Tanvin Adnan Turag"
+          width="1280"
+          height="1280"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
     </div>
 
-    <div class="row about-row">
-      <span>02</span>
-      <h3>Currently</h3>
-      <div class="about-detail">{about.current}</div>
+    <div class="about-list">
+      <div class="row about-row">
+        <span>01</span>
+        <h3>{about.degree}</h3>
+        <div class="about-detail">
+          {about.school}
+          <small>Major · {about.major} · Minor · {about.minor}</small>
+          <small>Expected graduation · {about.graduation}</small>
+        </div>
+      </div>
+
+      <div class="row about-row">
+        <span>02</span>
+        <h3>Currently</h3>
+        <div class="about-detail">{about.current}</div>
+      </div>
     </div>
   </div>
 </section>

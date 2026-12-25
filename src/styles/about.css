@@ -1,6 +1,31 @@
 /* About rows follow the Selected work editorial language: the shared section
    dark fade, Shippori Mincho headings, thin top rules, and generous spacing. */
 
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.about-portrait {
+  max-width: 300px;
+}
+
+.about-portrait__frame {
+  border: 1px solid var(--line);
+  padding: 10px;
+  background: #060b1566;
+}
+
+.about-portrait__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
 .about-list {
   display: grid;
 }
@@ -16,4 +41,14 @@
 
 .about-detail small + small {
   margin-top: 6px;
+}
+
+@media (max-width: 700px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .about-portrait {
+    max-width: 240px;
+  }
 }
