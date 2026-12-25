@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Turag: sea shrine portfolio preview</title>
+<meta name="claude:search" content="A portfolio design preview with a torii gate standing in a calm sea, mountain haze, rippling reflections, a day and night cycle and an editorial project list.">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#060b15;--text:#f4efe6;--line:#f4efe633;--accent:#e9a178;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0}html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font:300 16px/1.7 'Zen Kaku Gothic New',sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+nav,header,section{position:relative;padding-inline:7vw}
+nav{display:flex;justify-content:space-between;padding-top:26px;font-size:.75rem;letter-spacing:.28em;text-transform:uppercase}
+nav div{display:flex;gap:28px}
+header{min-height:88vh;padding-top:9vh;text-shadow:0 1px 24px #0009}
+h1,h2,h3{font-family:'Shippori Mincho',serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.4rem,5.4vw,4.6rem);margin:14px 0}
+.eye{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase}
+#role{font:400 1.25rem 'Shippori Mincho',serif;color:#ffd9c2;transition:opacity .8s,translate .8s}
+#role.off{opacity:0;translate:0 8px}
+section{background:linear-gradient(transparent,#060b15f2 140px);padding-block:170px 150px}
+h2{font-size:1.9rem;margin-bottom:40px}
+.row{display:grid;grid-template-columns:60px 1fr 1fr 30px;gap:20px;align-items:baseline;padding:34px 0;border-top:1px solid var(--line);transition:padding .5s,border-color .5s}
+a.row:hover{padding-left:18px;border-color:var(--accent)}
+h3{font-size:1.8rem}small{display:block;color:var(--accent);letter-spacing:.08em}
+@media(max-width:700px){.row{grid-template-columns:36px 1fr}.row>div,.row>span:last-child{grid-column:2}}
+.time{position:fixed;right:5vw;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;background:#060b1599;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;padding:4px}
+button{font:inherit;font-size:.75rem;letter-spacing:.14em;background:none;border:0;border-radius:99px;color:var(--text);padding:7px 13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--text);color:var(--ink)}
+@media(max-width:700px){.time{right:50%;translate:50%;white-space:nowrap}button{padding:7px 10px}}
+</style>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<nav><span>T · A · T</span><div><a href="#work">Work</a><a href="https://github.com/Calius17">GitHub</a></div></nav>
+<header>
+<p class="eye">Dhaka · Open to remote work</p>
+<h1>Tanvin Adnan<br>Turag</h1>
+<p id="role">Full Stack Developer</p>
+</header>
+<section id="work">
+<h2>Selected work</h2>
+<a class="row" href="https://github.com/Calius17/ewu-ai-assistant"><span>01</span><h3>EWU AI Assistant</h3><div>Answers university questions in Bengali, Banglish and English.<small>React · TypeScript · Gemini API</small></div><span>↗</span></a>
+<a class="row" href="https://github.com/Calius17/Dualkey"><span>02</span><h3>DualKey</h3><div>Payment authorization prototype.<small>Python · Flask</small></div><span>↗</span></a>
+<div class="row"><span>03</span><h3>PayGuard</h3><div>Payment ledger.<small>In progress</small></div></div>
+</section>
+<div class="time" role="group" aria-label="Time of day"><button data-h="6">Dawn</button><button data-h="12">Day</button><button data-h="18.3">Dusk</button><button data-h="22">Night</button><button id="auto" aria-pressed="true">Auto</button></div>
+<script>
+const c=document.querySelector('canvas'),gl=c.getContext('webgl'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const F=`precision highp float;uniform vec2 R;uniform float t,n;uniform vec3 Z,H,S,L;uniform vec2 sun,moon;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}
+float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*no(p);p*=2.03;a*=.5;}return v;}
+float box(vec2 p,vec2 b){vec2 d=abs(p)-b;return max(d.x,d.y);}
+vec3 scene(vec2 u){float A=R.x/R.y;
+vec3 c=mix(H,Z,pow(clamp(u.y/.6,0.,1.),.65));
+float cl=smoothstep(.45,.85,fb(vec2(u.x*2.+t*.008,u.y*11.)));c=mix(c,mix(H,L,.4),cl*.3*smoothstep(0.,.15,u.y)*smoothstep(.55,.2,u.y));
+vec2 g=floor(u*R.y/3.);c+=n*step(.997,h(g))*smoothstep(.6,.1,length(fract(u*R.y/3.)-.5))*(.4+.4*sin(t+h(g+3.)*30.))*smoothstep(.05,.3,u.y);
+float ds=length(u-sun),dm=length(u-moon);
+c+=vec3(1.,.66,.38)*exp(-ds*7.)*.55*(1.-n);c=mix(c,vec3(1.,.93,.8),smoothstep(.038,.034,ds)*(1.-n));
+c+=vec3(.55,.66,.95)*exp(-dm*14.)*.3*(.25+.75*n);c=mix(c,vec3(.95,.95,.92)*(.96+.06*fb(u*90.)),smoothstep(.030,.027,dm)*(.35+.65*n));
+for(int j=0;j<2;j++){float q=t/(5.+float(j)*3.)+float(j)*.47,id=floor(q),a=fract(q)*4.;if(a<1.){vec2 o=vec2((h(vec2(id,j))-.3)*A*.8,.42+.16*h(vec2(j,id))),dir=normalize(vec2(-1.,-.42)),v=u-(o+dir*a*.45);float back=-dot(v,dir),side=abs(v.x*dir.y-v.y*dir.x);
+c+=vec3(.85,.9,1.)*n*step(0.,back)*smoothstep(.14,0.,back)*smoothstep(.0022,0.,side)*sin(a*3.1416)*step(.14,u.y);}}
+for(int i=0;i<3;i++){float k=float(i);float y=(.13-.035*k)*fb(vec2(u.x*(2.2+k)+k*7.,k))*(1.-.6*smoothstep(-.1,.4*A,u.x))+.012-.004*k;
+c=mix(c,mix(H,S,.3+.3*k),smoothstep(y+.002,y,u.y));}
+float s=min(.27,A*.34);vec2 p=(u-vec2(A*.2,-.012))/s;float x=abs(p.x),y=p.y,e=1.5/(s*R.y);
+float px=x-.34+y*.035,w=.047-.012*y;
+float d=box(vec2(px,y-.46),vec2(w,.48));
+float lx=x-.34;float legs=min(box(vec2(abs(lx)-.13,y-.17),vec2(.024-.006*y,.19)),min(box(vec2(lx,y-.31),vec2(.175,.017)),box(vec2(lx,y-.16),vec2(.165,.012))));
+d=min(d,legs);d=min(d,box(vec2(p.x,y-.68),vec2(.49,.028)));d=min(d,box(vec2(p.x,y-.79),vec2(.03,.09)));
+float yy=y-.11*p.x*p.x*p.x*p.x*2.2-.035*p.x*p.x;d=min(d,box(vec2(p.x,yy-.875),vec2(.55+(yy-.875)*.6,.03)));
+float roof=box(vec2(p.x,yy-.945),vec2(.6+(yy-.945)*1.4,.038));
+float round_=clamp((px*sign(p.x))/w,-1.,1.);float lit=.62+.38*sqrt(max(0.,1.-(round_-.35)*(round_-.35)));
+vec3 red=mix(vec3(.70,.19,.09),vec3(.17,.045,.06),n*.8)*(y<.64?lit:.9);
+red*=1.-.22*smoothstep(.012,0.,abs(y-.648))-.2*smoothstep(.02,0.,abs(yy-.838));
+red=mix(red,vec3(.05,.045,.04),smoothstep(.12,.02,y+.02*no(p*40.)));
+red+=L*.18*smoothstep(.012,0.,abs(px*sign(p.x)-w*.8))*step(y,.66);
+c=mix(c,red,smoothstep(e,-e,d));
+c=mix(c,vec3(.045,.035,.042)+L*.12*smoothstep(.015,.035,yy-.945),smoothstep(e,-e,roof));
+float tab=box(vec2(p.x,y-.775),vec2(.062,.07));c=mix(c,vec3(.72,.56,.28)*(1.-n*.55),smoothstep(e,-e,tab));c=mix(c,vec3(.05,.05,.09),smoothstep(e,-e,tab+.014));
+return c;}
+void main(){vec2 u=vec2(gl_FragCoord.x-.5*R.x,gl_FragCoord.y-.4*R.y)/R.y;vec3 c;
+if(u.y>0.)c=scene(u);else{float d=-u.y;vec2 q=vec2(u.x/(d+.06),1./(d+.06));
+float w=no(q*vec2(3.,5.)+vec2(t*.2,t*.9))+.5*no(q*vec2(7.,11.)-t*.7)-.75;
+vec2 m=vec2(u.x+w*.025*d,d+w*(.008+.09*d));m.y=max(m.y,.001);
+c=mix(scene(m),S,clamp(.22+d*1.5,0.,.82));c+=w*.05*H;
+vec2 l=n>.5?moon:sun;float col=exp(-abs(u.x-l.x+w*.04)/(.015+d*.16));
+c+=L*col*smoothstep(.08,.5,w+.12*sin(q.y*9.+t*2.))*.9;c=mix(c,H,exp(-d*70.)*.5);}
+c*=1.-.22*pow(length((gl_FragCoord.xy/R-.5)*1.25),3.);c+=(h(gl_FragCoord.xy)-.5)*.018;
+gl_FragColor=vec4(c,1.);}`;
+let U={};
+if(gl){const pr=gl.createProgram();[[35633,'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}'],[35632,F]].forEach(([k,src])=>{const s=gl.createShader(k);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,35713))console.error(gl.getShaderInfoLog(s));gl.attachShader(pr,s)});gl.linkProgram(pr);gl.useProgram(pr);
+gl.bindBuffer(34962,gl.createBuffer());gl.bufferData(34962,new Float32Array([-1,-1,3,-1,-1,3]),35044);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,5126,false,0,0);
+for(const k of['R','t','n','Z','H','S','L','sun','moon'])U[k]=gl.getUniformLocation(pr,k)}
+// hour, zenith, horizon, sea, light
+const K=[[0,'050b1c','1d3154','050d1c','b9ccf5'],[5,'1a2650','8a6284','101c33','e8b6b0'],[6.5,'4a6597','f4b490','1f3852','ffd2a6'],[12,'2f6da8','c3dbe4','14506b','fff3d8'],[17,'39558c','f6bd8a','1f415c','ffd19a'],[18.7,'232a56','e5785a','1a1b36','ffa670'],[21,'070f26','2b4470','071428','c6d6fa'],[24,'050b1c','1d3154','050d1c','b9ccf5']];
+const rgb=x=>[0,2,4].map(i=>parseInt(x.slice(i,i+2),16)/255);
+let T=18.2,goal=null,auto=!still;
+const btns=[...document.querySelectorAll('button')],A=document.querySelector('#auto');A.setAttribute('aria-pressed',auto);
+btns.forEach(b=>b.onclick=()=>{if(b===A)auto=!auto&&!still;else{auto=false;goal=+b.dataset.h;if(still){T=goal;draw(0)}}btns.forEach(o=>o.setAttribute('aria-pressed',o===A?auto:o===b&&b!==A))});
+function draw(ms){
+const k=Math.min(devicePixelRatio,1.5),W=innerWidth*k|0,Ht=innerHeight*k|0;
+if(c.width!==W||c.height!==Ht){c.width=W;c.height=Ht;gl.viewport(0,0,W,Ht)}
+if(auto)T=(T+.0025)%24;else if(goal!==null){const d=((goal-T+36)%24)-12;T=(T+d*.035+24)%24}
+let i=K.findIndex(x=>x[0]>T);const a=K[i-1],b=K[i],f=(T-a[0])/(b[0]-a[0]);
+['Z','H','S','L'].forEach((u,j)=>{const x=rgb(a[j+1]),y=rgb(b[j+1]);gl.uniform3fv(U[u],x.map((v,q)=>v+(y[q]-v)*f))});
+const asp=W/Ht,pos=p=>[asp*(asp<1?.05+.4*p:-.05+.5*p),Math.sin(p*Math.PI)*(asp<1?.27:.42)-.04],sp=(T-5.5)/13.5,mp=((T-17.5+24)%24)/13;
+gl.uniform2fv(U.sun,sp>0&&sp<1?pos(sp):[9,9]);gl.uniform2fv(U.moon,mp<1?pos(mp):[9,9]);
+gl.uniform2f(U.R,W,Ht);gl.uniform1f(U.t,(ms||0)/1000);gl.uniform1f(U.n,T<5?1:T<6.5?(6.5-T)/1.5:T>19.8?1:T>18.5?(T-18.5)/1.3:0);
+gl.drawArrays(4,0,3);if(!still)requestAnimationFrame(draw)}
+if(gl)draw();
+const roles=['Full Stack Developer','AI Engineer','Backend Developer'],el=document.querySelector('#role');let r=0;
+if(still)el.textContent=roles.join(' · ');else setInterval(()=>{el.className='off';setTimeout(()=>{el.textContent=roles[++r%3];el.className=''},800)},3600);
+</script>
+</body>
+</html>
