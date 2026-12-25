@@ -1,0 +1,30 @@
+---
+import type { ProjectSection } from "../data/site";
+
+interface Props {
+  sections: readonly ProjectSection[];
+}
+
+const { sections } = Astro.props;
+---
+
+{
+  sections.map((section) => (
+    <section
+      class="section project-section"
+      id={section.id}
+      aria-labelledby={`${section.id}-title`}
+    >
+      <h2 id={`${section.id}-title`}>{section.title}</h2>
+      <div class="project-notes">
+        {section.items.map((item, index) => (
+          <div class="row project-note-row">
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <h3>{item.heading}</h3>
+            <p class="project-note-body">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  ))
+}

@@ -1,0 +1,71 @@
+---
+import type { Project } from "../data/site";
+import { labels, site } from "../data/site";
+import SwapLabel from "./SwapLabel.astro";
+
+interface Props {
+  project: Project;
+  number: string;
+}
+
+const { project, number } = Astro.props;
+const links = project.links ?? [];
+---
+
+<nav aria-label="Primary">
+  <a class="nav-mark" href="/" aria-label={`${site.shortName} home — T · A · T`}>
+    T · A · T
+  </a>
+  <div>
+    <a href="/#work"><SwapLabel {...labels.work} /></a>
+    <a href="/#about"><SwapLabel {...labels.about} /></a>
+    <a href="/#contact"><SwapLabel {...labels.contact} /></a>
+    <a href="/#resume"><SwapLabel {...labels.resume} /></a>
+    <a
+      href={site.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`GitHub — ${site.githubLabel} (opens in a new tab)`}
+    >
+      GitHub
+    </a>
+  </div>
+</nav>
+
+<header class="hero project-hero" id="top">
+  <p class="eye">
+    <a href="/#work"><SwapLabel {...labels.selectedWork} /></a> · {number}
+  </p>
+  <h1>{project.title}</h1>
+  <p class="project-lede">{project.summary}</p>
+
+  <div class="project-meta">
+    {project.status && <span class="project-status">{project.status}</span>}
+    {project.stack && project.stack.length > 0 && (
+      <span class="project-stack">{project.stack.join(" · ")}</span>
+    )}
+  </div>
+
+  {
+    links.length > 0 && (
+      <ul class="project-hero__links">
+        {links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title} — ${link.label} (opens in a new tab)`}
+            >
+              {link.label} <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  <p class="project-back">
+    <a href="/#work"><span aria-hidden="true">←</span> Back to selected work</a>
+  </p>
+</header>

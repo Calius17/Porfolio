@@ -128,6 +128,7 @@ export function initScene(): void {
 
   const gl = canvas.getContext("webgl");
   const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const calm = root?.classList.contains("backdrop--calm") ?? false;
 
   let T = 18.2;
   let goal: number | null = null;
@@ -212,7 +213,7 @@ export function initScene(): void {
           canvas.height = Ht;
           gl.viewport(0, 0, W, Ht);
         }
-        if (auto) T = (T + 0.0025) % 24;
+        if (auto) T = (T + (calm ? 0.0007 : 0.0025)) % 24;
         else if (goal !== null) {
           const d = ((goal - T + 36) % 24) - 12;
           T = (T + d * 0.035 + 24) % 24;

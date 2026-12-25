@@ -39,6 +39,12 @@ colour, spacing, the time controls, and the WebGL scene.
     `https://github.com/Calius17/ewu-ai-assistant`), DualKey (Python/Flask payment
     authorization prototype, Code `github.com/Calius17/Dualkey`), and PayGuard (payment
     ledger, in progress, no link).
+  - Project detail pages (`/projects/ewu-ai-assistant/`, `/projects/dualkey/`,
+    `/projects/payguard/`) are linked from project titles and have five section slots:
+    Problem, Design decisions, Architecture, What I learned, Next steps. Draft text only
+    from the public repos' code and docs. Sections not yet confirmed by the owner stay
+    `status: "todo"` in `src/data/site.ts` and are **not rendered**; PayGuard's slots are
+    all TODO until the owner supplies details. Never publish a TODO section.
   - About: BSc. in Computer Science & Engineering at East West University; Software
     Engineering major, AI minor; expected graduation Sep 2027; studying for JLPT N3.
     The portrait lives at `public/portrait.jpg` and is shown in a simple thin-lined frame
@@ -88,6 +94,8 @@ src/
     Hero.astro            navigation, hero copy, rotating role
     SwapLabel.astro       English/Japanese label pair with hidden Japanese
     Projects.astro        Selected work numbered editorial rows with labelled project links
+    ProjectTop.astro      project page nav, title, summary, stack/status and external links
+    ProjectSections.astro published Problem/Design/Architecture/Learning/Next rows
     About.astro           framed portrait, education facts + current JLPT N3 study
     Journey.astro         newest-first vertical list with dates and scroll fade-in
     Skills.astro          owner-confirmed skill groups in editorial rows
@@ -97,13 +105,14 @@ src/
   scripts/
     scene.ts              WebGL shader, time-of-day cycle, pause/resume, reduced motion
   pages/index.astro       page composition in the required order
+  pages/projects/[slug].astro  static project detail pages, rendered sections only
   styles/
     global.css            import order
     fonts.css             @font-face declarations
     base.css              design tokens, reset, shared editorial rows/typography
-    scene.css             fixed canvas, CSS fallback, time controls
+    scene.css             fixed canvas, CSS fallback, calm dimmed scrim, time controls
     hero.css              navigation, hero, rotating role
-    projects.css, about.css, journey.css, skills.css, contact.css, resume.css, footer.css
+    projects.css, project-page.css, about.css, journey.css, skills.css, contact.css, resume.css, footer.css
     responsive.css        shared mobile adjustments
 public/
   CNAME                   taturag.me
@@ -125,6 +134,12 @@ top rules, no cards). Project data lives in `src/data/site.ts`: EWU AI Assistant
 its `Live` and `Code` links, DualKey shows a visible `Code` link to its repository, and
 PayGuard has no link. Works without a live site show a labelled repository link rather than
 a bare arrow.
+
+Project detail pages render `<Backdrop calm />`: the same WebGL scene and time controls,
+covered by a dark scrim (`.backdrop--calm::after`) with the Auto time-of-day drift slowed
+for a calmer background. They keep the shared nav, editorial hero, Shippori Mincho
+headings, thin rules, section dark fades, footer, and only publish `status: "published"`
+sections with items. Project titles in Selected work link to their detail page.
 
 About, Journey, Skills, Contact, and Resume share the Selected work editorial language: the
 same dark section fade, Shippori Mincho headings, thin top rules, and generous spacing.

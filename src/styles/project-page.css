@@ -1,0 +1,111 @@
+/* Project detail pages keep the Selected work editorial language on a calm,
+   dimmed version of the shared sea-shrine scene. */
+
+.nav-mark {
+  color: inherit;
+}
+
+.nav-mark:hover {
+  color: var(--accent);
+}
+
+.project-hero {
+  padding-bottom: 10vh;
+}
+
+.project-lede {
+  max-width: 56ch;
+  margin-top: 22px;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  text-shadow: 0 1px 24px #0009;
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 26px;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.project-status {
+  padding: 4px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 99px;
+}
+
+.project-stack {
+  max-width: 70ch;
+  line-height: 1.9;
+}
+
+.project-hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 26px;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.project-hero__links a {
+  color: var(--accent);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.project-hero__links a:hover {
+  border-color: currentColor;
+}
+
+.project-back {
+  margin-top: 36px;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.project-back a {
+  color: inherit;
+  border-bottom: 1px solid transparent;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.project-back a:hover {
+  color: var(--accent);
+  border-color: currentColor;
+}
+
+.project-note-row {
+  grid-template-columns: 60px minmax(0, 0.85fr) minmax(0, 1.35fr);
+}
+
+.project-note-row h3 {
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  text-wrap: balance;
+}
+
+.project-note-body {
+  max-width: 64ch;
+  line-height: 1.85;
+}
+
+.project-hero .eye a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 700px) {
+  .project-note-row {
+    grid-template-columns: 36px 1fr;
+  }
+
+  .project-note-row > .project-note-body {
+    grid-column: 2;
+  }
+}

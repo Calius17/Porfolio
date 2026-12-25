@@ -1,9 +1,19 @@
 ---
 import { labels } from "../data/site";
 import SwapLabel from "./SwapLabel.astro";
+
+interface Props {
+  calm?: boolean;
+}
+
+const { calm = false } = Astro.props;
 ---
 
-<div class="backdrop" data-backdrop aria-hidden="true">
+<div
+  class:list={["backdrop", calm && "backdrop--calm"]}
+  data-backdrop
+  aria-hidden="true"
+>
   <div class="backdrop__fallback"></div>
   <canvas class="backdrop__canvas" data-scene-canvas></canvas>
 </div>

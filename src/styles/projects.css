@@ -1,6 +1,18 @@
 /* Selected work rows use the shared editorial row styles in base.css:
    numbered rows with thin top rules and no cards. */
 
+.project-title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.project-row--linked:hover .project-title-link,
+.project-title-link:hover,
+.project-title-link:focus-visible {
+  color: var(--accent);
+}
+
 .project-row--linked {
   grid-template-columns: 60px minmax(0, 1fr) minmax(0, 1fr) auto;
   transition: translate 0.5s, border-color 0.5s;
@@ -24,6 +36,9 @@
 }
 
 .project-links a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
   color: var(--accent);
   border-bottom: 1px solid transparent;
   transition: border-color 0.3s, color 0.3s;

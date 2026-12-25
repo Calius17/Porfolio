@@ -78,6 +78,24 @@ GSAP/Lenis dependencies were removed.
     1280×1280) is shown in a simple thin-lined frame beside the About rows. The owner asked
     to avoid the earlier portrait-moon reveal animation; no moon overlay or animation is
     included.
+- **Project detail pages (`src/pages/projects/[slug].astro`, `ProjectTop.astro`,
+  `ProjectSections.astro`, `project-page.css`)**:
+  - Added static pages at `/projects/ewu-ai-assistant/`, `/projects/dualkey/`, and
+    `/projects/payguard/`, and linked project titles in Selected work to them. Each
+    Selected work row also has an explicit `Docs ↗` link to the project page
+    (PayGuard included), styled without the hover underline on the title. Pages keep
+    the shared nav (home anchors), hero, headings, thin rules, footer, and time controls
+    on a calm, dimmed scene: `<Backdrop calm />` adds `.backdrop--calm` (dark scrim in
+    `scene.css`) and slows the Auto time-of-day drift in `scene.ts` (homepage speed and
+    shader/constants unchanged).
+  - Each project has five typed section slots in `src/data/site.ts` (`problem`,
+    `design-decisions`, `architecture`, `what-i-learned`, `next-steps`). Only
+    `status: "published"` sections with items render; TODO slots are never published.
+  - EWU AI Assistant and DualKey publish Problem, Design decisions, and Architecture,
+    drafted only from the cloned public repos' code/docs. Their What I learned and Next
+    steps slots are `todo`. PayGuard has no public repo (`Calius17/PayGuard` returns
+    repository not found), so all five slots are `todo` and its page shows only the title,
+    summary, `In progress`, and back link.
   - **Docs**: `AGENTS.md` and `README.md` updated for Contact, Resume, the portrait frame,
     the expanded nav, fixed asset paths, and removal of stale placeholder wording.
   - Removed `src/scripts/motion.ts` and `src/styles/backdrop.css`; `package.json` and
@@ -94,6 +112,14 @@ GSAP/Lenis dependencies were removed.
 
 ## Verified
 
+- Project detail page check: `npm run check` (0 errors, 0 warnings, 0 hints) and
+  `npm run build` (4 pages: home plus three project pages) succeed. Built HTML has
+  links from the three project titles to their pages, no `TODO` text in `dist/`, and
+  section headings only for published EWU/DualKey sections (PayGuard has none).
+- Headless Chromium sweep on home and all three project pages at 320, 390, 700, and
+  1440px: no horizontal overflow, no nav overflow, no console/page errors; project pages
+  have `.backdrop--calm`, `data-scene="ready"`, 5 time buttons, and no visible `TODO`;
+  title links navigate to the correct `h1`.
 - `npm run check`: 0 errors, 0 warnings, 0 hints.
 - `npm run build`: succeeds; static output in `dist/`, including `dist/portrait.jpg` and
   `dist/resume/cv.pdf` (valid `%PDF-1.4` header).
@@ -150,6 +176,13 @@ GSAP/Lenis dependencies were removed.
 
 ## Still broken / blocked / open
 
+- **Project page TODO sections awaiting owner input** (not published; `status: "todo"`):
+  - EWU AI Assistant: *What I learned* and *Next steps*.
+  - DualKey: *What I learned* and *Next steps*.
+  - PayGuard: *Problem*, *Design decisions*, *Architecture*, *What I learned*, and
+    *Next steps*; no public repo/link exists under `Calius17/PayGuard`.
+  - Also ask the owner to confirm the code-derived Problem/Design decisions/Architecture
+    drafts for EWU and DualKey before treating them as final personal narrative.
 - **Broader browser QA not yet run for the rest of the sea-shrine scene.** Bilingual swap,
   touch first-tap, overflow, and reduced-motion label checks passed in headless Chromium;
   still verify WebGL rendering/fallback, hidden-tab and covered-canvas pause/resume,

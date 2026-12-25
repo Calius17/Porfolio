@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Backdrop from "../../components/Backdrop.astro";
+import Footer from "../../components/Footer.astro";
+import ProjectTop from "../../components/ProjectTop.astro";
+import ProjectSections from "../../components/ProjectSections.astro";
+import type { Project } from "../../data/site";
+import { projects, site } from "../../data/site";
+
+export function getStaticPaths() {
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: { project, number: String(index + 1).padStart(2, "0") },
+  }));
+}
+
+interface Props {
+  project: Project;
+  number: string;
+}
+
+const { project, number } = Astro.props;
+const sections = project.sections.filter(
+  (section) => section.status === "published" && section.items.length > 0,
+);
+const title = `${project.title} — ${site.name}`;
+const description = project.summary;
+---
+
+<BaseLayout title={title} description={description}>
+  <Backdrop calm />
+
+  <div class="site">
+    <main id="main" tabindex="-1">
+      <ProjectTop project={project} number={number} />
+      <ProjectSections sections={sections} />
+    </main>
+
+    <Footer />
+  </div>
+</BaseLayout>

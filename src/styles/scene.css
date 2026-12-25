@@ -36,6 +36,16 @@
   display: none;
 }
 
+/* Project detail pages reuse the same scene, dimmed behind a calm scrim. */
+.backdrop--calm::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 11, 21, 0.56), rgba(6, 11, 21, 0.78));
+}
+
 .time {
   position: fixed;
   right: 5vw;

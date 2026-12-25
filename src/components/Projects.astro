@@ -22,31 +22,35 @@ const { projects } = Astro.props;
       const links = project.links ?? [];
 
       return (
-        <div
-          class:list={[
-            "row",
-            "project-row",
-            links.length > 0 && "project-row--linked",
-          ]}
-        >
+        <div class="row project-row project-row--linked">
           <span>{number}</span>
-          <h3>{project.title}</h3>
+          <h3>
+            <a class="project-title-link" href={`/projects/${project.slug}/`}>
+              {project.title}
+            </a>
+          </h3>
           <div>{project.summary}{detail && <small>{detail}</small>}</div>
-          {links.length > 0 && (
-            <div class="project-links">
-              {links.map((link) => (
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.title} — ${link.label} (opens in a new tab)`}
-                >
-                  {link.label}
-                  <span aria-hidden="true">↗</span>
-                </a>
-              ))}
-            </div>
-          )}
+          <div class="project-links">
+            <a
+              class="project-doc-link"
+              href={`/projects/${project.slug}/`}
+              aria-label={`${project.title} — documentation`}
+            >
+              Docs
+              <span aria-hidden="true">↗</span>
+            </a>
+            {links.map((link) => (
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} — ${link.label} (opens in a new tab)`}
+              >
+                {link.label}
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
         </div>
       );
     })
