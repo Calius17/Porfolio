@@ -20,37 +20,46 @@ const { projects } = Astro.props;
         ? project.stack.join(" · ")
         : (project.status ?? "");
       const links = project.links ?? [];
+      const pageHref = project.slug ? `/projects/${project.slug}/` : null;
 
       return (
-        <div class="row project-row project-row--linked">
+        <div class={`row project-row${pageHref ? " project-row--linked" : " project-row--upcoming"}`}>
           <span>{number}</span>
           <h3>
-            <a class="project-title-link" href={`/projects/${project.slug}/`}>
-              {project.title}
-            </a>
+            {pageHref ? (
+              <a class="project-title-link" href={pageHref}>
+                {project.title}
+              </a>
+            ) : (
+              project.title
+            )}
           </h3>
           <div>{project.summary}{detail && <small>{detail}</small>}</div>
-          <div class="project-links">
-            <a
-              class="project-doc-link"
-              href={`/projects/${project.slug}/`}
-              aria-label={`${project.title} — documentation`}
-            >
-              Docs
-              <span class="row-arrow" aria-hidden="true">↗</span>
-            </a>
-            {links.map((link) => (
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${project.title} — ${link.label} (opens in a new tab)`}
-              >
-                {link.label}
-                <span class="row-arrow" aria-hidden="true">↗</span>
-              </a>
-            ))}
-          </div>
+          {(pageHref || links.length > 0) && (
+            <div class="project-links">
+              {pageHref && (
+                <a
+                  class="project-doc-link"
+                  href={pageHref}
+                  aria-label={`${project.title} — documentation`}
+                >
+                  Docs
+                  <span class="row-arrow" aria-hidden="true">↗</span>
+                </a>
+              )}
+              {links.map((link) => (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.title} — ${link.label} (opens in a new tab)`}
+                >
+                  {link.label}
+                  <span class="row-arrow" aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       );
     })

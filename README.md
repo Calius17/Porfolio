@@ -49,11 +49,17 @@ All facts live in `src/data/site.ts`:
   (`https://github.com/Calius17`).
 - **Projects:** EWU AI Assistant (answers university questions in Bengali, Banglish, and
   English; React, TypeScript, Gemini API), DualKey (payment authorization prototype,
-  `github.com/Calius17/Dualkey`), and PayGuard (payment ledger, in progress).
+  `github.com/Calius17/Dualkey`), NeedsAI (coming next; compares simple rules with an AI
+  model and advises whether to replace, keep, or combine both), and Kanji Sky (coming next;
+  every kanji learned becomes a star, with stroke order, review cards, and spaced
+  repetition). The first two have detail pages; NeedsAI and Kanji Sky have no links or
+  detail pages yet.
 - **About:** BSc. in Computer Science & Engineering at East West University; Software
   Engineering major, AI minor; expected graduation Sep 2027; studying for JLPT N3.
 - **Journey:** four roles, newest first, each with month/year dates.
-- **Skills:** grouped strictly from the supplied facts (no proficiency ratings or extra tools).
+- **Skills:** current groups in `src/data/site.ts` (Backend, Web); Payments was removed,
+  and Study and Operations are dropped pending the owner's confirmation of which
+  technologies belong in Skills (no proficiency ratings or extra tools).
 - **About portrait:** `public/portrait.jpg` in a simple thin-lined frame.
 - **Contact:** email (`turag17@gmail.com`) with a copy-email button, LinkedIn
   (`linkedin.com/in/taturag`), and GitHub (`github.com/Calius17`).

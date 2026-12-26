@@ -25,7 +25,8 @@ export interface ProjectSection {
 }
 
 export interface Project {
-  readonly slug: string;
+  /** Omitted for projects that do not have a detail page yet. */
+  readonly slug?: string;
   readonly title: string;
   readonly summary: string;
   readonly status?: string;
@@ -104,14 +105,6 @@ export const about = {
   graduation: "Sep 2027",
   current: "Studying for JLPT N3",
 } as const;
-
-const todoSections = (): readonly ProjectSection[] => [
-  { id: "problem", title: "Problem", status: "todo", items: [] },
-  { id: "design-decisions", title: "Design decisions", status: "todo", items: [] },
-  { id: "architecture", title: "Architecture", status: "todo", items: [] },
-  { id: "what-i-learned", title: "What I learned", status: "todo", items: [] },
-  { id: "next-steps", title: "Next steps", status: "todo", items: [] },
-];
 
 export const projects: readonly Project[] = [
   {
@@ -279,11 +272,18 @@ export const projects: readonly Project[] = [
     ],
   },
   {
-    slug: "payguard",
-    title: "PayGuard",
-    summary: "Payment ledger.",
-    status: "In progress",
-    sections: todoSections(),
+    title: "NeedsAI",
+    summary:
+      "Do you really need AI for this task? Compares simple rules with an AI model on your own examples and advises whether to replace the AI, keep it or combine both.",
+    status: "Coming next",
+    sections: [],
+  },
+  {
+    title: "Kanji Sky",
+    summary:
+      "Every kanji you learn becomes a star, with stroke order, review cards and spaced repetition.",
+    status: "Coming next",
+    sections: [],
   },
 ];
 
@@ -329,8 +329,5 @@ export const milestones: readonly Milestone[] = [
  */
 export const skillGroups: readonly SkillGroup[] = [
   { label: "Backend", items: ["Python", "Flask"] },
-  { label: "Payments", items: ["Payment authorization", "Payment ledger"] },
   { label: "Web", items: ["Full Stack Web Development", "Frontend Development"] },
-  { label: "Operations", items: ["TechOps", "Tech Support"] },
-  { label: "Study", items: ["Computer Science & Engineering", "Software Engineering", "AI"] },
 ];

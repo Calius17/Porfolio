@@ -97,8 +97,8 @@ GSAP/Lenis dependencies were removed.
     editorial rows with thin top rules and no cards, driven by `src/data/site.ts`:
     EWU AI Assistant shows both `Live` and `Code` links plus its full stack and tuition
     fee calculator summary, DualKey shows a visible `Code` link to its repository, and
-    PayGuard is an unlinked row marked `In progress`. Works without a live site show a
-    labelled repository link instead of a bare arrow. Linked project rows shift with
+    NeedsAI and Kanji Sky are unlinked rows labelled `Coming next` with no stack, links or
+    detail pages. Works without a live site show a labelled repository link instead of a bare arrow. Linked project rows shift with
     `translate` on hover/focus so descriptions never reflow. The rotating role cycles through
     `Full Stack Engineer`, `AI Engineer`, and `Backend Engineer`; all three are available to
     screen readers once and shown together under reduced motion. Existing About, Journey,
@@ -131,22 +131,21 @@ GSAP/Lenis dependencies were removed.
     included.
 - **Project detail pages (`src/pages/projects/[slug].astro`, `ProjectTop.astro`,
   `ProjectSections.astro`, `project-page.css`)**:
-  - Added static pages at `/projects/ewu-ai-assistant/`, `/projects/dualkey/`, and
-    `/projects/payguard/`, and linked project titles in Selected work to them. Each
-    Selected work row also has an explicit `Docs ↗` link to the project page
-    (PayGuard included), styled without the hover underline on the title. Pages keep
-    the shared nav (home anchors), hero, headings, thin rules, footer, and time controls
-    on a calm, dimmed scene: `<Backdrop calm />` adds `.backdrop--calm` (dark scrim in
-    `scene.css`) and slows the Auto time-of-day drift in `scene.ts` (homepage speed and
-    shader/constants unchanged).
-  - Each project has five typed section slots in `src/data/site.ts` (`problem`,
-    `design-decisions`, `architecture`, `what-i-learned`, `next-steps`). Only
-    `status: "published"` sections with items render; TODO slots are never published.
+  - Added static pages at `/projects/ewu-ai-assistant/` and `/projects/dualkey/`, and
+    linked project titles in Selected work to them. Each Selected work row with a
+    detail page also has an explicit `Docs ↗` link to the project page, styled without
+    the hover underline on the title. Pages keep the shared nav (home anchors), hero,
+    headings, thin rules, footer, and time controls on a calm, dimmed scene:
+    `<Backdrop calm />` adds `.backdrop--calm` (dark scrim in `scene.css`) and slows the
+    Auto time-of-day drift in `scene.ts` (homepage speed and shader/constants unchanged).
+  - Each project with a page has five typed section slots in `src/data/site.ts`
+    (`problem`, `design-decisions`, `architecture`, `what-i-learned`, `next-steps`).
+    Only `status: "published"` sections with items render; TODO slots are never
+    published.
   - EWU AI Assistant and DualKey publish Problem, Design decisions, and Architecture,
     drafted only from the cloned public repos' code/docs. Their What I learned and Next
-    steps slots are `todo`. PayGuard has no public repo (`Calius17/PayGuard` returns
-    repository not found), so all five slots are `todo` and its page shows only the title,
-    summary, `In progress`, and back link.
+    steps slots are `todo`. NeedsAI and Kanji Sky have no detail page, stack, links or
+    sections; they are listed as `Coming next`.
   - **Docs**: `AGENTS.md` and `README.md` updated for Contact, Resume, the portrait frame,
     the expanded nav, fixed asset paths, and removal of stale placeholder wording.
   - Removed `src/scripts/motion.ts` and `src/styles/backdrop.css`; `package.json` and
@@ -225,9 +224,9 @@ GSAP/Lenis dependencies were removed.
     project → home via `/#work` arrives and scrolls to Selected work; direct project load
     and bfcache back are clean; reduced motion navigates immediately with no overlay.
 - Project detail page check: `npm run check` (0 errors, 0 warnings, 0 hints) and
-  `npm run build` (4 pages: home plus three project pages) succeed. Built HTML has
-  links from the three project titles to their pages, no `TODO` text in `dist/`, and
-  section headings only for published EWU/DualKey sections (PayGuard has none).
+  `npm run build` (3 pages: home plus two project pages) succeed. Built HTML has
+  links from the EWU AI Assistant and DualKey project titles to their pages, no `TODO`
+  text in `dist/`, and section headings only for published EWU/DualKey sections.
 - Headless Chromium sweep on home and all three project pages at 320, 390, 700, and
   1440px: no horizontal overflow, no nav overflow, no console/page errors; project pages
   have `.backdrop--calm`, `data-scene="ready"`, 5 time buttons, and no visible `TODO`;
@@ -248,15 +247,19 @@ GSAP/Lenis dependencies were removed.
   (only the AGENTS rule forbidding it).
 - Built HTML check after the About/Journey/Skills restyle: Journey has
   `data-journey-list`/`data-journey-item` markup, all four `<time datetime="YYYY-MM">`
-  values (`2026-01` through `2019-03`), and the reveal script; Skills still lists the
-  five owner-confirmed groups (Backend, Payments, Web, Operations, Study).
-- Projects data/HTML check: built `dist/index.html` contains numbered rows `01`–`03` with
+  values (`2026-01` through `2019-03`), and the reveal script. Skills renders the two
+  current groups (Backend, Web); Payments, Operations, and Study are absent.
+- Projects data/HTML check: built `dist/index.html` contains numbered rows `01`–`04` with
   no card markup; EWU AI Assistant has the tuition fee calculator summary, full stack
   (`React` through `Google Gemini API`), and both `Live`
   (`https://ewu-ai-assistant.vercel.app`) and `Code`
   (`https://github.com/Calius17/ewu-ai-assistant`) links; DualKey shows a visible `Code`
-  link to `https://github.com/Calius17/Dualkey` (no bare arrow-only row link); PayGuard
-  has no link and shows `In progress` with no leading whitespace in its summary.
+  link to `https://github.com/Calius17/Dualkey`; NeedsAI and Kanji Sky show `Coming next`
+  with no stack, links, or project page.
+- Project removal and Coming next update (2026-12-26): `npm run check` passed (0 errors,
+  0 warnings, 0 hints) and `npm run build` succeeded (3 pages). Built output no longer has
+  a removed project page; `dist/index.html` has NeedsAI and Kanji Sky labelled `Coming
+  next`, no Payments/Operations/Study skill rows, and no removed project references.
 - Built HTML/browser check: title `Tanvin Adnan Turag — Backend Engineer`, meta description
   `Tanvin Adnan Turag is a backend engineer in Dhaka, open to work.`, nav links
   Work/About/Contact/GitHub, hero `Dhaka · Open to work`, and role list all present.
@@ -293,10 +296,10 @@ GSAP/Lenis dependencies were removed.
 - **Project page TODO sections awaiting owner input** (not published; `status: "todo"`):
   - EWU AI Assistant: *What I learned* and *Next steps*.
   - DualKey: *What I learned* and *Next steps*.
-  - PayGuard: *Problem*, *Design decisions*, *Architecture*, *What I learned*, and
-    *Next steps*; no public repo/link exists under `Calius17/PayGuard`.
   - Also ask the owner to confirm the code-derived Problem/Design decisions/Architecture
     drafts for EWU and DualKey before treating them as final personal narrative.
+- **NeedsAI and Kanji Sky detail pages:** not built yet; they have no links or page until
+  the owner supplies details. Do not describe them as finished or list skills from them.
 - **Broader browser QA not yet run for the rest of the sea-shrine scene.** Bilingual swap,
   touch first-tap, overflow, reduced-motion label checks, and the motion touches above were
   verified in headless Chromium; still verify WebGL rendering/fallback, hidden-tab and
@@ -307,9 +310,9 @@ GSAP/Lenis dependencies were removed.
   ("avoid the moon reveal animation"); only `public/portrait.jpg` is used.
 - **Live deployment not yet updated.** The previous moonlit redesign is still what is live;
   the new design has not been committed/pushed or deployed.
-- **Skills list:** the owner was asked which technologies to list and chose to keep the
-  current five groups, so no separate technology inventory was added. Any future list
-  still needs the owner to name the exact technologies.
+- **Skills list:** the owner was asked which technologies belong in Skills; Payments was
+  removed and Study and Operations were dropped pending the answer. Current groups are
+  Backend and Web only. Any additions still need the owner to name the exact technologies.
 - **Font subset coverage.** Any new Japanese or special glyph beyond the current subset
   needs regenerated woff2 files (keep OFL licenses). `↗` is not in either upstream font and
   falls back to a system symbol font; see `AGENTS.md`.

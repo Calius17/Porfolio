@@ -36,15 +36,19 @@ colour, spacing, the time controls, and the WebGL scene.
     West University in Bengali, Banglish and English, with a tuition fee calculator;
     React, TypeScript, Vite, Tailwind CSS, Node.js, Express, Vercel Functions, Google
     Gemini API; Live `https://ewu-ai-assistant.vercel.app` and Code
-    `https://github.com/Calius17/ewu-ai-assistant`), DualKey (Python/Flask payment
-    authorization prototype, Code `github.com/Calius17/Dualkey`), and PayGuard (payment
-    ledger, in progress, no link).
-  - Project detail pages (`/projects/ewu-ai-assistant/`, `/projects/dualkey/`,
-    `/projects/payguard/`) are linked from project titles and have five section slots:
-    Problem, Design decisions, Architecture, What I learned, Next steps. Draft text only
-    from the public repos' code and docs. Sections not yet confirmed by the owner stay
-    `status: "todo"` in `src/data/site.ts` and are **not rendered**; PayGuard's slots are
-    all TODO until the owner supplies details. Never publish a TODO section.
+    `https://github.com/Calius17/ewu-ai-assistant`) and DualKey (Python/Flask payment
+    authorization prototype, Code `github.com/Calius17/Dualkey`). Two projects are
+    listed as "Coming next" with no stack, links, or project page yet: NeedsAI ("Do you
+    really need AI for this task? Compares simple rules with an AI model on your own
+    examples and advises whether to replace the AI, keep it or combine both") and Kanji
+    Sky ("Every kanji you learn becomes a star, with stroke order, review cards and
+    spaced repetition"). Do not describe either as finished or list skills from them.
+  - Project detail pages (`/projects/ewu-ai-assistant/`, `/projects/dualkey/`) are linked
+    from project titles and have five section slots: Problem, Design decisions,
+    Architecture, What I learned, Next steps. Draft text only from the public repos' code
+    and docs. Sections not yet confirmed by the owner stay `status: "todo"` in
+    `src/data/site.ts` and are **not rendered**. Never publish a TODO section. NeedsAI and
+    Kanji Sky have no project page yet.
   - About: BSc. in Computer Science & Engineering at East West University; Software
     Engineering major, AI minor; expected graduation Sep 2027; studying for JLPT N3.
     The portrait lives at `public/portrait.jpg` and is shown in a simple thin-lined frame
@@ -58,12 +62,11 @@ colour, spacing, the time controls, and the WebGL scene.
     a `View resume` link that opens the PDF in a new tab and a `Download` link.
 - There are no placeholder contact addresses or placeholder rows. Do not reintroduce
   "Placeholder" / "To be added" copy.
-- The Skills groups are owner-confirmed as the current five groups: Backend (Python,
-  Flask), Payments (Payment authorization, Payment ledger), Web (Full Stack Web
-  Development, Frontend Development), Operations (TechOps, Tech Support), and Study
-  (Computer Science & Engineering, Software Engineering, AI). The owner chose to keep
-  these groups; do not add technologies, proficiency ratings, or unstated experience
-  they have not named. Keep them traceable to supplied details.
+- The current Skills groups in `src/data/site.ts` are Backend (Python, Flask) and Web
+  (Full Stack Web Development, Frontend Development). Payments was removed; Study and
+  Operations were dropped pending the owner's answer on which technologies belong in
+  Skills. Do not add technologies, proficiency ratings, or unstated experience they have
+  not named, and keep any groups traceable to supplied details.
 - **Journey stays newest first**, and every milestone keeps its dates displayed using
   `<time datetime="YYYY-MM">`.
 - To add or change a fact, update `src/data/site.ts` and its TypeScript interfaces; avoid
@@ -146,21 +149,22 @@ Resume is the last section before the footer. Projects uses
 the editorial `Selected work` row list from the approved design (numbered rows with thin
 top rules, no cards). Project data lives in `src/data/site.ts`: EWU AI Assistant shows both
 its `Live` and `Code` links, DualKey shows a visible `Code` link to its repository, and
-PayGuard has no link. Works without a live site show a labelled repository link rather than
-a bare arrow.
+NeedsAI and Kanji Sky are unlinked rows labelled `Coming next` with no detail page. Works
+without a live site show a labelled repository link rather than a bare arrow.
 
 Project detail pages render `<Backdrop calm />`: the same WebGL scene and time controls,
 covered by a dark scrim (`.backdrop--calm::after`) with the Auto time-of-day drift slowed
 for a calmer background. They keep the shared nav, editorial hero, Shippori Mincho
 headings, thin rules, section dark fades, footer, and only publish `status: "published"`
-sections with items. Project titles in Selected work link to their detail page.
+sections with items. Project titles in Selected work link to their detail page when one
+exists; projects without a page stay unlinked and show their `Coming next` label.
 
 About, Journey, Skills, Contact, and Resume share the Selected work editorial language: the
 same dark section fade, Shippori Mincho headings, thin top rules, and generous spacing.
 About pairs its two fact rows with `public/portrait.jpg` in a simple thin-lined frame; no
 moon overlay or reveal animation is used. Journey is a simple vertical list, newest first,
 preserving its `<time datetime="YYYY-MM">` dates, with a soft fade-in on scroll. Skills
-renders the owner-confirmed groups unchanged. Contact lists email (`01`), LinkedIn (`02`),
+renders the current groups from `src/data/site.ts`. Contact lists email (`01`), LinkedIn (`02`),
 and GitHub (`03`); the email row has a working copy-email button with an accessible live
 status, while the email address itself remains a `mailto:` link without JavaScript. Resume
 is one editorial row with a `View resume` link to `/resume/cv.pdf` (new tab) and a
