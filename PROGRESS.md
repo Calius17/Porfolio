@@ -280,7 +280,9 @@ at the end of Current state and the start of Verified.
     `turag17@gmail.com` to clipboard, showed Copied/status, and reset after ~2s; footer
     bottom row clears controls at page bottom. Extra sweep at 320, 360, 390, 480, 600,
     700, 701, and 1440 on home and both project pages passed all overflow/menu/target
-    checks with no errors.
+    checks with no errors. (Local preview runs used headless Chromium + SwiftShader, where
+    desktop scene drawing is slow, so time-easing waits were extended up to 35s; this is
+    not a layout or console failure.)
 - Below-hero sea/sky redesign verification (headless Chromium against the local dev server
   on `127.0.0.1:4321`, 2026-12-26; launched with `--use-angle=swiftshader
   --enable-unsafe-swiftshader`): `npm run check` passed (0 errors, 0 warnings, 0 hints)
@@ -491,8 +493,11 @@ at the end of Current state and the start of Verified.
     drafts for EWU and DualKey before treating them as final personal narrative.
 - **NeedsAI and Kanji Sky detail pages:** not built yet; they have no links or page until
   the owner supplies details. Do not describe them as finished or list skills from them.
-- **Live deployment status** is recorded below after the push/deploy check for this change;
-  the previously deployed site had not included the recent local commits until then.
+- **Live deployment:** pushed to `main` (commit `ecc5b0c`) and GitHub Actions workflow
+  `51910695302` passed (build + deploy, 2026-12-26); `https://taturag.me` returned HTTP 200
+  with the new `nav-toggle` and `motion-toggle` markup. Live CDN propagation and exact
+  live rendering still deserve a manual check; the earlier local redesign commits were
+  included in this same push.
 - **Real-device / cross-browser QA still pending.** All recent checks ran in headless
   Chromium (with SwiftShader WebGL); real iPhone/Safari, Firefox, and live GitHub Pages
   behavior (fonts, WebGL performance, clipboard, smooth anchor scrolling, bfcache/tide
