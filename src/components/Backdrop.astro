@@ -26,17 +26,6 @@ const { calm = false } = Astro.props;
   <button type="button" id="auto" aria-pressed="true">Auto</button>
 </div>
 
-<button
-  type="button"
-  class="motion-toggle"
-  data-motion-toggle
-  aria-pressed="false"
-  aria-label="Pause motion"
-  title="Pause motion"
->
-  <span class="motion-toggle__icon" aria-hidden="true"></span>
-</button>
-
 <script>
   import { initScene } from "../scripts/scene";
   initScene();

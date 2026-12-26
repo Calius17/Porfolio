@@ -56,7 +56,8 @@
 
 .about-school {
   margin-top: 10px;
-  font-size: 1.02rem;
+  font-size: var(--text-card);
+  font-weight: var(--weight-body);
   color: var(--accent);
 }
 
@@ -71,22 +72,26 @@
   padding: 7px 12px;
   border: 1px solid var(--line);
   border-radius: 99px;
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  color: color-mix(in srgb, var(--text) 88%, transparent);
+  font-size: var(--label-size);
+  font-weight: var(--weight-body);
+  letter-spacing: 0.02em;
+  color: var(--text-soft);
 }
 
 .about-meta span {
   margin-right: 4px;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
+  font-size: var(--label-size);
+  font-weight: var(--weight-label);
+  letter-spacing: var(--label-tracking);
   text-transform: uppercase;
   color: var(--accent);
 }
 
 .about-item--current h3 {
-  font-size: 1.05rem;
-  letter-spacing: 0.16em;
+  font-family: var(--font-body);
+  font-size: var(--label-size);
+  font-weight: var(--weight-label);
+  letter-spacing: var(--label-tracking);
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -131,6 +136,6 @@
 
   .about-meta li {
     padding: 6px 10px;
-    font-size: 0.74rem;
+    font-size: var(--label-size);
   }
 }

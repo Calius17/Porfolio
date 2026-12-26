@@ -4,9 +4,17 @@
   color-scheme: dark;
   --ink: #060b15;
   --text: #f4efe6;
+  --text-soft: #d9e0e8;
+  --surface: #081422;
   --accent: #ff9b73;
   --accent-soft: #ff9b7399;
   --line: #ff9b7333;
+  --weight-body: 400;
+  --weight-label: 500;
+  --label-tracking: 0.06em;
+  --label-size: 0.8125rem;
+  --text-control: 0.875rem;
+  --text-card: 1.0625rem;
   --focus-ring: var(--accent);
   --link-underline: var(--accent);
   --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho",
@@ -42,11 +50,12 @@ html {
 body {
   background: var(--ink);
   color: var(--text);
-  font: 300 16px/1.7 "Zen Kaku Gothic New", sans-serif;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: var(--weight-body);
+  line-height: 1.7;
   min-height: 100vh;
   overflow-x: clip;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 ul,
@@ -95,14 +104,14 @@ main:focus {
   border-radius: 3px;
   background: var(--text);
   color: var(--ink);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-size: var(--label-size);
+  font-weight: var(--weight-label);
+  letter-spacing: var(--label-tracking);
   transform: translateY(-200%);
 }
 
 .skip-link:focus {
-  transform: translateY(0);
+  transform: none;
 }
 
 nav,
@@ -116,8 +125,9 @@ nav {
   display: flex;
   justify-content: space-between;
   padding-top: 26px;
-  font-size: 0.75rem;
-  letter-spacing: 0.28em;
+  font-size: var(--label-size);
+  font-weight: var(--weight-label);
+  letter-spacing: var(--label-tracking);
   text-transform: uppercase;
 }
 
@@ -129,7 +139,6 @@ nav div {
 header {
   min-height: 88vh;
   padding-top: 9vh;
-  text-shadow: 0 1px 24px #0009;
 }
 
 h1,
@@ -146,20 +155,15 @@ h1 {
 }
 
 .eye {
-  font-size: 0.75rem;
-  letter-spacing: 0.3em;
+  font-size: var(--label-size);
+  font-weight: var(--weight-label);
+  letter-spacing: var(--label-tracking);
   text-transform: uppercase;
 }
 
 #role {
   font: 400 1.25rem "Shippori Mincho", serif;
   color: var(--accent);
-  transition: opacity 0.8s, translate 0.8s;
-}
-
-#role.off {
-  opacity: 0;
-  translate: 0 8px;
 }
 
 .role__all {
@@ -174,7 +178,8 @@ h1 {
   border: 0;
 }
 
-/* Bilingual labels stack both strings in one cell so hover/focus never shifts layout. */
+/* Bilingual labels stack both strings in one cell so hover/focus never shifts
+   layout. Visibility swaps instantly: no faded or overlapping text. */
 .swap {
   display: inline-grid;
   grid-template-areas: "label";
@@ -184,11 +189,10 @@ h1 {
 
 .swap > span {
   grid-area: label;
-  transition: opacity 0.28s ease;
 }
 
 .swap__ja {
-  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
@@ -212,35 +216,27 @@ h1 {
   .swap:hover .swap__en,
   a:hover .swap .swap__en,
   button:hover .swap .swap__en {
-    opacity: 0;
+    visibility: hidden;
   }
 
   .swap:hover .swap__ja,
   a:hover .swap .swap__ja,
   button:hover .swap .swap__ja {
-    opacity: 1;
+    visibility: visible;
   }
 }
 
 a:focus-visible .swap .swap__en,
 button:focus-visible .swap .swap__en {
-  opacity: 0;
+  visibility: hidden;
 }
 
 a:focus-visible .swap .swap__ja,
 button:focus-visible .swap .swap__ja {
-  opacity: 1;
+  visibility: visible;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #role {
-    transition: none;
-  }
-
-  .swap > span {
-    transition: none;
-  }
-
   .role__all {
     position: static;
     width: auto;
@@ -284,7 +280,9 @@ h3 {
 small {
   display: block;
   color: var(--accent);
-  letter-spacing: 0.08em;
+  font-size: var(--label-size);
+  font-weight: var(--weight-label);
+  letter-spacing: var(--label-tracking);
 }
 
 @media (max-width: 700px) {
@@ -300,12 +298,13 @@ small {
 
 button {
   font: inherit;
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  font-size: var(--text-control);
+  font-weight: var(--weight-label);
+  letter-spacing: var(--label-tracking);
   background: none;
   border: 0;
   border-radius: 99px;
-  color: var(--accent);
+  color: var(--text);
   padding: 7px 13px;
   cursor: pointer;
 }
@@ -318,7 +317,7 @@ button[aria-pressed="true"] {
 /* Content rises and fades in only after JavaScript arms it. */
 .reveal-ready {
   opacity: 0;
-  transform: translate3d(0, 24px, 0);
+  transform: translateY(24px);
   transition:
     opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
     transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
@@ -326,7 +325,7 @@ button[aria-pressed="true"] {
 
 .reveal-ready.is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

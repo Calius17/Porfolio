@@ -62,20 +62,9 @@ const allRoles = site.roles.join(" · ");
 
   if (el && current && !still) {
     let r = 0;
-    const paused = (): boolean =>
-      document.documentElement.classList.contains("motion-paused");
     setInterval(() => {
-      if (paused()) return;
-      el.className = "off";
-      setTimeout(() => {
-        if (paused()) {
-          el.className = "";
-          return;
-        }
-        r = (r + 1) % roles.length;
-        current.textContent = roles[r] ?? roles[0] ?? "";
-        el.className = "";
-      }, 800);
+      r = (r + 1) % roles.length;
+      current.textContent = roles[r] ?? roles[0] ?? "";
     }, 3600);
   }
 </script>

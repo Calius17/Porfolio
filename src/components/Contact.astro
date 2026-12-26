@@ -8,26 +8,52 @@ import WaveLine from "./WaveLine.astro";
   <WaveLine />
   <h2 id="contact-title"><SwapLabel {...labels.contact} /></h2>
 
-  <div class="closing-actions">
-    <a
-      class="closing-btn closing-btn--primary"
-      href={`mailto:${contact.email}`}
-      data-reveal
-    >
+  <div class="closing-actions closing-actions--contact">
+    <div class="closing-btn closing-btn--primary closing-btn--email">
       <span class="closing-btn__label">Email</span>
-      <span class="closing-btn__value">{contact.email}</span>
-    </a>
-
-    <button
-      class="closing-btn"
-      type="button"
-      data-copy-email={contact.email}
-      aria-label={`Copy email address ${contact.email}`}
-      data-reveal
-    >
-      <span class="closing-btn__label">Copy email</span>
-      <span class="closing-btn__value" data-copy-label>Copy to clipboard</span>
-    </button>
+      <span class="closing-btn__value closing-btn__value--email">
+        <a class="closing-btn__mailto" href={`mailto:${contact.email}`}>
+          {contact.email}
+        </a>
+        <button
+          class="copy-email"
+          type="button"
+          data-copy-email={contact.email}
+          aria-label={`Copy email address ${contact.email}`}
+          title="Copy email"
+        >
+          <span class="copy-email__icon copy-email__icon--copy" aria-hidden="true">
+            <svg
+              viewBox="0 0 20 20"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="7" y="7" width="9" height="9" rx="1.6"></rect>
+              <path d="M13 7V5.6A1.6 1.6 0 0 0 11.4 4H5.6A1.6 1.6 0 0 0 4 5.6v5.8A1.6 1.6 0 0 0 5.6 13H7"></path>
+            </svg>
+          </span>
+          <span class="copy-email__icon copy-email__icon--check" aria-hidden="true">
+            <svg
+              viewBox="0 0 20 20"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4.5 10.5l3.2 3.2 7.8-8"></path>
+            </svg>
+          </span>
+        </button>
+      </span>
+    </div>
 
     <a
       class="closing-btn"
@@ -35,7 +61,6 @@ import WaveLine from "./WaveLine.astro";
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`LinkedIn — ${contact.linkedinLabel} (opens in a new tab)`}
-      data-reveal
     >
       <span class="closing-btn__label">LinkedIn</span>
       <span class="closing-btn__value">
@@ -50,7 +75,6 @@ import WaveLine from "./WaveLine.astro";
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`GitHub — ${site.githubLabel} (opens in a new tab)`}
-      data-reveal
     >
       <span class="closing-btn__label">GitHub</span>
       <span class="closing-btn__value">

@@ -10,6 +10,114 @@ GSAP/Lenis dependencies were removed. The area below the hero was then redesigne
 same sea/sky language (hero, scene, and time controls unchanged); see the latest entries
 at the end of Current state and the start of Verified.
 
+- **Manual pause feature removed (2026-12-26)**:
+  - Removed the fixed pause-motion button from `Backdrop.astro` and all manual pause
+    logic: `scene.ts` no longer tracks `paused`, toggles `motion-paused` or button state,
+    or branches the scene loop, camera/hover easing, `shouldRun`, and time-button redraws
+    on it. `Hero.astro` role rotation runs continuously unless reduced motion is active.
+  - Removed the `.motion-toggle` style block from `scene.css` and the `html.motion-paused`
+    rules from `water.css` and `hero.css`.
+  - Footer bottom padding reduced from `136px` to `84px` on desktop and ≤640px, since only
+    the fixed time pill remains at the bottom of the page.
+  - Kept unchanged: automatic stop/resume when the tab is hidden or canvas covered, time
+    persistence and Auto clock behavior, reduced-motion still frame with time-button
+    redraws, and the five-button time pill.
+- **Closing actions compact layout + inline copy icon + single Resume action (2026-12-26)**:
+  - **Root fixes**: after removing the separate Copy email and Download blocks, the
+    remaining cards had been over-stretched (email and View resume spanning the full panel,
+    copy icon pushed to the far edge) and the email card no longer had a single clear
+    action. Contact now renders Email (accent), LinkedIn, and GitHub in three equal compact
+    columns at ≥1000px (email alone on a row at 701–999px, all stacked ≤700px), with the
+    copy icon immediately beside the address and the `mailto:` link on the address itself.
+    Resume keeps only the `View resume` card and matches the email card's footprint at every
+    breakpoint and the shared card height/padding (32px copy icon with negative block margin
+    so it doesn't inflate the email row; 44px touch target).
+  - **Contact (`Contact.astro`, `contact.css`, `contact.ts`)**: the separate Copy email
+    card is gone; the accent email card holds a `mailto:` anchor for the address and a
+    compact 32px copy icon button (44px hit area, solid ink border/icon on the accent fill,
+    accent icon on solid ink when hovered/focused/copied, copy → check icon swap). Clipboard
+    API still falls back to a temporary textarea, updates `aria-label`/`title`, and
+    announces via the polite `role="status"` live region for 2s. No copy label/value is
+    pushed to the card edge and no separate copy block exists.
+  - **Resume (`Resume.astro`, `resume.css`)**: removed the Download card and the taller
+    min-height overrides, leaving only the new-tab `/resume/cv.pdf` View resume link. Its
+    grid spans one full row at 701–999px and one equal third at ≥1000px, identical to the
+    email card footprint.
+  - **Docs**: updated `AGENTS.md` and `README.md` for the inline copy icon, single Resume
+    action, and compact closing-card layout.
+- **Readability pass: weights, sizes, solid contrast and clean rendering (2026-12-26)**:
+  - **Root causes of the remaining hard-to-read text**: body/card copy was still
+    `font-weight: 300` at 16px with `-webkit-font-smoothing: antialiased` / grayscale
+    smoothing; theme buttons were 12px with 0.14em tracking and labels were 11.2px
+    (Contact/Resume) with 0.2em tracking inside wide uppercase CSS; cards used `1rem` copy,
+    primary-card labels used `opacity: 0.72` over the accent fill, dark cards used
+    accent-tinted translucent-looking fills, and other secondary text used
+    `color-mix(..., transparent)`; the time pill and pause button still carried
+    `backdrop-filter: blur(14px)`, the hero/project lede carried `text-shadow`, closing
+    cards had `data-reveal`/transform transitions and hover/press transforms, bilingual
+    labels cross-faded with opacity in the same grid cell, and Work preview panels faded
+    with opacity.
+  - **Typography tokens and loaded weights (`base.css`, `fonts.css`, `BaseLayout.astro`)**:
+    added `--text-soft`, `--surface`, `--weight-body: 400`, `--weight-label: 500`,
+    `--label-tracking: 0.06em`, `--label-size: 0.8125rem` (13px), `--text-control:
+    0.875rem` (14px) and `--text-card: 1.0625rem` (17px). Body/card copy uses 400 and
+    small uppercase labels/theme buttons use 500; 400 and 500 Zen Kaku Gothic New are
+    preloaded (300 declaration removed). All 43 Japanese glyphs currently used are present
+    in the 300/400/500/700 subsets. Kept Zen Kaku Gothic New since the requested weights
+    are now genuinely loaded; Shippori Mincho headings remain.
+  - **Sizes and contrast (`base.css`, `scene.css`, `contact.css`, `skills.css`,
+    `about.css`, `journey.css`, `projects.css`, `project-page.css`, `footer.css`,
+    `intro.css`, `hero.css`)**: card labels 13px, theme buttons 14px, closing card values
+    17px (up from 16px), project preview chips 13px, project index 13px. Theme switcher
+    uses solid `var(--text)` on solid `var(--surface)` and solid `var(--ink)` on
+    `var(--accent)` when selected in normal/hover/focus states. Closing dark cards use
+    solid `var(--surface)` with `var(--text)` values and `var(--accent)` labels; primary
+    accent cards use solid `var(--ink)` for both label and value (no label opacity).
+    Computed ratios across all four themes: accent on surface 8.99–12.94, accent/ink
+    pairs 9.55–13.76, body/soft text on surface and ink 13.92–17.19 (all exceed 4.5:1).
+    Bilingual labels swap via `visibility` (no overlapping opacity crossfade).
+  - **Rendering cleanup (`base.css`, `scene.css`, `contact.css`, `Contact.astro`,
+    `Resume.astro`, `projects.css`, `project-page.css`)**: removed all
+    font-smoothing overrides, text-shadow, backdrop-filter/blur, and transform/filter
+    effects from the theme controls, closing cards and preview text. Closing cards no
+    longer use `data-reveal` (always visible, no transform/opacity fade); closing card
+    hover/focus only changes border colour. Work previews switch visibility at full
+    opacity on hover/focus (phones/reduced motion always visible). No `backdrop-filter`
+    or blur remains in CSS; decorative water/ripple opacity and non-text icon/line
+    transitions stay.
+- **Skills, title/meta consistency, DualKey stack, crisp text (2026-12-26)**:
+  - **Skills (`site.ts`, `skills.css`)**: replaced the two groups with the owner-supplied
+    seven compact groups: Languages (TypeScript, JavaScript, Python, SQL, HTML, CSS),
+    Frontend (React, Next.js, Redux, Tailwind CSS, Material UI, Vite), Backend (Node.js,
+    Express, Flask, REST APIs), Data (PostgreSQL, Supabase, Prisma, MongoDB, SQLite),
+    Cloud & Tools (Docker, AWS, Oracle Cloud, Vercel, Linux, Git, GitHub Actions), AI
+    (scikit-learn, Gemini API, anomaly detection), and Testing & Security (pytest, Vitest,
+    Playwright, RBAC, TOTP/MFA). Chips and spacing tightened for quick scanning; no
+    percentage bars, ratings, or SignalSlip references.
+  - **Consistency (`site.ts`, `index.astro`)**: page title and meta description now read
+    `AI Engineer · Full Stack & Backend` (title `Tanvin Adnan Turag — AI Engineer · Full
+    Stack & Backend`; description `Tanvin Adnan Turag — AI Engineer · Full Stack & Backend
+    in Dhaka, open to remote work.`). Rotating hero roles are unchanged. DualKey stack
+    now lists Python, Flask, scikit-learn, and pytest (Selected work detail line, preview
+    chips, and project page meta).
+  - **Blurry text root cause and fix (`base.css`, `headings.css`, `skills.css`,
+    `projects.css`, `contact.css`, `tide.css`, `scene.css`, `water.css`)**:
+    - Root causes: reveal/heading/chip animations ended at persistent
+      `transform: translate3d(0, 0, 0)` (keeping text on GPU composited layers with 3D
+      transforms); the tide layer carried an unconditional `will-change: transform`; the
+      `.time` control put `backdrop-filter: blur(14px)` directly on the parent of its text
+      buttons (and mobile centering used fractional `translate: 50%`); `body` forced
+      `-webkit-font-smoothing: antialiased` / grayscale smoothing. The 24px hero/project
+      `text-shadow` is the approved design's soft shadow and was kept; fonts load real
+      300/400/500/700 weights so there was no faux bold, and contrast was already AA/AAA.
+    - Fixes: all reveal/heading/chip/preview/row transitions use 2D transforms and settle
+      at `opacity: 1` and `transform: none`; no persistent 3D transforms remain. Tide
+      `will-change` applies only while `data-tide` is active and its keyframes use 2D
+      transforms. Frosted styling moved to `.time::before` / `.motion-toggle::before`
+      layers behind the labels (disabled on phones/mobile Safari as before), mobile
+      centering uses auto margins instead of `translate`, and the font-smoothing override
+      was removed. Water-light drift uses 2D `translateX`. Time pill and pause button
+      geometry preserved.
 - **Phone navigation, remembered time, local Auto, pause motion (2026-12-26)**:
   - **Phone menu (`Hero.astro`, `ProjectTop.astro`, `src/scripts/menu.ts`, `hero.css`,
     `BaseLayout.astro`)**: a head script adds `html.js` before paint. At ≤700px with JS,
@@ -246,6 +354,56 @@ at the end of Current state and the start of Verified.
 
 ## Verified
 
+- Manual pause removal verification (2026-12-26): `npm run check` passed (0 errors, 0
+  warnings, 0 hints) and `npm run build` succeeded (3 static pages). Grep of `src/` and
+  built output found no `motion-toggle`, `motion-paused`, `Pause motion`, `Resume motion`,
+  or manual pause references; built home has the five time buttons and no pause button,
+  and built footer CSS uses `84px` bottom padding (formerly `136px`). `scene.ts` still
+  stops on hidden/covered states and reduced motion still calls `draw(0)` for a still
+  frame with time-button redraws. Visual check is left for the owner's local `npm run`
+  review; no deploy made.
+- Closing-actions compact layout verification (2026-12-26): `npm run check` passed (0 errors,
+  0 warnings, 0 hints) and `npm run build` succeeded (3 static pages). Built `dist/index.html`
+  has no Download action and no separate Copy email block; Contact has one accent email card
+  containing the `mailto:turag17@gmail.com` anchor and one `[data-copy-email]` icon button
+  (plus LinkedIn and GitHub cards), and Resume has one `View resume` link to
+  `/resume/cv.pdf` (`target="_blank"`, `rel="noopener noreferrer"`). Built CSS applies three
+  equal columns for Contact at ≥1000px, an email-own-row layout at 701–999px, one column at
+  ≤700px, and Resume uses the identical grid footprint (full row at 701–999px, one equal
+  third at ≥1000px) with shared `.closing-btn` padding/min-height and no taller override.
+  Copy icon uses solid ink border/icon with no opacity or blur; clipboard fallback, copied
+  state, aria/title updates, and live status are wired. Visual check at 320px and wider is
+  left for the owner's local `npm run` review; no deploy made.
+- Readability pass verification (2026-12-26): `npm run check` passed (0 errors, 0
+  warnings, 0 hints) and `npm run build` succeeded (3 static pages). Font preloads now
+  reference Zen Kaku Gothic New 400 and 500; `fonts.css` declares 400/500/700 (300 removed)
+  and fontTools confirmed all 43 current Japanese glyphs exist in each Zen Kaku subset used.
+  Grep of `src` and built CSS found no `text-shadow`, `backdrop-filter`, `blur(`, or
+  `font-smoothing`, and no `font-weight: 300` usage; the only remaining `opacity` values
+  are decorative water/wave layers, Journey nodes, the disabled non-text motion icon, and
+  JS-gated entrance animations that end at full opacity (hero role rotation and bilingual
+  swaps no longer fade text).
+  Contrast calculation: accent-on-surface 8.99–12.94, ink-on-accent/accent-on-ink
+  9.55–13.76, text-soft/text on surface and ink 13.92–17.19 for Dawn/Day/Dusk/Night.
+  Theme buttons are `var(--text-control)` 14px/500 on `--surface` (ink on accent when
+  selected); closing card labels are 13px/500 and values 17px/400; primary labels and
+  values use solid ink, secondary labels accent and values text. Closing/Resume markup no
+  longer carries `data-reveal`, and `contact.css`/`scene.css` contain no transform,
+  opacity, filter or blur on those controls. Visual check at 100%/125%/150% and on real
+  phones is left for the owner's local `npm run` review; no deploy made.
+- Skills / title-meta / DualKey / crisp-text changes (2026-12-26): `npm run check` passed
+  (0 errors, 0 warnings, 0 hints) and `npm run build` succeeded (3 static pages). Built
+  `dist/index.html` title is `Tanvin Adnan Turag — AI Engineer · Full Stack & Backend`, meta
+  description is `Tanvin Adnan Turag — AI Engineer · Full Stack & Backend in Dhaka, open to
+  remote work.`, all seven Skills groups and all 36 listed chips render (Languages,
+  Frontend, Backend, Data, Cloud & Tools, AI, Testing & Security), DualKey's stack line and
+  preview chips include scikit-learn and pytest, and grep found no `SignalSlip` text in
+  source or built output. CSS/HTML check confirms reveal, heading, chip and preview end
+  states are `transform: none`, no `translate3d` remains in `src/styles`, `will-change:
+  transform` appears only on active tide states, and `backdrop-filter` is on the control
+  `::before` layers, not on the text-bearing `.time` element. Visual review at 100%/125%/
+  150% scaling across the four themes, desktop/mobile, and Japanese labels is left for the
+  owner's local check (no deploy made).
 - Phone nav / time memory / local Auto / pause motion verification (headless Chromium with
   SwiftShader against production preview `http://127.0.0.1:4321`, 2026-12-26):
   `npm run check` passed (0 errors, 0 warnings, 0 hints) and `npm run build` succeeded
@@ -503,9 +661,8 @@ at the end of Current state and the start of Verified.
   behavior (fonts, WebGL performance, clipboard, smooth anchor scrolling, bfcache/tide
   transitions, phone menu touch feel, localStorage persistence in private browsing) still
   need a final pass on physical devices and the deployed URL.
-- **Skills list:** the owner was asked which technologies belong in Skills; Payments was
-  removed and Study and Operations were dropped pending the answer. Current groups are
-  Backend and Web only. Any additions still need the owner to name the exact technologies.
+- **Skills list:** the owner supplied the seven groups now in `src/data/site.ts`. Further
+  additions still need the owner to name the exact technologies.
 - **Font subset coverage.** Any new Japanese or special glyph beyond the current subset
   needs regenerated woff2 files (keep OFL licenses). `↗` is not in either upstream font and
   falls back to a system symbol font; see `AGENTS.md`.

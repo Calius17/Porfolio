@@ -83,19 +83,13 @@
 
 @keyframes water-light {
   from {
-    transform: translate3d(-2%, 0, 0);
+    transform: translateX(-2%);
     opacity: 0.36;
   }
   to {
-    transform: translate3d(2%, 0, 0);
+    transform: translateX(2%);
     opacity: 0.68;
   }
-}
-
-html.motion-paused .section::before,
-html.motion-paused .closing-band::before,
-html.motion-paused .closing-panel::before {
-  animation-play-state: paused;
 }
 
 .wave-line {

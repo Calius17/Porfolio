@@ -24,32 +24,33 @@ html[data-tide="arrive"] .tide {
   width: 108vw;
   height: 118vh;
   display: block;
-  will-change: transform;
 }
 
 html[data-tide="depart"] .tide__water {
   animation: tide-rise 0.36s cubic-bezier(0.38, 0, 0.2, 1) both;
+  will-change: transform;
 }
 
 html[data-tide="arrive"] .tide__water {
   animation: tide-fall 0.36s cubic-bezier(0.38, 0, 0.2, 1) both;
+  will-change: transform;
 }
 
 @keyframes tide-rise {
   from {
-    transform: translate3d(-1.4%, 104%, 0);
+    transform: translate(-1.4%, 104%);
   }
   to {
-    transform: translate3d(0, 0, 0);
+    transform: translate(0, 0);
   }
 }
 
 @keyframes tide-fall {
   from {
-    transform: translate3d(0, 0, 0);
+    transform: translate(0, 0);
   }
   to {
-    transform: translate3d(1.4%, 104%, 0);
+    transform: translate(1.4%, 104%);
   }
 }
 

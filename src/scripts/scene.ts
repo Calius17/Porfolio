@@ -247,7 +247,6 @@ export function initScene(): void {
     savedTime !== null && TIME_HOURS.some((h) => String(h) === savedTime)
       ? Number(savedTime)
       : null;
-  let paused = false;
   let sync: () => void = () => {};
   let T = savedManual ?? localHour();
   let goal: number | null = savedManual;
@@ -282,27 +281,6 @@ export function initScene(): void {
     themeRoot.style.setProperty("--accent-soft", `${hex}99`);
   };
   applyTheme(T, true);
-
-  const motionBtn =
-    document.querySelector<HTMLButtonElement>("[data-motion-toggle]");
-  const setPaused = (next: boolean): void => {
-    paused = next;
-    themeRoot.classList.toggle("motion-paused", paused);
-    if (motionBtn) {
-      motionBtn.setAttribute("aria-pressed", String(paused));
-      motionBtn.title = paused ? "Resume motion" : "Pause motion";
-    }
-    if (!still) sync();
-  };
-  if (motionBtn) {
-    if (still) {
-      motionBtn.disabled = true;
-      motionBtn.setAttribute("aria-pressed", "true");
-      motionBtn.title = "Motion reduced by system setting";
-    } else {
-      motionBtn.addEventListener("click", () => setPaused(!paused));
-    }
-  }
 
   let draw: (ms?: number) => void = () => {};
   let ready = false;
@@ -480,7 +458,7 @@ export function initScene(): void {
         const dt =
           lastMs === null ? 0 : Math.min(0.05, Math.max(0, (now - lastMs) / 1000));
         lastMs = now;
-        if (!still && !paused) {
+        if (!still) {
           const ease = 1 - Math.exp(-dt * 5.5);
           cam += (camTarget - cam) * ease;
           dark += (darkTarget - dark) * ease;
@@ -618,7 +596,6 @@ export function initScene(): void {
         if (still || !ready || !active) {
           T = goal;
           if (ready && still) draw(0);
-          else if (ready && paused) draw();
           else applyTheme(T, true);
         }
       }
@@ -645,7 +622,7 @@ export function initScene(): void {
   };
 
   const shouldRun = (): boolean =>
-    !still && !paused && !document.hidden && intersecting && !covered;
+    !still && !document.hidden && intersecting && !covered;
 
   sync = (): void => {
     if (still) return;

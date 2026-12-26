@@ -1,11 +1,17 @@
-/* Resume uses the shared closing-panel button styles in contact.css. */
-
+/* Resume's single View resume card matches the email card's footprint:
+   full row when Contact's two-column base applies, one equal third at the
+   desktop three-column layout, and full width on phones. It uses the shared
+   closing-card min-height/padding so its height matches the email card too. */
 .closing-actions--resume .closing-btn {
-  min-height: clamp(68px, 6.4vw, 84px);
+  grid-column: 1 / -1;
 }
 
-@media (max-width: 700px) {
+@media (min-width: 1000px) {
+  .closing-actions--resume {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .closing-actions--resume .closing-btn {
-    min-height: 56px;
+    grid-column: auto;
   }
 }

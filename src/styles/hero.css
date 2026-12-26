@@ -92,8 +92,9 @@ nav a:hover {
     min-height: 44px;
     padding: 0 14px;
     border-radius: 4px;
-    font-size: 0.75rem;
-    letter-spacing: 0.18em;
+    font-size: var(--label-size);
+    font-weight: var(--weight-label);
+    letter-spacing: var(--label-tracking);
     line-height: 1.3;
   }
 
@@ -107,17 +108,12 @@ nav a:hover {
     padding-block: 12px;
     margin-block: -12px;
   }
-
-  html.motion-paused .nav-toggle__bars span {
-    transition: none;
-  }
 }
 
 @media (max-width: 600px) {
   nav {
     gap: 0.9rem;
     font-size: 0.72rem;
-    letter-spacing: 0.1em;
   }
 
   nav div {
@@ -128,7 +124,6 @@ nav a:hover {
 @media (max-width: 480px) {
   nav {
     gap: 0.6rem;
-    letter-spacing: 0.08em;
   }
 
   nav div {
@@ -140,7 +135,6 @@ nav a:hover {
   nav {
     gap: 0.5rem;
     font-size: 0.68rem;
-    letter-spacing: 0.04em;
   }
 
   nav div {

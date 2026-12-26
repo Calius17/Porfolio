@@ -61,7 +61,7 @@ export interface BilingualLabel {
 export const site = {
   name: "Tanvin Adnan Turag",
   shortName: "Taturag",
-  role: "Backend Engineer",
+  role: "AI Engineer · Full Stack & Backend",
   roles: ["Full Stack Engineer", "AI Engineer", "Backend Engineer"],
   location: "Dhaka",
   availability: "Open to remote work",
@@ -199,7 +199,7 @@ export const projects: readonly Project[] = [
     slug: "dualkey",
     title: "DualKey",
     summary: "Payment authorization prototype.",
-    stack: ["Python", "Flask"],
+    stack: ["Python", "Flask", "scikit-learn", "pytest"],
     links: [{ label: "Code", href: "https://github.com/Calius17/Dualkey" }],
     sections: [
       {
@@ -324,10 +324,51 @@ export const milestones: readonly Milestone[] = [
 ];
 
 /**
- * Grouped directly from the facts above. No additional tools,
- * proficiency levels, or unstated experience are implied.
+ * Owner-supplied skill groups. No proficiency levels, ratings, or unstated
+ * experience are implied.
  */
 export const skillGroups: readonly SkillGroup[] = [
-  { label: "Backend", items: ["Python", "Flask"] },
-  { label: "Web", items: ["Full Stack Web Development", "Frontend Development"] },
+  {
+    label: "Languages",
+    items: ["TypeScript", "JavaScript", "Python", "SQL", "HTML", "CSS"],
+  },
+  {
+    label: "Frontend",
+    items: [
+      "React",
+      "Next.js",
+      "Redux",
+      "Tailwind CSS",
+      "Material UI",
+      "Vite",
+    ],
+  },
+  {
+    label: "Backend",
+    items: ["Node.js", "Express", "Flask", "REST APIs"],
+  },
+  {
+    label: "Data",
+    items: ["PostgreSQL", "Supabase", "Prisma", "MongoDB", "SQLite"],
+  },
+  {
+    label: "Cloud & Tools",
+    items: [
+      "Docker",
+      "AWS",
+      "Oracle Cloud",
+      "Vercel",
+      "Linux",
+      "Git",
+      "GitHub Actions",
+    ],
+  },
+  {
+    label: "AI",
+    items: ["scikit-learn", "Gemini API", "anomaly detection"],
+  },
+  {
+    label: "Testing & Security",
+    items: ["pytest", "Vitest", "Playwright", "RBAC", "TOTP/MFA"],
+  },
 ];

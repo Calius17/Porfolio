@@ -30,7 +30,8 @@ dividers, and staggered motion (see below).
   job titles, organisations, clients, testimonials, metrics, contact addresses, or social
   links.
 - Current facts in `src/data/site.ts` come from the owner's brief and the approved design:
-  - Role, location, availability: Backend Engineer, Dhaka, open to remote work. The rotating
+  - Role, location, availability: page title and meta description read
+    `AI Engineer · Full Stack & Backend`, Dhaka, open to remote work. The rotating
     hero roles are `Full Stack Engineer`, `AI Engineer`, and `Backend Engineer` (these
     replace the role labels in the design file).
   - Projects: EWU AI Assistant (an educational web app answering questions about East
@@ -38,7 +39,8 @@ dividers, and staggered motion (see below).
     React, TypeScript, Vite, Tailwind CSS, Node.js, Express, Vercel Functions, Google
     Gemini API; Live `https://ewu-ai-assistant.vercel.app` and Code
     `https://github.com/Calius17/ewu-ai-assistant`) and DualKey (Python/Flask payment
-    authorization prototype, Code `github.com/Calius17/Dualkey`). Two projects are
+    authorization prototype; stack lists Python, Flask, scikit-learn and pytest; Code
+    `github.com/Calius17/Dualkey`). Two projects are
     listed as "Coming next" with no stack, links, or project page yet: NeedsAI ("Do you
     really need AI for this task? Compares simple rules with an AI model on your own
     examples and advises whether to replace the AI, keep it or combine both") and Kanji
@@ -55,19 +57,18 @@ dividers, and staggered motion (see below).
     The portrait lives at `public/portrait.jpg` and is shown in a simple thin-lined frame
     (no moon reveal or hover animation).
   - Journey (newest first): four roles with organisations and exact month/year ranges.
-  - Contact (owner-confirmed): email `turag17@gmail.com` with a copy-email button,
-    LinkedIn `https://www.linkedin.com/in/taturag/`, and GitHub
-    `https://github.com/Calius17`.
+  - Contact (owner-confirmed): email `turag17@gmail.com` with an inline copy icon button
+    beside the address (copies the email), LinkedIn `https://www.linkedin.com/in/taturag/`,
+    and GitHub `https://github.com/Calius17`.
   - Resume: fixed public path `/resume/cv.pdf`, backed by `public/resume/cv.pdf`. Keep
     that path fixed so the owner can replace the PDF without code changes. The section has
-    a `View resume` link that opens the PDF in a new tab and a `Download` link.
+    one `View resume` link that opens the PDF in a new tab; no separate Download button.
 - There are no placeholder contact addresses or placeholder rows. Do not reintroduce
   "Placeholder" / "To be added" copy.
-- The current Skills groups in `src/data/site.ts` are Backend (Python, Flask) and Web
-  (Full Stack Web Development, Frontend Development). Payments was removed; Study and
-  Operations were dropped pending the owner's answer on which technologies belong in
-  Skills. Do not add technologies, proficiency ratings, or unstated experience they have
-  not named, and keep any groups traceable to supplied details.
+- The current owner-supplied Skills groups in `src/data/site.ts` are Languages,
+  Frontend, Backend, Data, Cloud & Tools, AI, and Testing & Security (see the exact items
+  in that file). Keep them compact with no percentage bars, ratings, or proficiency
+  levels. Do not add technologies or unstated experience beyond what the owner supplies.
 - **Journey stays newest first**, and every milestone keeps its dates displayed using
   `<time datetime="YYYY-MM">`.
 - To add or change a fact, update `src/data/site.ts` and its TypeScript interfaces; avoid
@@ -100,8 +101,7 @@ src/
   data/site.ts            factual content, contact links, typed projects, milestones, skills
   layouts/BaseLayout.astro  head, meta, font preloads, skip link
   components/
-    Backdrop.astro        fixed single-canvas scene, CSS gradient fallback, time controls,
-                          pause-motion button
+    Backdrop.astro        fixed single-canvas scene, CSS gradient fallback, time controls
     Intro.astro           once-per-session opening overlay (home only)
     Tide.astro            wave layer for home ↔ project transitions
     WaveLine.astro        shared thin wave-line SVG used as section dividers
@@ -113,13 +113,13 @@ src/
     About.astro           framed portrait beside education facts + current JLPT N3 study
     Journey.astro         newest-first timeline with scroll progress fill and lit dates
     Skills.astro          owner-confirmed skill groups rendered as compact chips
-    Contact.astro         closing-panel email, copy-email, LinkedIn, GitHub action buttons
-    Resume.astro          closing-panel View resume (new tab) + Download for /resume/cv.pdf
+    Contact.astro         closing-panel email (mailto + inline copy icon), LinkedIn, GitHub
+    Resume.astro          closing-panel View resume (new tab) for /resume/cv.pdf
     Footer.astro          water-gradient footer, wave divider, copyright, meta, back-to-top
   scripts/
-    scene.ts              WebGL shader, time-of-day cycle, pause/resume, reduced motion,
+    scene.ts              WebGL shader, time-of-day cycle, reduced motion,
                           ripples, birds, scroll camera
-    contact.ts            copy-email button, clipboard fallback, polite live status
+    contact.ts            inline copy icon state, clipboard fallback, polite live status
     menu.ts               phone navigation disclosure menu (44px targets, Escape/outside close)
     reveal.ts             staggered [data-reveal] observer + Journey timeline fill/date lighting
     headings.ts           line-by-line heading reveal + desktop sticky heading state
@@ -163,8 +163,8 @@ Assistant shows both its `Live` and `Code` links, DualKey shows a visible `Code`
 its repository, and NeedsAI and Kanji Sky are unlinked rows labelled `Coming next` with no
 detail page. Works without a live site show a labelled repository link rather than a bare
 arrow. Linked rows use larger type and a decorative, `aria-hidden` preview panel built
-from existing project data (number, title, up to four stack chips) that glides and fades
-in on hover/focus-within on desktop, is hidden at rest, and stays visible stacked under
+from existing project data (number, title, up to four stack chips) that appears at full
+strength on hover/focus-within on desktop, is hidden at rest, and stays visible stacked under
 the row text on phones, no-hover pointers, and under reduced motion. `Coming next` rows
 are quieter dashed outlines with a dashed decorative panel and their title in the summary
 line instead of chips.
@@ -192,23 +192,28 @@ tightened vertical rhythm.
   motion the line is static and every entry/date is fully legible.
 - **Skills:** compact chips in minimal editorial groups. Chips drift in with a small
   stagger after JS arms the reveal; content is visible without JS or reduced motion.
-- **Closing panel:** Contact (email `mailto:` + copy-email button, LinkedIn, GitHub) and
-  Resume (View resume, Download) share one bordered panel on a water band, with large
-  clear action buttons (primary accent fill for the email and View resume actions) in a
-  two-column grid on desktop and a single column on phones. Contact keeps the
-  copy-email button, clipboard fallback, and polite `role="status"` live region; Resume
-  keeps `/resume/cv.pdf` links, new-tab View resume, and `download` on Download.
+- **Closing panel:** Contact (accent email card with a `mailto:` link and an inline copy icon
+  button immediately beside the address, plus dark LinkedIn and GitHub cards) and Resume
+  (one accent `View resume` card) share one bordered panel on a water band. Cards stay
+  compact instead of stretching across the panel: at ≥1000px Contact shows three equal
+  columns (Email, LinkedIn, GitHub); at 701–999px the email card takes one row with
+  LinkedIn/GitHub paired beneath it; at ≤700px all cards stack to one column. Resume's
+  single card follows the same footprint as the email card at every breakpoint (full row
+  at 701–999px, one equal third at ≥1000px, full width on phones) and uses the shared
+  card padding/min-height so it matches the email card's height.
+  Contact keeps the copy icon button, clipboard fallback, check mark/aria feedback, and
+  polite `role="status"` live region; Resume keeps only the `/resume/cv.pdf` new-tab View
+  resume link (no separate Download card).
 - **Footer:** closes on the same water gradient with a wave line, copyright, location
-  meta, and back-to-top; padding clears the fixed pause-motion button and time pill stacked
-  at the bottom of the page.
+  meta, and back-to-top; padding clears the fixed time pill at the bottom of the page.
 
 Bilingual swap labels (owner-supplied pairs in `src/data/site.ts`, rendered through
 `SwapLabel.astro`) apply only to the nav links (Work, About, Contact, Resume), section
 headings (Selected work, About, Journey, Skills, Contact, Resume), the hero availability
 label and name, and the Dawn/Day/Dusk/Night time buttons. English is the visible default;
-on hover over a hover-capable pointer or on keyboard `:focus-visible`, English fades out
-and Japanese fades in over the same grid cell (the name uses an overlaid, centered
-Japanese line) so box sizes never change. Hover rules are gated by `@media (hover: hover)`
+on hover over a hover-capable pointer or on keyboard `:focus-visible`, English is hidden
+and Japanese is shown over the same grid cell via `visibility` (the name uses an overlaid,
+centered Japanese line) so box sizes never change and text never fades. Hover rules are gated by `@media (hover: hover)`
 so touch links and buttons work on the first tap. Each Japanese span carries `lang="ja"`
 and `aria-hidden="true"`, leaving the English label available once to assistive tech.
 GitHub and Auto stay English-only.
@@ -222,19 +227,28 @@ overridden on `:root` by `scene.ts` as the scene clock moves:
 | --- | --- | --- |
 | `--ink` | `#060b15` | page background, sea-night base |
 | `--text` | `#f4efe6` | primary body text |
-| `--accent` | `#ff9b73` fallback | highlights, small labels, button text, selected time button fill, accents; time-of-day: Night `#a9c4ff`, Dawn `#f4b8b4`, Day `#a8e1ee`, Dusk `#ff9b73` |
+| `--text-soft` | `#d9e0e8` | secondary copy on water/surface backgrounds |
+| `--surface` | `#081422` | solid time controls and dark cards |
+| `--accent` | `#ff9b73` fallback | highlights, small labels, selected time button fill, accents; time-of-day: Night `#a9c4ff`, Dawn `#f4b8b4`, Day `#a8e1ee`, Dusk `#ff9b73` |
 | `--line` | `#ff9b7333` fallback | hairline rules and borders (accent at 20%) |
 | `--accent-soft` | `#ff9b7399` fallback | accent gradient fades (accent at 60%) |
+| `--weight-body` / `--weight-label` | `400` / `500` | body and card copy / small uppercase labels and controls (Japanese included) |
+| `--label-size` / `--label-tracking` | `0.8125rem` (13px) / `0.06em` | small uppercase labels and meta |
+| `--text-control` / `--text-card` | `0.875rem` (14px) / `1.0625rem` (17px) | theme buttons and chips / card copy |
 | `--focus-ring` | `var(--accent)` | `:focus-visible` outlines |
 | `--link-underline` | `var(--accent)` | link underlines |
 
-Selected time buttons use `background: var(--accent)` with dark `var(--ink)` text; unselected
-buttons use `var(--accent)` text. All four palette colours pass WCAG AA (in fact AAA) as text
-against the ink and as button text on the accent fill.
+Theme switcher buttons use solid `var(--text)` on `var(--surface)` when unselected and solid
+`var(--ink)` on `var(--accent)` when selected (normal, hover and focus states). Closing cards
+use `var(--surface)` with solid `var(--text)` / accent labels and dark opaque backgrounds, or
+the accent fill with `var(--ink)` text for both label and value on primary cards. Every
+text/surface pair is at least 4.5:1 across all four themes; no text colour uses opacity,
+`text-shadow`, `backdrop-filter`, or blur.
 
 Fonts: **Shippori Mincho** for display/headings, the hero role, and Japanese subtitles;
-**Zen Kaku Gothic New** (300/400) for body. Declared in `src/styles/fonts.css` and
-self-hosted from `public/fonts/`.
+**Zen Kaku Gothic New** 400 for body/card copy and 500 for small labels/controls (subsets
+cover all current Japanese glyphs). Declared in `src/styles/fonts.css`, preloaded in
+`BaseLayout.astro`, and self-hosted from `public/fonts/`.
 
 ## Visual, motion and accessibility requirements
 
@@ -258,16 +272,8 @@ self-hosted from `public/fonts/`.
   `"auto"`); saving/reading storage is guarded for private contexts. When no manual time is
   saved, Auto starts from the visitor's local clock hour (still frame at local time under
   reduced motion). `Auto` is pressed initially unless reduced motion is active, and that
-  choice is only saved/followed when motion is allowed. Dawn, Day, Dusk, and Night fade
-  between English and Japanese on hover/focus.
-- **Pause motion:** `Backdrop.astro` renders a fixed 44px `.motion-toggle` button directly
-  above the time pill (centred with it at ≤700px, `data-motion-toggle`,
-  `aria-pressed`, `aria-label="Pause motion"`, pause/play icon, title changes to
-  `Resume motion`). Pressing it adds `html.motion-paused`, stops the scene rAF loop on a
-  frozen frame (shader clock `shaderMs` is preserved), pauses the water-light CSS animation
-  and hero role rotation, and toggles to resume; choosing a time while paused redraws one
-  frame at that time. It is wired even when WebGL falls back. Under reduced motion the button
-  is disabled with `aria-pressed="true"`.
+  choice is only saved/followed when motion is allowed. Dawn, Day, Dusk, and Night swap
+  between English and Japanese on hover/focus via visibility (no faded or overlapping text).
 - **Navigation and hero:** `T · A · T`, Work, About, Contact, Resume, and GitHub
   (`https://github.com/Calius17`) match the design's spacing on wide screens. At ≤700px,
   when JavaScript is available (`html.js` set by a head script before paint), the inline
@@ -281,38 +287,40 @@ self-hosted from `public/fonts/`.
   Turag`, and the role rotates through `Full Stack Engineer`, `AI Engineer`, and
   `Backend Engineer`. All three roles are present once for screen readers; with reduced
   motion they are shown together in one line of text and the visual rotation is off.
-  Fonts and weights match the design: Zen Kaku Gothic New 300 body/labels and Shippori
-  Mincho 400 display/role, with the time pill following the same styling and ≤700px
-  centred phone layout.
+  Fonts and weights: Zen Kaku Gothic New 400 body/card copy and 500 labels/theme buttons
+  (weights preloaded, Japanese glyphs included), Shippori Mincho 400 display/role; theme
+  buttons are 14px, card labels 13px, closing card copy 17px, with the time pill following
+  the same styling and ≤700px centred phone layout.
 - **Below-hero sea/sky design:** sections use deep-water gradients tinted by the live
   `--accent` (`water.css`) with slow drifting light pools and fine ripple lines, thin
   `WaveLine` dividers between sections, tighter vertical rhythm, and no flat black or
-  empty sections. About pairs the portrait beside the facts; Work previews glide in on
-  hover and stack under text on phones; Coming next rows are quiet dashed outlines;
-  Journey fills a timeline on scroll and lights dates; Skills uses compact drifting chips;
+  empty sections. About pairs the portrait beside the facts; Work previews appear on
+  hover/focus and stack under text on phones; Coming next rows are quiet dashed outlines;
+  Journey fills a timeline on scroll and lights dates; Skills uses compact chips;
   Contact + Resume share the closing panel with large action buttons.
 - **Motion system:** animate only `transform` and `opacity`, use `IntersectionObserver`
   and small local scripts, and keep hidden initial states gated behind JavaScript classes
   (`.reveal-ready`, `.heading-lines`, `.journey-wrap--animated`) so all content is visible
   without JS or under reduced motion. Section headings split into lines and rise line by
   line on entry; content items rise/fade with a small stagger (`reveal.ts`, `base.css`);
-  buttons get a soft press (`:active` scale) and hover lift where hover is supported.
+  closing cards and the time controls carry no reveal transform, opacity fade, filter,
+  backdrop-filter, or text-shadow.
 - **Performance:** one canvas and one animation loop. Stop drawing when the browser tab is
   hidden or the canvas is fully covered by opaque content, and resume automatically when it
   becomes visible again. Handle `visibilitychange`, intersection, and scroll coverage.
   `scene.ts` `coverNodes` includes `.section`, `.closing-band`, `.closing-panel`, and
   `.site-footer`, and time-button clicks still apply the theme while the scene is covered.
-  The pause-motion button also stops drawing without resetting the scene time.
+  There is no manual pause control.
 - **WebGL fallback:** if WebGL is unavailable or shader setup fails, show a CSS gradient
   behind the content. The page must remain usable and readable with no WebGL and no
   JavaScript.
 - **Reduced motion:** honor `prefers-reduced-motion: reduce`. Draw a single still frame,
-  keep Auto off (manually chosen time is still honored), disable the pause-motion button in
-  a pressed state, and redraw that still frame when any time button is pressed. Ripples,
+  keep Auto off (manually chosen time is still honored), and redraw that still frame when
+  any time button is pressed. Ripples,
   birds, scroll camera/dimming, the opening overlay, water light drift, section/heading/
-  chip/timeline reveals, timeline fill animation, preview glide, the tide transition, and
-  button press/lift motion are all off, static, or immediately visible under reduced
-  motion; Work previews stay visible.
+  chip/timeline reveals, timeline fill animation, the tide transition, and closing-card
+  border transitions are all off, static, or immediately visible under reduced motion;
+  Work previews stay visible.
 - **Approved motion touches (subtle; base look unchanged when idle):**
   - Water backgrounds (`water.css`): slow 26s alternating drift of soft light pools over
     the deep-water gradient using only `transform` and `opacity`; static ripple lines and
@@ -324,12 +332,12 @@ self-hosted from `public/fonts/`.
     with staggered masked rises on entry and re-split after fonts load/resize. Desktop
     stickiness (≥900px) is unchanged for sections outside the closing panel.
   - Work previews (`Projects.astro`, `projects.css`): linked rows show larger type and
-    glide a decorative preview panel in on hover/focus-within while shifting the row and
-    drawing a top accent line; phones/reduced motion show the panel statically.
+    reveal a decorative preview panel on hover/focus-within (visibility, full-strength text)
+    while drawing a top accent line; phones/reduced motion show the panel statically.
   - Journey timeline (`reveal.ts`, `journey.css`): scroll progress scales the accent fill
     vertically and lights dates/entries in the reading band.
-  - Closing buttons (`contact.css`): soft press scale on `:active` and a -2px hover lift
-    under `@media (hover: hover)`.
+  - Closing buttons (`contact.css`): solid dark/accent cards with border-colour hover and
+    focus states; no transform, opacity fade, filter, or text-shadow.
   - Ripples: click/tap on the sea spawns a soft multi-ring distortion and shimmer lasting
     ~3s. With a mouse, stroking across the sea leaves a trailing wake of expanding ripple
     rings (~0.7s, fewer on ≤700px) and a small concentric shimmer under the cursor; touch
@@ -354,14 +362,21 @@ self-hosted from `public/fonts/`.
   behind the content. Time controls remain accessible and keyboard operable.
 - Prefer `transform` and `opacity` for motion. Content must remain visible without
   JavaScript, and hidden initial motion states must not hide content.
+- **Crisp text:** keep text crisp at 100%, 125% and 150% display scaling across all themes.
+  Motion reveals use 2D transforms and end at `opacity: 1` / `transform: none` so no
+  persistent 3D compositing layer remains on text; the time controls use solid
+  `var(--surface)` / `var(--accent)` layers (no `backdrop-filter` or blur anywhere);
+  `will-change: transform` is limited to the active tide animation; no `text-shadow` or
+  `-webkit-font-smoothing` overrides; theme switcher and closing cards never fade text with
+  opacity or move it with transforms; all labels/body copy use the solid tokens and declared
+  400/500 weights (no 300, no faux bold).
 - Keyboard support: skip link to `#main` is the first focusable element, `:focus-visible`
   outlines are visible (`1px solid var(--focus-ring)`, following the time-of-day accent),
   and `main` has `tabindex="-1"` as the skip target. In-page anchor links keep working with
   smooth scrolling.
 - External links (EWU AI Assistant live site and code, DualKey code, GitHub, LinkedIn, and
   the Resume `View resume` link) use `target="_blank"`, `rel="noopener noreferrer"`, and
-  accessible labels that mention the new tab. The Resume `Download` link uses the same
-  fixed `/resume/cv.pdf` path with the `download` attribute.
+  accessible labels that mention the new tab.
 - Japanese text carries `lang="ja"`.
 - Section headings follow `h1` (hero) → `h2` (sections) → `h3` (items/roles). Sections use
   `aria-labelledby`.
@@ -369,16 +384,20 @@ self-hosted from `public/fonts/`.
 Responsive notes:
 
 - Design breakpoint: at ≤700px editorial rows collapse to one column where needed, project
-  preview panels move under the row text, and closing actions stack to one column. At
+  preview panels move under the row text, and closing actions stack to one column. Contact
+  cards are three equal columns at ≥1000px (Email, LinkedIn, GitHub), the email card sits
+  on its own row at 701–999px with LinkedIn/GitHub paired below, and Resume's one card
+  follows the same width as the email card (full row at 701–999px, one equal third at
+  ≥1000px) with matching shared height rather than spanning a separate grid size. At
   ≤700px/≤480px, section padding tightens to `72px 60px` / `58px 48px` via `water.css`,
-  headings shrink, and closing-band/panel margins tighten. At ≤700px the time pill and the
-  pause-motion button centre; the pause button sits just above the pill.
+  headings shrink, and closing-band/panel margins tighten. At ≤700px the time pill is
+  centred.
 - Navigation, header, and sections keep the design's `7vw` inline padding; the header is at
   least `88vh` tall with `9vh` top padding. Desktop sections use
   `clamp(84px, 7.6vw, 116px)` top / `clamp(72px, 6.8vw, 100px)` bottom padding on the
   deep-water background (hero remains unchanged over the live scene).
 - Footer bottom row stacks cleanly on narrow screens and its bottom padding clears the
-  stacked pause button + time pill; project/contact/resume rows keep their
+  fixed time pill; project/contact/resume rows keep their
   `aria-labelledby` and external link labels, and Contact/Resume action buttons stack to one
   column at ≤700px.
 - `html` and `body` both use `overflow-x: clip` so the drifting water-light layer (which
@@ -389,7 +408,9 @@ Responsive notes:
 
 The woff2 files in `public/fonts/` are **hand-subsetted** (generated with `fontTools` /
 `pyftsubset` from the Google Fonts OFL originals). The files carry the real design weights:
-Shippori Mincho 400/500/600 and Zen Kaku Gothic New 300/400/500/700. Each subset covers
+Shippori Mincho 400/500/600 and Zen Kaku Gothic New 300/400/500/700; `fonts.css` declares
+the Shippori 400/500/600 and Zen Kaku 400/500/700 faces (the 300 file remains in
+`public/fonts/` but is not declared or loaded). Each subset covers
 printable ASCII, punctuation, the arrows present in the source fonts (`↑`, `←`, `→`, `↓`),
 the kana already present, and all Japanese glyphs needed by the current copy, including the
 decoration characters (`自己紹介経歴技術連絡先`) and the bilingual labels (`作品履歴書主な作品リモート勤務希望夜明け昼夕暮れ夜タンヴィン・アドナン・トゥラグ`).

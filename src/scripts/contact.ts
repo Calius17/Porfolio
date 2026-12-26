@@ -1,13 +1,12 @@
 /**
- * Copy-email button: writes the owner-supplied address to the clipboard and
- * announces the result through the polite live status.
+ * Copy-email icon button: writes the owner-supplied address to the clipboard,
+ * swaps to a check mark briefly, and announces the result through the polite
+ * live status. Falls back to a temporary textarea when Clipboard API is absent.
  */
 export function initContact(): void {
   const copyButton =
     document.querySelector<HTMLButtonElement>("[data-copy-email]");
   const copyStatus = document.querySelector<HTMLElement>("[data-copy-status]");
-  const copyLabel =
-    copyButton?.querySelector<HTMLElement>("[data-copy-label]") ?? null;
 
   if (!copyButton) return;
 
@@ -43,15 +42,23 @@ export function initContact(): void {
   };
 
   const email = copyButton.dataset.copyEmail ?? "";
+  const defaultLabel =
+    copyButton.getAttribute("aria-label") ?? `Copy email address ${email}`;
+  const defaultTitle = copyButton.getAttribute("title") ?? "Copy email";
   let resetTimer: ReturnType<typeof setTimeout> | undefined;
-  const setLabel = (text: string): void => {
-    if (copyLabel) copyLabel.textContent = text;
-    else copyButton.textContent = text;
-  };
 
   copyButton.addEventListener("click", async () => {
     const copied = await copyText(email);
-    setLabel(copied ? "Copied" : "Copy failed");
+
+    copyButton.dataset.copied = copied ? "true" : "false";
+    copyButton.setAttribute(
+      "aria-label",
+      copied
+        ? `Email address ${email} copied`
+        : `Could not copy email address ${email}`,
+    );
+    copyButton.title = copied ? "Copied" : "Copy failed";
+
     if (copyStatus) {
       copyStatus.textContent = copied
         ? `Copied ${email} to the clipboard.`
@@ -62,7 +69,9 @@ export function initContact(): void {
       clearTimeout(resetTimer);
     }
     resetTimer = setTimeout(() => {
-      setLabel("Copy to clipboard");
+      delete copyButton.dataset.copied;
+      copyButton.setAttribute("aria-label", defaultLabel);
+      copyButton.title = defaultTitle;
       if (copyStatus) {
         copyStatus.textContent = "";
       }

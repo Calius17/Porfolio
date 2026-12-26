@@ -1,5 +1,5 @@
 /* Closing panel actions shared by Contact and Resume: large clear buttons
-   with a soft transform-only press. */
+   with solid readable text on dark cards and accent primary cards. */
 
 .closing-panel .section > h2 {
   margin-bottom: clamp(18px, 2.4vw, 28px);
@@ -19,27 +19,26 @@
   gap: 4px;
   width: 100%;
   min-height: clamp(64px, 6vw, 78px);
-  padding: clamp(14px, 1.6vw, 20px) clamp(16px, 2vw, 24px);
+  padding: clamp(12px, 1.5vw, 18px) clamp(16px, 2vw, 24px);
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: color-mix(in srgb, var(--accent) 6%, #071120);
+  background: var(--surface);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 300;
+  font-size: var(--text-card);
+  font-weight: var(--weight-body);
   letter-spacing: normal;
   line-height: 1.4;
   text-align: left;
   text-transform: none;
   cursor: pointer;
-  transition:
-    transform 0.18s ease,
-    opacity 0.18s ease;
+  transition: border-color 0.18s ease;
 }
 
 .closing-btn__label {
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
+  font-size: var(--label-size);
+  font-weight: var(--weight-label);
+  letter-spacing: var(--label-tracking);
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -48,9 +47,114 @@
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
-  font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+  font-size: clamp(var(--text-card), 1.3vw, 1.125rem);
+  font-weight: var(--weight-body);
   line-height: 1.35;
   overflow-wrap: anywhere;
+}
+
+/* Contact: email spans its own row below the desktop breakpoint, then sits
+   beside LinkedIn and GitHub as three equal compact cards. */
+.closing-actions--contact .closing-btn--email {
+  grid-column: 1 / -1;
+}
+
+/* Email keeps its mailto link and gains an inline copy icon button. */
+.closing-btn--email {
+  cursor: default;
+}
+
+.closing-btn--email:focus-within {
+  border-color: var(--ink);
+}
+
+.closing-btn__value--email {
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  overflow-wrap: normal;
+}
+
+.closing-btn__mailto {
+  min-width: 0;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+  transition: text-decoration-color 0.18s ease;
+}
+
+.closing-btn__mailto:hover,
+.closing-btn__mailto:focus-visible {
+  color: inherit;
+  text-decoration-color: currentColor;
+}
+
+.closing-btn__mailto:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.copy-email {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin-block: -6px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+/* Keep the visual button compact while giving it a 44px touch target, and
+   keep its outer height below the text line so email and Resume cards match. */
+.copy-email::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+.copy-email:hover,
+.copy-email:focus-visible,
+.copy-email[data-copied="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--accent);
+}
+
+.copy-email:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.copy-email__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.copy-email__icon--check {
+  display: none;
+}
+
+.copy-email[data-copied="true"] .copy-email__icon--copy {
+  display: none;
+}
+
+.copy-email[data-copied="true"] .copy-email__icon--check {
+  display: inline-flex;
 }
 
 .closing-btn--primary {
@@ -61,17 +165,16 @@
 
 .closing-btn--primary .closing-btn__label {
   color: var(--ink);
-  opacity: 0.72;
 }
 
-@media (hover: hover) {
-  .closing-btn:hover {
-    transform: translate3d(0, -2px, 0);
-  }
+.closing-btn:hover,
+.closing-btn:focus-visible {
+  border-color: var(--accent);
 }
 
-.closing-btn:active {
-  transform: scale(0.97);
+.closing-btn--primary:hover,
+.closing-btn--primary:focus-visible {
+  border-color: var(--ink);
 }
 
 .sr-only {
@@ -86,6 +189,16 @@
   border: 0;
 }
 
+@media (min-width: 1000px) {
+  .closing-actions--contact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .closing-actions--contact .closing-btn--email {
+    grid-column: auto;
+  }
+}
+
 @media (max-width: 700px) {
   .closing-actions {
     grid-template-columns: minmax(0, 1fr);
@@ -94,18 +207,15 @@
 
   .closing-btn {
     min-height: 56px;
-    padding: 12px 16px;
+    padding: 11px 16px;
     border-radius: 12px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .closing-btn {
+  .closing-btn,
+  .closing-btn__mailto,
+  .copy-email {
     transition: none;
-  }
-
-  .closing-btn:hover,
-  .closing-btn:active {
-    transform: none;
   }
 }

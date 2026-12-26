@@ -44,11 +44,11 @@ html[data-intro="skip"] .intro {
   position: absolute;
   right: 7vw;
   bottom: calc(22px + env(safe-area-inset-bottom, 0px));
-  font-size: 0.66rem;
-  letter-spacing: 0.24em;
+  font-size: var(--label-size);
+  font-weight: var(--weight-label);
+  letter-spacing: var(--label-tracking);
   text-transform: uppercase;
   color: var(--text);
-  opacity: 0.42;
 }
 
 html[data-intro="pending"] .hero-line {

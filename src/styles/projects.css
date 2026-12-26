@@ -1,6 +1,7 @@
-/* Selected work: larger rows with a preview panel that glides in on hover;
-   phones and no-hover pointers show the panel under the text. Coming next rows
-   are quieter dashed outlines. Only transform and opacity animate. */
+/* Selected work: larger rows with a preview panel that appears full-strength
+   on hover/focus; phones, no-hover pointers and reduced motion show the panel
+   under the text. Coming next rows are quieter dashed outlines. Text is never
+   faded with opacity or moved with transforms. */
 
 .project-list {
   display: grid;
@@ -35,13 +36,13 @@
   grid-template-columns: 54px minmax(0, 1fr);
   gap: clamp(14px, 2vw, 24px);
   align-items: start;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .project-index {
   color: var(--accent);
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
+  font-size: var(--label-size);
+  font-weight: var(--weight-label);
+  letter-spacing: var(--label-tracking);
   line-height: 1.6;
   font-variant-numeric: tabular-nums;
 }
@@ -65,13 +66,14 @@
   max-width: 54ch;
   margin-top: 12px;
   line-height: 1.75;
-  color: color-mix(in srgb, var(--text) 86%, transparent);
+  color: var(--text-soft);
 }
 
 .project-body small {
   margin-top: 10px;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
+  font-size: var(--label-size);
+  font-weight: var(--weight-label);
+  letter-spacing: var(--label-tracking);
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -82,8 +84,9 @@
   align-items: center;
   gap: 8px 20px;
   margin-top: 18px;
-  font-size: 0.74rem;
-  letter-spacing: 0.16em;
+  font-size: var(--label-size);
+  font-weight: var(--weight-label);
+  letter-spacing: var(--label-tracking);
   text-transform: uppercase;
 }
 
@@ -94,9 +97,7 @@
   padding-bottom: 2px;
   border-bottom: 1px solid transparent;
   color: var(--accent);
-  transition:
-    transform 0.18s ease,
-    opacity 0.18s ease;
+  transition: border-color 0.18s ease;
 }
 
 .project-links a:hover,
@@ -104,13 +105,8 @@
   border-color: var(--link-underline);
 }
 
-.project-links a:active {
-  transform: scale(0.96);
-}
-
 .row-arrow {
   display: inline-block;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .project-preview {
@@ -133,11 +129,7 @@
       transparent 65%
     ),
     linear-gradient(160deg, color-mix(in srgb, var(--accent) 10%, #071324), #050c17 72%);
-  opacity: 0;
-  transform: translate3d(30px, 0, 0);
-  transition:
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.4s ease;
+  visibility: hidden;
   pointer-events: none;
 }
 
@@ -160,7 +152,6 @@
   font-size: 2.4rem;
   line-height: 1;
   color: var(--accent);
-  opacity: 0.75;
 }
 
 .project-preview__name {
@@ -181,21 +172,18 @@
   padding: 4px 8px;
   border: 1px solid var(--line);
   border-radius: 99px;
-  font-size: 0.66rem;
-  letter-spacing: 0.08em;
-  color: color-mix(in srgb, var(--text) 82%, transparent);
+  font-size: var(--label-size);
+  font-weight: var(--weight-label);
+  letter-spacing: 0.02em;
+  color: var(--text-soft);
 }
 
 .project-preview__status {
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  font-size: var(--label-size);
+  font-weight: var(--weight-label);
+  letter-spacing: var(--label-tracking);
   text-transform: uppercase;
   color: var(--accent);
-}
-
-.project-row--linked:hover .project-main,
-.project-row--linked:focus-within .project-main {
-  transform: translate3d(12px, 0, 0);
 }
 
 .project-row--linked:hover::before,
@@ -205,13 +193,7 @@
 
 .project-row--linked:hover .project-preview,
 .project-row--linked:focus-within .project-preview {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-.project-row--linked:hover .row-arrow,
-.project-row--linked:focus-within .row-arrow {
-  transform: translate3d(4px, -4px, 0);
+  visibility: visible;
 }
 
 .project-row--upcoming {
@@ -220,8 +202,8 @@
   padding: clamp(20px, 2.8vw, 32px) clamp(18px, 2.4vw, 28px);
   border: 1px dashed color-mix(in srgb, var(--accent) 38%, transparent);
   border-radius: 4px;
-  background: color-mix(in srgb, var(--accent) 3%, transparent);
-  color: color-mix(in srgb, var(--text) 74%, transparent);
+  background: var(--surface);
+  color: var(--text-soft);
 }
 
 .project-row--upcoming + .project-row--upcoming {
@@ -229,12 +211,12 @@
 }
 
 .project-row--upcoming .project-index {
-  color: color-mix(in srgb, var(--accent) 70%, transparent);
+  color: var(--accent);
 }
 
 .project-row--upcoming .project-title {
   font-size: clamp(1.4rem, 2.2vw, 1.9rem);
-  color: color-mix(in srgb, var(--text) 82%, transparent);
+  color: var(--text);
 }
 
 .project-row--upcoming .project-summary {
@@ -246,22 +228,20 @@
   min-height: 132px;
   border-style: dashed;
   background: transparent;
-  opacity: 1;
-  transform: none;
+  visibility: visible;
 }
 
 .project-row--upcoming .project-preview__number {
   font-size: 1.9rem;
-  opacity: 0.55;
 }
 
 .project-row--upcoming .project-preview__name {
-  font-size: 1.05rem;
-  color: color-mix(in srgb, var(--text) 74%, transparent);
+  font-size: var(--text-card);
+  color: var(--text-soft);
 }
 
 .project-row--upcoming .project-preview__status {
-  color: color-mix(in srgb, var(--accent) 78%, transparent);
+  color: var(--accent);
 }
 
 @media (hover: none), (max-width: 700px) {
@@ -273,8 +253,7 @@
 
   .project-preview {
     min-height: 142px;
-    opacity: 1;
-    transform: none;
+    visibility: visible;
   }
 
   .project-row--linked:hover .project-main,
@@ -330,10 +309,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .project-row--linked::before,
-  .project-main,
-  .project-preview,
-  .row-arrow,
-  .project-links a {
+  .project-preview {
     transition: none;
   }
 
@@ -341,15 +317,7 @@
     transform: scaleX(1);
   }
 
-  .project-row--linked:hover .project-main,
-  .project-row--linked:focus-within .project-main,
-  .project-row--linked:hover .row-arrow,
-  .project-row--linked:focus-within .row-arrow {
-    transform: none;
-  }
-
   .project-preview {
-    opacity: 1;
-    transform: none;
+    visibility: visible;
   }
 }

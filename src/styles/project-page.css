@@ -16,9 +16,8 @@
 .project-lede {
   max-width: 56ch;
   margin-top: 22px;
-  font-size: 1.05rem;
+  font-size: var(--text-card);
   line-height: 1.85;
-  text-shadow: 0 1px 24px #0009;
 }
 
 .project-meta {
@@ -27,8 +26,9 @@
   align-items: center;
   gap: 8px 18px;
   margin-top: 26px;
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
+  font-size: var(--label-size);
+  font-weight: var(--weight-label);
+  letter-spacing: var(--label-tracking);
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -49,8 +49,9 @@
   flex-wrap: wrap;
   gap: 12px 24px;
   margin-top: 26px;
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
+  font-size: var(--label-size);
+  font-weight: var(--weight-label);
+  letter-spacing: var(--label-tracking);
   text-transform: uppercase;
 }
 
@@ -66,8 +67,9 @@
 
 .project-back {
   margin-top: 36px;
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
+  font-size: var(--label-size);
+  font-weight: var(--weight-label);
+  letter-spacing: var(--label-tracking);
   text-transform: uppercase;
 }
 
