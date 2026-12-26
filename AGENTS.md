@@ -100,7 +100,8 @@ src/
   data/site.ts            factual content, contact links, typed projects, milestones, skills
   layouts/BaseLayout.astro  head, meta, font preloads, skip link
   components/
-    Backdrop.astro        fixed single-canvas scene, CSS gradient fallback, time controls
+    Backdrop.astro        fixed single-canvas scene, CSS gradient fallback, time controls,
+                          pause-motion button
     Intro.astro           once-per-session opening overlay (home only)
     Tide.astro            wave layer for home ↔ project transitions
     WaveLine.astro        shared thin wave-line SVG used as section dividers
@@ -119,6 +120,7 @@ src/
     scene.ts              WebGL shader, time-of-day cycle, pause/resume, reduced motion,
                           ripples, birds, scroll camera
     contact.ts            copy-email button, clipboard fallback, polite live status
+    menu.ts               phone navigation disclosure menu (44px targets, Escape/outside close)
     reveal.ts             staggered [data-reveal] observer + Journey timeline fill/date lighting
     headings.ts           line-by-line heading reveal + desktop sticky heading state
     tide.ts               home ↔ project tide transition
@@ -197,7 +199,8 @@ tightened vertical rhythm.
   copy-email button, clipboard fallback, and polite `role="status"` live region; Resume
   keeps `/resume/cv.pdf` links, new-tab View resume, and `download` on Download.
 - **Footer:** closes on the same water gradient with a wave line, copyright, location
-  meta, and back-to-top; padding clears the fixed time pill at the bottom of the page.
+  meta, and back-to-top; padding clears the fixed pause-motion button and time pill stacked
+  at the bottom of the page.
 
 Bilingual swap labels (owner-supplied pairs in `src/data/site.ts`, rendered through
 `SwapLabel.astro`) apply only to the nav links (Work, About, Contact, Resume), section
@@ -250,12 +253,31 @@ self-hosted from `public/fonts/`.
   desktop / 3 phone), and a subtle scroll camera plus water dimming. Do not alter the base
   shader or constants, and do not reintroduce night lanterns.
 - **Time controls:** Dawn (`data-h="6"`), Day (`12`), Dusk (`18.3`), Night (`22`), and Auto
-  (`#auto`) buttons match the design. `Auto` is pressed initially unless reduced motion is
-  active. Dawn, Day, Dusk, and Night fade between English and Japanese on hover/focus.
+  (`#auto`) buttons match the design. A visitor's explicit choice is remembered across pages
+  and reloads in `localStorage("taturag-time")` (`"6"`, `"12"`, `"18.3"`, `"22"`, or
+  `"auto"`); saving/reading storage is guarded for private contexts. When no manual time is
+  saved, Auto starts from the visitor's local clock hour (still frame at local time under
+  reduced motion). `Auto` is pressed initially unless reduced motion is active, and that
+  choice is only saved/followed when motion is allowed. Dawn, Day, Dusk, and Night fade
+  between English and Japanese on hover/focus.
+- **Pause motion:** `Backdrop.astro` renders a fixed 44px `.motion-toggle` button directly
+  above the time pill (centred with it at ≤700px, `data-motion-toggle`,
+  `aria-pressed`, `aria-label="Pause motion"`, pause/play icon, title changes to
+  `Resume motion`). Pressing it adds `html.motion-paused`, stops the scene rAF loop on a
+  frozen frame (shader clock `shaderMs` is preserved), pauses the water-light CSS animation
+  and hero role rotation, and toggles to resume; choosing a time while paused redraws one
+  frame at that time. It is wired even when WebGL falls back. Under reduced motion the button
+  is disabled with `aria-pressed="true"`.
 - **Navigation and hero:** `T · A · T`, Work, About, Contact, Resume, and GitHub
-  (`https://github.com/Calius17`) match the design's spacing on wide screens, tightening
-  tracking and gaps at ≤600px, ≤480px, and ≤360px so the nav fits at 360px and 320px
-  without overflow. The eyebrow reads `Dhaka · Open to remote work`. The name is `Tanvin Adnan
+  (`https://github.com/Calius17`) match the design's spacing on wide screens. At ≤700px,
+  when JavaScript is available (`html.js` set by a head script before paint), the inline
+  links collapse into a small menu: a 44×44 icon button at the nav's right edge (kept inside
+  the existing nav height so the hero does not move) opens an absolute panel of five
+  44px-high links. `aria-expanded`/`aria-controls`/labels update, Escape closes and returns
+  focus, outside pointerdown and link clicks close, and resizing above 700px closes.
+  Without JavaScript the compact inline links remain (tracking/gap rules at ≤600px, ≤480px,
+  and ≤360px keep them fitting at 320px). Project pages use the same menu. The eyebrow reads
+  `Dhaka · Open to remote work`. The name is `Tanvin Adnan
   Turag`, and the role rotates through `Full Stack Engineer`, `AI Engineer`, and
   `Backend Engineer`. All three roles are present once for screen readers; with reduced
   motion they are shown together in one line of text and the visual rotation is off.
@@ -280,11 +302,13 @@ self-hosted from `public/fonts/`.
   becomes visible again. Handle `visibilitychange`, intersection, and scroll coverage.
   `scene.ts` `coverNodes` includes `.section`, `.closing-band`, `.closing-panel`, and
   `.site-footer`, and time-button clicks still apply the theme while the scene is covered.
+  The pause-motion button also stops drawing without resetting the scene time.
 - **WebGL fallback:** if WebGL is unavailable or shader setup fails, show a CSS gradient
   behind the content. The page must remain usable and readable with no WebGL and no
   JavaScript.
 - **Reduced motion:** honor `prefers-reduced-motion: reduce`. Draw a single still frame,
-  keep Auto off, and redraw that still frame when any time button is pressed. Ripples,
+  keep Auto off (manually chosen time is still honored), disable the pause-motion button in
+  a pressed state, and redraw that still frame when any time button is pressed. Ripples,
   birds, scroll camera/dimming, the opening overlay, water light drift, section/heading/
   chip/timeline reveals, timeline fill animation, preview glide, the tide transition, and
   button press/lift motion are all off, static, or immediately visible under reduced
@@ -347,14 +371,18 @@ Responsive notes:
 - Design breakpoint: at ≤700px editorial rows collapse to one column where needed, project
   preview panels move under the row text, and closing actions stack to one column. At
   ≤700px/≤480px, section padding tightens to `72px 60px` / `58px 48px` via `water.css`,
-  headings shrink, and closing-band/panel margins tighten. The time pill centres at ≤700px.
+  headings shrink, and closing-band/panel margins tighten. At ≤700px the time pill and the
+  pause-motion button centre; the pause button sits just above the pill.
 - Navigation, header, and sections keep the design's `7vw` inline padding; the header is at
   least `88vh` tall with `9vh` top padding. Desktop sections use
   `clamp(84px, 7.6vw, 116px)` top / `clamp(72px, 6.8vw, 100px)` bottom padding on the
   deep-water background (hero remains unchanged over the live scene).
-- Footer bottom row stacks cleanly on narrow screens; project/contact/resume rows keep
-  their `aria-labelledby` and external link labels, and Contact/Resume action buttons
-  stack to one column at ≤700px.
+- Footer bottom row stacks cleanly on narrow screens and its bottom padding clears the
+  stacked pause button + time pill; project/contact/resume rows keep their
+  `aria-labelledby` and external link labels, and Contact/Resume action buttons stack to one
+  column at ≤700px.
+- `html` and `body` both use `overflow-x: clip` so the drifting water-light layer (which
+  translates up to 2% sideways) never creates horizontal document overflow.
 - Test at 320px and wider for horizontal overflow before finishing.
 
 ## Font subsets — caveat

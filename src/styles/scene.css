@@ -63,6 +63,81 @@
   padding: 4px;
 }
 
+.motion-toggle {
+  position: fixed;
+  right: 5vw;
+  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: #060b1599;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: var(--accent);
+  transition: color 0.28s ease, background-color 0.28s ease;
+}
+
+.motion-toggle[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.motion-toggle:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.motion-toggle__icon {
+  position: relative;
+  display: block;
+  width: 12px;
+  height: 14px;
+}
+
+.motion-toggle__icon::before,
+.motion-toggle__icon::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  width: 3px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.motion-toggle__icon::before {
+  left: 1px;
+}
+
+.motion-toggle__icon::after {
+  right: 1px;
+}
+
+.motion-toggle[aria-pressed="true"] .motion-toggle__icon::before {
+  top: 0;
+  bottom: 0;
+  left: 2px;
+  width: 0;
+  height: 0;
+  border-radius: 0;
+  border-style: solid;
+  border-width: 7px 0 7px 11px;
+  border-color: transparent transparent transparent currentColor;
+  background: none;
+}
+
+.motion-toggle[aria-pressed="true"] .motion-toggle__icon::after {
+  display: none;
+}
+
 @media (max-width: 700px) {
   .time {
     right: 50%;
@@ -73,13 +148,25 @@
   .time button {
     padding: 7px 10px;
   }
+
+  .motion-toggle {
+    right: 50%;
+    translate: 50%;
+  }
 }
 
 @media (max-width: 700px), (hover: none) and (pointer: coarse) and (max-height: 500px) {
   /* Blurring a fixed WebGL canvas while the Safari toolbar moves is expensive. */
-  .time {
+  .time,
+  .motion-toggle {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-toggle {
+    transition: none;
   }
 }
 

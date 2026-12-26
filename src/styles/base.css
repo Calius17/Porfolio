@@ -29,6 +29,7 @@ html {
   background: var(--ink);
   color-scheme: dark;
   scroll-behavior: smooth;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 

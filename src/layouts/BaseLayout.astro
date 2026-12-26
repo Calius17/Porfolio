@@ -26,6 +26,9 @@ const canonical = new URL(Astro.url.pathname, site);
     {portrait && <link rel="preload" as="image" href="/portrait.jpg" fetchpriority="high" />}
     <meta name="theme-color" content="#060b15" />
     <meta name="color-scheme" content="dark" />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Taturag" />
     <meta property="og:title" content={title} />
@@ -77,11 +80,13 @@ const canonical = new URL(Astro.url.pathname, site);
     <script>
       import { initContact } from "../scripts/contact";
       import { initHeadings } from "../scripts/headings";
+      import { initMenu } from "../scripts/menu";
       import { initJourney, initReveal } from "../scripts/reveal";
       import { initTide } from "../scripts/tide";
 
       initContact();
       initHeadings();
+      initMenu();
       initReveal();
       initJourney();
       initTide();

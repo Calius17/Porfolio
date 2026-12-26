@@ -14,13 +14,18 @@ Built with Astro and deployed to GitHub Pages at [taturag.me](https://taturag.me
   keyframes, sun and moon paths, mountain haze, rippling sea reflections, shooting stars,
   and a torii gate in calm water.
 - Time-of-day pill (Dawn, Day, Dusk, Night, Auto) fixed at the lower right and centred on
-  small screens. The selected button uses the current accent fill with dark text; accent
-  colours change smoothly with the scene keyframes.
+  small screens, with a small pause-motion button above it. The selected button uses the
+  current accent fill with dark text; accent colours change smoothly with the scene
+  keyframes. A chosen time is remembered in `localStorage`; with no saved choice, Auto
+  starts from the visitor's local clock time.
+- Phone navigation (≤700px) collapses into a small menu with 44px targets; desktop keeps
+  the inline link row, and no-JS keeps compact inline links.
 - Bilingual hover/focus labels: navigation, section headings, the hero name and
   availability, and the Dawn/Day/Dusk/Night buttons fade between English and Japanese
   without layout shift; touch links work on the first tap.
-- Scene pauses when the tab is hidden or the canvas is fully covered, then resumes.
-  Reduced motion draws a still frame that still updates when a time button is pressed.
+- Scene pauses when the tab is hidden, the canvas is covered, or the pause-motion button is
+  pressed, then resumes. Reduced motion draws a still frame that still updates when a time
+  button is pressed and disables the pause button.
 - CSS gradient fallback when WebGL is unavailable or JavaScript is off.
 - Strict TypeScript, plain CSS (no UI kit or CSS framework), self-hosted subset fonts.
 - Contact rows for email, LinkedIn, and GitHub, plus a copy-email button.
@@ -83,7 +88,8 @@ for `taturag.me` pointing to GitHub Pages.
 ```
 src/data/site.ts          facts, projects, milestones, skills, contact, resume path, label pairs
 src/components/           Backdrop + Hero, SwapLabel, Projects, About, Journey, Skills, Contact, Resume, Footer
-src/scripts/scene.ts      WebGL sea-shrine shader, time controls, pause/resume
+src/scripts/scene.ts      WebGL sea-shrine shader, time controls, persistence, pause/resume
+src/scripts/menu.ts       Phone navigation menu
 src/layouts/              HTML shell, meta, font preloads, skip link
 src/pages/index.astro     page composition
 src/styles/               plain CSS, design tokens, scene, sections, responsive rules

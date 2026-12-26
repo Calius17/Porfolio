@@ -92,6 +92,12 @@
   }
 }
 
+html.motion-paused .section::before,
+html.motion-paused .closing-band::before,
+html.motion-paused .closing-panel::before {
+  animation-play-state: paused;
+}
+
 .wave-line {
   position: absolute;
   top: 0;

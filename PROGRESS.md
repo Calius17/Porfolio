@@ -10,6 +10,29 @@ GSAP/Lenis dependencies were removed. The area below the hero was then redesigne
 same sea/sky language (hero, scene, and time controls unchanged); see the latest entries
 at the end of Current state and the start of Verified.
 
+- **Phone navigation, remembered time, local Auto, pause motion (2026-12-26)**:
+  - **Phone menu (`Hero.astro`, `ProjectTop.astro`, `src/scripts/menu.ts`, `hero.css`,
+    `BaseLayout.astro`)**: a head script adds `html.js` before paint. At ≤700px with JS,
+    the inline nav links collapse into a 44×44 icon toggle positioned inside the existing
+    nav height (so the hero does not move), opening an absolute panel of five 44px-high
+    links with `aria-expanded`/`aria-controls`/accessible labels. Escape closes and returns
+    focus, outside pointerdown and link clicks close, resizing above 700px closes. No-JS
+    keeps the compact inline links. Desktop nav is unchanged; project pages share the menu.
+  - **Remembered time of day (`scene.ts`)**: manual time choices persist in
+    `localStorage("taturag-time")` (`"6"`, `"12"`, `"18.3"`, `"22"`, or `"auto"`), guarded
+    in try/catch, restored on home and project pages and honored under reduced motion.
+    With no manual choice, Auto begins at the visitor's local clock hour instead of the
+    fixed 18.2 default. Clicking Auto saves `"auto"` only when motion is allowed.
+  - **Pause motion (`Backdrop.astro`, `scene.ts`, `scene.css`, `water.css`, `Hero.astro`,
+    `footer.css`)**: a fixed 44px `.motion-toggle` button sits above the time pill
+    (centred above it at ≤700px; footer bottom padding is `136px` to clear both). Pause
+    stops the scene rAF loop on a frozen frame (preserving the
+    shader clock), pauses the water-light CSS animation and hero role rotation, and
+    resumes from the frozen state; choosing a time while paused draws one frame at that
+    time. Button exposes `aria-pressed`, title `Resume motion`, and is disabled/pressed
+    under reduced motion. `html` now also has `overflow-x: clip` because the animated
+    water-light layer's 2% translate could push `scrollWidth` past the viewport at some
+    animation phases.
 - **Design source of truth**: `design/taturag-sea-shrine.html` (`AGENTS.md` references the
   approved design and requires matching it exactly).
 - **Scene (`src/components/Backdrop.astro`, `src/scripts/scene.ts`, `src/styles/scene.css`)**:
@@ -223,6 +246,41 @@ at the end of Current state and the start of Verified.
 
 ## Verified
 
+- Phone nav / time memory / local Auto / pause motion verification (headless Chromium with
+  SwiftShader against production preview `http://127.0.0.1:4321`, 2026-12-26):
+  `npm run check` passed (0 errors, 0 warnings, 0 hints) and `npm run build` succeeded
+  (3 static pages). Automated matrix at 390×844 and 1440×900 passed 96/96 checks with
+  0 console/page errors, 0 layout-shift entries (CLS 0) through load, menu, time, and pause
+  interactions, and 0 horizontal overflow at all four times:
+  - **Phone menu at 390**: closed shows only the 44×44 toggle and hides the links; open
+    panel has five 44px-high links, does not move hero (top unchanged), avoids bottom
+    controls/no overlap; Escape closes and restores focus, outside click and link click
+    close (`#about` scrolls correctly); no-JS at 390 still shows the five inline links and
+    hides the toggle. Desktop 1440 keeps the inline row (toggle hidden, link height 20px).
+    Project page menu works with `/#` links and 44px targets.
+  - **All four times at 390 and 1440**: Dawn `#f4b8b4`, Day `#a8e1ee`, Dusk `#ff9b73`,
+    Night `#a9c4ff` settled to exact accent/`--line`/`--accent-soft`, selected button
+    fill accent with dark ink text, Auto unselected, stored choice (`"6"`, `"12"`,
+    `"18.3"`, `"22"`); no overlap between time pill, pause button, nav and menu toggle, no
+    scrollWidth overflow, no shell geometry change, CLS 0. Remembered Dusk after reload;
+    Auto saved as `"auto"`; Day chosen on a project page persisted to home; saved Dawn
+    honored under reduced motion on a project page. Mocked local clock 12:00 and 22:00 with
+    no saved choice started Auto at local time (`#a8e1ee` / `#a9c4ff`, Auto pressed).
+  - **Pause motion**: 44×44 button with no overlap; pressed state/title/class update,
+    water-light `animationPlayState: paused`; draw counter and screenshots showed 0 scene
+    draws over 4.4s while paused, role text and accent frozen; choosing Night while paused
+    applied `#a9c4ff` immediately; resume returned water animation to running and scene
+    drawing; under reduced motion button is disabled, `aria-pressed="true"`, Auto off, no
+    water animation.
+  - **Links, CV, email**: all internal hashes resolve; external links (GitHub, LinkedIn,
+    EWU Live/Code, DualKey Code) have `target="_blank"` and
+    `rel="noopener noreferrer"`; project links navigate to the right detail page; mailto
+    `turag17@gmail.com` present; `/resume/cv.pdf` returns 200 `application/pdf` `%PDF-`
+    (13,541 bytes), View resume opens a new tab, Download emits `cv.pdf`; copy-email wrote
+    `turag17@gmail.com` to clipboard, showed Copied/status, and reset after ~2s; footer
+    bottom row clears controls at page bottom. Extra sweep at 320, 360, 390, 480, 600,
+    700, 701, and 1440 on home and both project pages passed all overflow/menu/target
+    checks with no errors.
 - Below-hero sea/sky redesign verification (headless Chromium against the local dev server
   on `127.0.0.1:4321`, 2026-12-26; launched with `--use-angle=swiftshader
   --enable-unsafe-swiftshader`): `npm run check` passed (0 errors, 0 warnings, 0 hints)
@@ -433,13 +491,13 @@ at the end of Current state and the start of Verified.
     drafts for EWU and DualKey before treating them as final personal narrative.
 - **NeedsAI and Kanji Sky detail pages:** not built yet; they have no links or page until
   the owner supplies details. Do not describe them as finished or list skills from them.
-- **Live deployment not yet updated.** The new sea-shrine design and the below-hero
-  redesign are still uncommitted/unpushed locally; the previously deployed site has not
-  been updated.
+- **Live deployment status** is recorded below after the push/deploy check for this change;
+  the previously deployed site had not included the recent local commits until then.
 - **Real-device / cross-browser QA still pending.** All recent checks ran in headless
   Chromium (with SwiftShader WebGL); real iPhone/Safari, Firefox, and live GitHub Pages
   behavior (fonts, WebGL performance, clipboard, smooth anchor scrolling, bfcache/tide
-  transitions) still need a final pass on physical devices and the deployed URL.
+  transitions, phone menu touch feel, localStorage persistence in private browsing) still
+  need a final pass on physical devices and the deployed URL.
 - **Skills list:** the owner was asked which technologies belong in Skills; Payments was
   removed and Study and Operations were dropped pending the answer. Current groups are
   Backend and Web only. Any additions still need the owner to name the exact technologies.

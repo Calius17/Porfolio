@@ -12,6 +12,107 @@ nav a:hover {
   color: var(--accent);
 }
 
+.nav-toggle {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  /* Phones get a compact menu; the brand stays in place at its original height
+     so the hero layout below is unchanged. */
+  html.js .nav-toggle {
+    position: absolute;
+    top: 50%;
+    right: 7vw;
+    translate: 0 -50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: #060b1599;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .nav-toggle__bars {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 18px;
+  }
+
+  .nav-toggle__bars span {
+    display: block;
+    height: 1.5px;
+    border-radius: 1px;
+    background: currentColor;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  nav.nav--open .nav-toggle__bars span:nth-child(1) {
+    transform: translateY(5.5px) rotate(45deg);
+  }
+
+  nav.nav--open .nav-toggle__bars span:nth-child(2) {
+    opacity: 0;
+  }
+
+  nav.nav--open .nav-toggle__bars span:nth-child(3) {
+    transform: translateY(-5.5px) rotate(-45deg);
+  }
+
+  html.js nav > .nav-links {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 7vw;
+    z-index: 30;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    width: min(240px, calc(100vw - 14vw));
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #060b15f2;
+    box-shadow: 0 18px 40px #0006;
+  }
+
+  html.js nav.nav--open > .nav-links {
+    display: flex;
+  }
+
+  html.js nav > .nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    line-height: 1.3;
+  }
+
+  html.js nav > .nav-links a:hover,
+  html.js nav > .nav-links a:focus-visible {
+    color: var(--accent);
+    background: #ffffff08;
+  }
+
+  .nav-mark {
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+
+  html.motion-paused .nav-toggle__bars span {
+    transition: none;
+  }
+}
+
 @media (max-width: 600px) {
   nav {
     gap: 0.9rem;

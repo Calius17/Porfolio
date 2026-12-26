@@ -223,9 +223,35 @@ export function initScene(): void {
   let wakeSlots = phone ? 0 : 16;
   let birdSlots = phone ? 3 : 5;
 
-  let T = 18.2;
-  let goal: number | null = null;
-  let auto = !still;
+  // Remember an explicit time-of-day choice; otherwise Auto begins at the
+  // visitor's local clock time.
+  const TIME_KEY = "taturag-time";
+  const TIME_HOURS = [6, 12, 18.3, 22] as const;
+  const localHour = (): number => {
+    const now = new Date();
+    return (
+      (now.getHours() +
+        now.getMinutes() / 60 +
+        now.getSeconds() / 3600 +
+        now.getMilliseconds() / 3600000) %
+      24
+    );
+  };
+  let savedTime: string | null = null;
+  try {
+    savedTime = localStorage.getItem(TIME_KEY);
+  } catch {
+    // Storage can be unavailable; fall back to local time and Auto.
+  }
+  const savedManual =
+    savedTime !== null && TIME_HOURS.some((h) => String(h) === savedTime)
+      ? Number(savedTime)
+      : null;
+  let paused = false;
+  let sync: () => void = () => {};
+  let T = savedManual ?? localHour();
+  let goal: number | null = savedManual;
+  let auto = !still && savedManual === null;
   const U: Partial<Record<UniformName, WebGLUniformLocation | null>> = {};
 
   // Keep the page's accent palette in step with the scene clock. Only touch
@@ -256,6 +282,27 @@ export function initScene(): void {
     themeRoot.style.setProperty("--accent-soft", `${hex}99`);
   };
   applyTheme(T, true);
+
+  const motionBtn =
+    document.querySelector<HTMLButtonElement>("[data-motion-toggle]");
+  const setPaused = (next: boolean): void => {
+    paused = next;
+    themeRoot.classList.toggle("motion-paused", paused);
+    if (motionBtn) {
+      motionBtn.setAttribute("aria-pressed", String(paused));
+      motionBtn.title = paused ? "Resume motion" : "Pause motion";
+    }
+    if (!still) sync();
+  };
+  if (motionBtn) {
+    if (still) {
+      motionBtn.disabled = true;
+      motionBtn.setAttribute("aria-pressed", "true");
+      motionBtn.title = "Motion reduced by system setting";
+    } else {
+      motionBtn.addEventListener("click", () => setPaused(!paused));
+    }
+  }
 
   let draw: (ms?: number) => void = () => {};
   let ready = false;
@@ -301,6 +348,7 @@ export function initScene(): void {
   let camTarget = 0;
   let darkTarget = 0;
   let lastMs: number | null = null;
+  let shaderMs = 0;
   const smoothstep = (a: number, b: number, x: number): number => {
     const v = Math.min(1, Math.max(0, (x - a) / (b - a)));
     return v * v * (3 - 2 * v);
@@ -402,6 +450,7 @@ export function initScene(): void {
     if (ready) {
       draw = (ms?: number): void => {
         drawnFrames++;
+        if (ms !== undefined) shaderMs = ms;
         if (auto) {
           T = (T + (calm ? 0.0007 : 0.0025)) % 24;
           applyTheme(T);
@@ -431,7 +480,7 @@ export function initScene(): void {
         const dt =
           lastMs === null ? 0 : Math.min(0.05, Math.max(0, (now - lastMs) / 1000));
         lastMs = now;
-        if (!still) {
+        if (!still && !paused) {
           const ease = 1 - Math.exp(-dt * 5.5);
           cam += (camTarget - cam) * ease;
           dark += (darkTarget - dark) * ease;
@@ -453,7 +502,7 @@ export function initScene(): void {
         gl.uniform2fv(U.sun ?? null, sp > 0 && sp < 1 ? pos(sp) : [9, 9]);
         gl.uniform2fv(U.moon ?? null, mp < 1 ? pos(mp) : [9, 9]);
         gl.uniform2f(U.R ?? null, bufW, bufH);
-        gl.uniform1f(U.t ?? null, (ms || 0) / 1000);
+        gl.uniform1f(U.t ?? null, shaderMs / 1000);
         gl.uniform1f(
           U.n ?? null,
           T < 5
@@ -533,22 +582,43 @@ export function initScene(): void {
     return true;
   };
 
-  const btns = [...document.querySelectorAll<HTMLButtonElement>("button")];
+  const saveTime = (value: string | null): void => {
+    try {
+      if (value === null) localStorage.removeItem(TIME_KEY);
+      else localStorage.setItem(TIME_KEY, value);
+    } catch {
+      // Storage can be unavailable; the choice still applies for this page.
+    }
+  };
+  const btns = [
+    ...document.querySelectorAll<HTMLButtonElement>(".time button"),
+  ];
   const A = document.querySelector<HTMLButtonElement>("#auto");
-  A?.setAttribute("aria-pressed", String(auto));
-  for (const b of btns) {
-    if (b !== A) b.setAttribute("aria-pressed", "false");
-  }
+  btns.forEach((b) => {
+    if (b === A) b.setAttribute("aria-pressed", String(auto));
+    else {
+      const manual =
+        !auto &&
+        savedManual !== null &&
+        Number(b.dataset.h) === savedManual;
+      b.setAttribute("aria-pressed", String(manual));
+    }
+  });
   btns.forEach((b) => {
     b.onclick = () => {
       if (b === A) {
-        auto = !auto && !still;
+        if (!still) {
+          auto = !auto;
+          saveTime(auto ? "auto" : null);
+        }
       } else {
         auto = false;
         goal = Number(b.dataset.h);
+        saveTime(b.dataset.h ?? null);
         if (still || !ready || !active) {
           T = goal;
           if (ready && still) draw(0);
+          else if (ready && paused) draw();
           else applyTheme(T, true);
         }
       }
@@ -575,9 +645,9 @@ export function initScene(): void {
   };
 
   const shouldRun = (): boolean =>
-    !still && !document.hidden && intersecting && !covered;
+    !still && !paused && !document.hidden && intersecting && !covered;
 
-  const sync = (): void => {
+  sync = (): void => {
     if (still) return;
     const next = shouldRun();
     if (next === active) return;
@@ -592,6 +662,7 @@ export function initScene(): void {
         cancelAnimationFrame(raf);
         raf = 0;
       }
+      lastMs = null;
       // Do not keep a stale hover ring when drawing resumes later.
       hoverAmt = 0;
       hoverTarget = 0;

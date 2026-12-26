@@ -11,7 +11,18 @@ const allRoles = site.roles.join(" · ");
 
 <nav aria-label="Primary">
   <span>T · A · T</span>
-  <div>
+  <button
+    class="nav-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="nav-links"
+    aria-label="Open navigation menu"
+  >
+    <span class="nav-toggle__bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+  </button>
+  <div class="nav-links" id="nav-links">
     <a href="#work"><SwapLabel {...labels.work} /></a>
     <a href="#about"><SwapLabel {...labels.about} /></a>
     <a href="#contact"><SwapLabel {...labels.contact} /></a>
@@ -51,9 +62,16 @@ const allRoles = site.roles.join(" · ");
 
   if (el && current && !still) {
     let r = 0;
+    const paused = (): boolean =>
+      document.documentElement.classList.contains("motion-paused");
     setInterval(() => {
+      if (paused()) return;
       el.className = "off";
       setTimeout(() => {
+        if (paused()) {
+          el.className = "";
+          return;
+        }
         r = (r + 1) % roles.length;
         current.textContent = roles[r] ?? roles[0] ?? "";
         el.className = "";

@@ -16,7 +16,18 @@ const links = project.links ?? [];
   <a class="nav-mark" href="/" aria-label={`${site.shortName} home — T · A · T`}>
     T · A · T
   </a>
-  <div>
+  <button
+    class="nav-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="nav-links"
+    aria-label="Open navigation menu"
+  >
+    <span class="nav-toggle__bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+  </button>
+  <div class="nav-links" id="nav-links">
     <a href="/#work"><SwapLabel {...labels.work} /></a>
     <a href="/#about"><SwapLabel {...labels.about} /></a>
     <a href="/#contact"><SwapLabel {...labels.contact} /></a>
