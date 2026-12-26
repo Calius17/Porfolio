@@ -4,8 +4,11 @@
   color-scheme: dark;
   --ink: #060b15;
   --text: #f4efe6;
-  --line: #f4efe633;
-  --accent: #e9a178;
+  --accent: #ff9b73;
+  --accent-soft: #ff9b7399;
+  --line: #ff9b7333;
+  --focus-ring: var(--accent);
+  --link-underline: var(--accent);
   --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho",
     "Times New Roman", serif;
   --font-body: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic",
@@ -69,7 +72,7 @@ canvas {
 a:focus-visible,
 button:focus-visible,
 :focus-visible {
-  outline: 1px solid var(--accent);
+  outline: 1px solid var(--focus-ring);
   outline-offset: 4px;
 }
 
@@ -149,7 +152,7 @@ h1 {
 
 #role {
   font: 400 1.25rem "Shippori Mincho", serif;
-  color: #ffd9c2;
+  color: var(--accent);
   transition: opacity 0.8s, translate 0.8s;
 }
 
@@ -305,12 +308,12 @@ button {
   background: none;
   border: 0;
   border-radius: 99px;
-  color: var(--text);
+  color: var(--accent);
   padding: 7px 13px;
   cursor: pointer;
 }
 
 button[aria-pressed="true"] {
-  background: var(--text);
+  background: var(--accent);
   color: var(--ink);
 }

@@ -7,13 +7,15 @@ Built with Astro and deployed to GitHub Pages at [taturag.me](https://taturag.me
 
 - One-page flow: **Hero → Selected work → About → Journey → Skills → Contact → Resume → Footer**.
 - Approved sea-shrine design from `design/taturag-sea-shrine.html`: ink `#060b15`
-  background, warm `#f4efe6` text, `#e9a178` accent, hairline rules, Shippori Mincho
-  headings, and editorial project rows.
+  background, warm `#f4efe6` body text, editorial rows, Shippori Mincho headings, and a
+  time-of-day accent palette (Night `#a9c4ff`, Dawn `#f4b8b4`, Day `#a8e1ee`, Dusk
+  `#ff9b73`) applied to labels, buttons, borders, focus rings and link underlines.
 - One fixed `<canvas>` renders the approved WebGL shader scene: day/night cycle with colour
   keyframes, sun and moon paths, mountain haze, rippling sea reflections, shooting stars,
   and a torii gate in calm water.
 - Time-of-day pill (Dawn, Day, Dusk, Night, Auto) fixed at the lower right and centred on
-  small screens.
+  small screens. The selected button uses the current accent fill with dark text; accent
+  colours change smoothly with the scene keyframes.
 - Bilingual hover/focus labels: navigation, section headings, the hero name and
   availability, and the Dawn/Day/Dusk/Night buttons fade between English and Japanese
   without layout shift; touch links work on the first tap.

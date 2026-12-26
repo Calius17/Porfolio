@@ -32,7 +32,7 @@
   background: linear-gradient(
     90deg,
     var(--accent),
-    #e9a17899 58%,
+    var(--accent-soft) 58%,
     transparent
   );
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
@@ -90,7 +90,7 @@
 }
 
 .project-links a:hover {
-  border-color: currentColor;
+  border-color: var(--link-underline);
 }
 
 @media (max-width: 700px) {

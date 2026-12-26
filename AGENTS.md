@@ -80,6 +80,10 @@ colour, spacing, the time controls, and the WebGL scene.
   motion, so the approved base look is unchanged. Do not rewrite, simplify, or restyle the
   base fragment shader, colour keyframes, sun and moon paths, shooting stars, or torii
   values. Night lanterns were tried and removed at the owner's request.
+- The scene clock also drives the page accent palette (`ACCENT_K` and `applyTheme` in
+  `scene.ts`): Night `#a9c4ff`, Dawn `#f4b8b4`, Day `#a8e1ee`, Dusk `#ff9b73`. It updates
+  `--accent`, `--line`, and `--accent-soft` on `:root` only when the rounded colour changes
+  noticeably (at least 3 steps in an 8-bit channel, or at an exact keyframe stop).
 - Keep runtime work focused on the scene and time controls; content must stay fully visible
   and readable without JavaScript.
 - No React/Vue/Svelte integrations and no font packages. Fonts are self-hosted static
@@ -175,14 +179,22 @@ GitHub and Auto stay English-only.
 
 ## Theme tokens
 
-Defined in `src/styles/base.css` and taken directly from the approved design:
+Static fallbacks in `src/styles/base.css` (dusk palette, matching the initial scene time),
+overridden on `:root` by `scene.ts` as the scene clock moves:
 
 | Token | Value | Use |
 | --- | --- | --- |
 | `--ink` | `#060b15` | page background, sea-night base |
-| `--text` | `#f4efe6` | primary text |
-| `--line` | `#f4efe633` | hairline rules and borders |
-| `--accent` | `#e9a178` | highlights, small labels, focus outlines |
+| `--text` | `#f4efe6` | primary body text |
+| `--accent` | `#ff9b73` fallback | highlights, small labels, button text, selected time button fill, accents; time-of-day: Night `#a9c4ff`, Dawn `#f4b8b4`, Day `#a8e1ee`, Dusk `#ff9b73` |
+| `--line` | `#ff9b7333` fallback | hairline rules and borders (accent at 20%) |
+| `--accent-soft` | `#ff9b7399` fallback | accent gradient fades (accent at 60%) |
+| `--focus-ring` | `var(--accent)` | `:focus-visible` outlines |
+| `--link-underline` | `var(--accent)` | link underlines |
+
+Selected time buttons use `background: var(--accent)` with dark `var(--ink)` text; unselected
+buttons use `var(--accent)` text. All four palette colours pass WCAG AA (in fact AAA) as text
+against the ink and as button text on the accent fill.
 
 Fonts: **Shippori Mincho** for display/headings, the hero role, and Japanese subtitles;
 **Zen Kaku Gothic New** (300/400) for body. Declared in `src/styles/fonts.css` and
@@ -190,9 +202,11 @@ self-hosted from `public/fonts/`.
 
 ## Visual, motion and accessibility requirements
 
-- **Match the approved sea-shrine design exactly:** ink `#060b15` background, warm text
-  `#f4efe6`, accent `#e9a178`, hairline `#f4efe633`, editorial rows, Shippori Mincho
-  headings, and the time-of-day pill fixed at the lower right (centred at ≤700px).
+- **Match the approved sea-shrine design with the owner-requested time-of-day UI colours:**
+  ink `#060b15` background, warm `#f4efe6` body text, dynamic accent/line palette
+  (Night `#a9c4ff`, Dawn `#f4b8b4`, Day `#a8e1ee`, Dusk `#ff9b73`), editorial rows,
+  Shippori Mincho headings, and the time-of-day pill fixed at the lower right (centred at
+  ≤700px). The selected time button uses the accent fill with dark ink text, not beige.
 - **Scene:** `Backdrop.astro` contains exactly one `<canvas>`. `scene.ts` keeps the
   approved design's WebGL fragment shader, vertex shader, colour keyframes `K`, RGB helper,
   initial time, sun and moon path formulas, shooting-star shader code, and torii geometry
@@ -258,8 +272,9 @@ self-hosted from `public/fonts/`.
 - Prefer `transform` and `opacity` for motion. Content must remain visible without
   JavaScript, and hidden initial motion states must not hide content.
 - Keyboard support: skip link to `#main` is the first focusable element, `:focus-visible`
-  outlines are visible (`1px solid var(--accent)`), and `main` has `tabindex="-1"` as the
-  skip target. In-page anchor links keep working with smooth scrolling.
+  outlines are visible (`1px solid var(--focus-ring)`, following the time-of-day accent),
+  and `main` has `tabindex="-1"` as the skip target. In-page anchor links keep working with
+  smooth scrolling.
 - External links (EWU AI Assistant live site and code, DualKey code, GitHub, LinkedIn, and
   the Resume `View resume` link) use `target="_blank"`, `rel="noopener noreferrer"`, and
   accessible labels that mention the new tab. The Resume `Download` link uses the same

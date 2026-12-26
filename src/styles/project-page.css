@@ -61,7 +61,7 @@
 }
 
 .project-hero__links a:hover {
-  border-color: currentColor;
+  border-color: var(--link-underline);
 }
 
 .project-back {
@@ -79,7 +79,7 @@
 
 .project-back a:hover {
   color: var(--accent);
-  border-color: currentColor;
+  border-color: var(--link-underline);
 }
 
 .project-note-row {

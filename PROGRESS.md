@@ -20,6 +20,14 @@ GSAP/Lenis dependencies were removed.
     removed at the owner's request; no lantern code or uniforms remain.
   - Time-of-day controls (Dawn, Day, Dusk, Night, Auto) match the design and update the
     scene; Auto is off under reduced motion.
+  - The same scene clock drives the page accent palette (`ACCENT_K`, `accentAt`,
+    `applyTheme` in `scene.ts`): Night `#a9c4ff`, Dawn `#f4b8b4`, Day `#a8e1ee`, Dusk
+    `#ff9b73`. `applyTheme` updates `--accent`, `--line` (`accent` + 20% alpha), and
+    `--accent-soft` (accent + 60% alpha) on `:root` only when the rounded colour changes by
+    at least 3/255 in a channel, or directly at exact keyframe stops. The keyframes follow
+    the sky clock and hit the exact palette at the time-control hours (6, 12, 18.3, 22).
+    `--focus-ring` and `--link-underline` alias `--accent`; `base.css` keeps dusk fallbacks
+    for no-JS.
   - Bilingual label swaps (`src/components/SwapLabel.astro`, `labels` in `src/data/site.ts`,
     `.swap` styles in `src/styles/base.css`): nav links (Work/作品, About/自己紹介,
     Contact/連絡先, Resume/履歴書), section headings (Selected work/主な作品,
@@ -74,9 +82,15 @@ GSAP/Lenis dependencies were removed.
       the wave falls away (0.36s); `sessionStorage("taturag-tide")` flag, bfcache cleanup,
       reduced-motion bypass, other links unaffected.
 - **Page styling (`src/styles/base.css`, section CSS, `src/components/*`)**:
-  - Tokens and layout match the design: `#060b15` ink, `#f4efe6` text, `#f4efe633` lines,
-    `#e9a178` accent, `7vw` inline padding, `88vh` hero, editorial rows with the `700px`
-    breakpoint, Shippori Mincho headings, and the fixed time pill.
+  - Tokens and layout match the design with the owner-requested dynamic UI palette:
+    `#060b15` ink, `#f4efe6` text, time-of-day accent (`#a9c4ff` Night, `#f4b8b4` Dawn,
+    `#a8e1ee` Day, `#ff9b73` Dusk), accent-tinted hairlines, `7vw` inline padding, `88vh`
+    hero, editorial rows with the `700px` breakpoint, Shippori Mincho headings, and the
+    fixed time pill. Labels (`small`, role, project meta/links), unselected button text,
+    selected time button fill (`var(--accent)` with dark `var(--ink)` text), borders,
+    focus rings, link underlines, resume hover fill, project-row gradient and the intro
+    horizon all use the dynamic palette. The beige selected-button fill and static orange
+    accent were removed.
   - Navigation (`T · A · T`, Work, About, Contact, Resume, GitHub), hero copy
     (`Dhaka · Open to remote work`, name, and reduced-motion/all-role markup), and Selected
     work rows match the approved design. Projects is rebuilt as the design's numbered
@@ -149,6 +163,33 @@ GSAP/Lenis dependencies were removed.
 
 ## Verified
 
+- Time-of-day accent palette (headless Chromium with production preview, 2026-12-26):
+  `npm run check` passed (0 errors, 0 warnings, 0 hints) and `npm run build` succeeded
+  (4 static pages); no console or page errors.
+  - Home and all three project pages at reduced motion, clicking Dawn/Day/Dusk/Night set
+    `--accent` to exactly `#f4b8b4`, `#a8e1ee`, `#ff9b73`, `#a9c4ff`; `--line` matched the
+    accent with `33` alpha, `--accent-soft` with `99`; focus-ring/underline aliases resolved
+    to the same colour. Selected time button computed `background-color` was the accent and
+    `color` was `rgb(6, 11, 21)` (dark ink, not beige); unselected buttons, `small` labels,
+    hero role, project meta/links, time-pill border, row borders and resume controls all
+    updated to the current accent.
+  - Normal motion: the accent drifts through the keyframes in Auto (46 style updates over
+    5s/1573 rAF frames in uncapped headless, never per-frame), and clicking each time button
+    eased to the exact palette (settled within ~0.5–1.2s, ending at the exact stops).
+    Reduced motion still redraws one still frame and updates the theme immediately on each
+    click; WebGL fallback/no-WebGL button clicks update the palette too.
+  - WCAG AA contrast measured at all four times:
+    - Accent text/controls on ink: Night 11.28:1, Dawn 11.59:1, Day 13.76:1, Dusk 9.55:1;
+      selected button dark ink on accent fill uses the same ratios (all pass AA/AAA).
+    - Rendered accent labels on content surfaces (About/Contact/Resume/Journey smalls,
+      contact link) at worst sampled background: Night 11.04:1, Dawn 10.90:1, Day
+      12.79:1, Dusk 8.96:1.
+    - Project pages (calm scrim) accent meta/links/status/back link worst case: Night
+      5.52:1, Day 5.95:1, Dawn 5.29:1, Dusk 4.99:1 (all ≥ 4.5:1 AA).
+    - Time pill unselected accent button text worst case: Night 7.47:1, Dawn 11.51:1, Day
+      8.38:1, Dusk 6.50:1; resume hover fill and focus/underline accents use the same
+      accent fill/text pairs. Hero copy over the live scene keeps the approved design's
+      text-shadow treatment (same as before this change).
 - Mobile scroll-performance pass (headless Chromium with Playwright, 2026-12-26):
   `npm run check` passed with 0 errors, 0 warnings, 0 hints; `npm run build` succeeded
   (4 static pages). Desktop 1440×900: scene ready, canvas CSS/buffer 1440×900, time pill

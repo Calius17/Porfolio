@@ -80,6 +80,45 @@ const rgb = (x: string): [number, number, number] =>
     number,
   ];
 
+const rgb8 = (x: string): [number, number, number] => [
+  parseInt(x.slice(0, 2), 16),
+  parseInt(x.slice(2, 4), 16),
+  parseInt(x.slice(4, 6), 16),
+];
+
+// Accent keyframes share the scene clock. Night/Dawn/Day/Dusk hit the exact
+// palette stops at the time-control hours (6, 12, 18.3, 22) and drift with
+// the sky keyframes above.
+const ACCENT_K: readonly (readonly [number, string])[] = [
+  [0, "a9c4ff"],
+  [5, "a9c4ff"],
+  [6, "f4b8b4"],
+  [6.5, "f4b8b4"],
+  [12, "a8e1ee"],
+  [18.3, "ff9b73"],
+  [18.7, "ff9b73"],
+  [21, "a9c4ff"],
+  [24, "a9c4ff"],
+];
+
+function accentAt(time: number): [number, number, number] {
+  let i = ACCENT_K.findIndex((x) => x[0] > time);
+  if (i < 0) i = ACCENT_K.length - 1;
+  const a = ACCENT_K[i - 1] ?? ACCENT_K[ACCENT_K.length - 2]!;
+  const b = ACCENT_K[i] ?? ACCENT_K[ACCENT_K.length - 1]!;
+  const f = (time - a[0]) / (b[0] - a[0]);
+  const x = rgb8(a[1]);
+  const y = rgb8(b[1]);
+  return [
+    Math.round(x[0] + (y[0] - x[0]) * f),
+    Math.round(x[1] + (y[1] - x[1]) * f),
+    Math.round(x[2] + (y[2] - x[2]) * f),
+  ];
+}
+
+const hex2 = (n: number): string =>
+  Math.max(0, Math.min(255, n)).toString(16).padStart(2, "0");
+
 type UniformName =
   | "R"
   | "t"
@@ -189,9 +228,43 @@ export function initScene(): void {
   let auto = !still;
   const U: Partial<Record<UniformName, WebGLUniformLocation | null>> = {};
 
+  // Keep the page's accent palette in step with the scene clock. Only touch
+  // CSS variables when the colour changes noticeably (3+ in an 8-bit channel),
+  // except at exact keyframe arrivals.
+  const themeRoot = document.documentElement;
+  let themeHex = "";
+  let themeRgb: readonly [number, number, number] | null = null;
+  const applyTheme = (time: number, force = false): void => {
+    const [r, g, b] = accentAt(time);
+    const hex = `#${hex2(r)}${hex2(g)}${hex2(b)}`;
+    if (hex === themeHex) return;
+    if (
+      !force &&
+      themeRgb &&
+      Math.max(
+        Math.abs(r - themeRgb[0]),
+        Math.abs(g - themeRgb[1]),
+        Math.abs(b - themeRgb[2]),
+      ) < 3
+    ) {
+      return;
+    }
+    themeHex = hex;
+    themeRgb = [r, g, b];
+    themeRoot.style.setProperty("--accent", hex);
+    themeRoot.style.setProperty("--line", `${hex}33`);
+    themeRoot.style.setProperty("--accent-soft", `${hex}99`);
+  };
+  applyTheme(T, true);
+
   let draw: (ms?: number) => void = () => {};
   let ready = false;
   let drawnFrames = 0;
+  let active = false;
+  let raf = 0;
+  let intersecting = true;
+  let covered = false;
+  let lastDrawMs = -Infinity;
 
   // Water ripples: up to five slots on desktop, two on phones.
   const RIP_SLOTS = 5;
@@ -327,10 +400,16 @@ export function initScene(): void {
     if (ready) {
       draw = (ms?: number): void => {
         drawnFrames++;
-        if (auto) T = (T + (calm ? 0.0007 : 0.0025)) % 24;
-        else if (goal !== null) {
+        if (auto) {
+          T = (T + (calm ? 0.0007 : 0.0025)) % 24;
+          applyTheme(T);
+        } else if (goal !== null) {
           const d = ((goal - T + 36) % 24) - 12;
           T = (T + d * 0.035 + 24) % 24;
+          // Once close, lock the exact palette stop while the scene settles.
+          applyTheme(Math.abs(d) < 0.15 ? goal : T, Math.abs(d) < 0.15);
+        } else {
+          applyTheme(T);
         }
         let i = K.findIndex((x) => x[0] > T);
         if (i < 0) i = K.length - 1;
@@ -465,9 +544,10 @@ export function initScene(): void {
       } else {
         auto = false;
         goal = Number(b.dataset.h);
-        if (still) {
+        if (still || !ready || !active) {
           T = goal;
-          draw(0);
+          if (ready && still) draw(0);
+          else applyTheme(T, true);
         }
       }
       btns.forEach((o) =>
@@ -480,12 +560,6 @@ export function initScene(): void {
   });
 
   if (!ready) return;
-
-  let active = false;
-  let raf = 0;
-  let intersecting = true;
-  let covered = false;
-  let lastDrawMs = -Infinity;
 
   const frame = (ms: number): void => {
     raf = 0;
@@ -735,7 +809,7 @@ export function initScene(): void {
     meter.className = "scene-fps";
     meter.setAttribute("aria-hidden", "true");
     meter.style.cssText =
-      "position:fixed;top:8px;left:8px;z-index:101;padding:4px 8px;border:1px solid #f4efe633;border-radius:4px;background:#060b15cc;color:#e9a178;font:12px/1.4 ui-monospace,monospace;pointer-events:none;white-space:pre";
+      "position:fixed;top:8px;left:8px;z-index:101;padding:4px 8px;border:1px solid var(--line);border-radius:4px;background:#060b15cc;color:var(--accent);font:12px/1.4 ui-monospace,monospace;pointer-events:none;white-space:pre";
     document.body.append(meter);
     let ticks = 0;
     let since = performance.now();
