@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 
 ## Current state
 
@@ -33,8 +33,17 @@ GSAP/Lenis dependencies were removed.
     Touch first taps were verified on nav links and time buttons. GitHub and Auto stay
     English-only.
   - Drawing stops when the document is hidden, when the canvas is not intersecting, or when
-    the canvas is fully covered by opaque content (checked with viewport samples on scroll
-    and resize). It resumes automatically.
+    the canvas is fully covered by opaque content (checked against cached section/footer
+    coverage intervals on scroll; rebuilt only on layout changes). It resumes automatically.
+  - **Mobile Safari scroll performance**: the canvas CSS size is fixed to `100lvh`
+    (`100vh` fallback) so the drawing buffer only reallocates when viewport width or
+    orientation changes, never when the iOS toolbar collapses. Phones (≤700px or coarse
+    pointer landscape ≤500px height) render at DPR ≤1 and up to 30fps, use 3 noise octaves
+    instead of 5, have no hover wake/hover shimmer, and skip `backdrop-filter` on the time
+    pill; touch devices use native scroll (`scroll-behavior: auto`). Scroll camera and
+    coverage use cached hero height and interval geometry with no layout reads in the frame
+    loop. An opt-in `?fps` overlay reports scene draw rate, rAF rate, mode, and buffer size
+    for testing on a physical phone.
   - WebGL failure or missing context marks the backdrop as fallback, hides the canvas, and
     leaves the CSS gradient visible.
   - Reduced motion draws one still frame and redraws it on time-button presses and resize.
@@ -140,6 +149,16 @@ GSAP/Lenis dependencies were removed.
 
 ## Verified
 
+- Mobile scroll-performance pass (headless Chromium with Playwright, 2026-12-26):
+  `npm run check` passed with 0 errors, 0 warnings, 0 hints; `npm run build` succeeded
+  (4 static pages). Desktop 1440×900: scene ready, canvas CSS/buffer 1440×900, time pill
+  `blur(14px)`, smooth scrolling intact. Emulated iPhone 13 Pro (390×844, DPR 3, touch):
+  canvas CSS and buffer 390×844 at 1x, scene draw capped at ~30fps, time pill
+  `backdrop-filter: none`, `scroll-behavior: auto`; height-only resize to 390×760 left the
+  buffer at 390×844 (no reallocation); scrolling into a covered section stopped drawing
+  (0fps scene) and scrolling back resumed (~30fps); rotating to 844×390 resized the buffer
+  to 844×390 at 1x; no console or page errors. Real-device iPhone Safari verification is
+  still pending (local builds cannot run iOS Safari).
 - Motion touches final verification (headless Chromium, 2026-12-25): `npm run check` passed
   with 0 errors, 0 warnings, 0 hints; `npm run build` succeeded (4 static pages). No console
   or page errors on home or project pages.

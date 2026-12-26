@@ -1,7 +1,7 @@
-const F = `precision highp float;uniform vec2 R;uniform float t,n;uniform vec3 Z,H,S,L;uniform vec2 sun,moon;uniform float ripCount;uniform vec4 rip[5];uniform float wakeCount;uniform vec4 wake[16];uniform vec2 hover;uniform float hoverAmt;uniform float bird,birdCount;uniform float cam,dark;
+const F = `precision highp float;uniform vec2 R;uniform float t,n;uniform vec3 Z,H,S,L;uniform vec2 sun,moon;uniform float ripCount;uniform vec4 rip[5];uniform float wakeCount;uniform vec4 wake[16];uniform vec2 hover;uniform float hoverAmt;uniform float bird,birdCount;uniform float cam,dark;uniform float oct;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}
 float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
-float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*no(p);p*=2.03;a*=.5;}return v;}
+float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){if(float(i)>=oct)break;v+=a*no(p);p*=2.03;a*=.5;}return v;}
 float box(vec2 p,vec2 b){vec2 d=abs(p)-b;return max(d.x,d.y);}
 vec3 scene(vec2 u){float A=R.x/R.y;
 vec3 c=mix(H,Z,pow(clamp(u.y/.6,0.,1.),.65));
@@ -99,7 +99,8 @@ type UniformName =
   | "bird"
   | "birdCount"
   | "cam"
-  | "dark";
+  | "dark"
+  | "oct";
 
 function colorAlpha(color: string): number {
   const match = color.match(/rgba?\(([^)]+)\)/);
@@ -110,50 +111,45 @@ function colorAlpha(color: string): number {
   return Number.isFinite(alpha) ? alpha : 1;
 }
 
+type CoverInterval = readonly [number, number];
+
 /**
- * The canvas is fully covered when every viewport sample point sits over an
- * opaque element above it (for example an editorial section after its
- * 140px transparent-to-ink gradient, or a full-screen overlay).
+ * Build coverage intervals in document coordinates during layout refreshes
+ * (init, width/orientation changes, font/image load), never inside the frame
+ * loop. Sections and the footer fade to opaque ink 140px after their top edge;
+ * solid opaque elements count from their top edge. A region after the last
+ * footer/section (safe-area padding, overscroll) is also covered.
  */
-function computeCovered(): boolean {
-  const width = window.innerWidth;
-  const height = window.innerHeight;
-  if (width <= 0 || height <= 0) return true;
-
-  const points: Array<readonly [number, number]> = [];
-  for (const x of [1, width / 2, width - 1]) {
-    for (const y of [1, height / 2, height - 1]) {
-      points.push([x, y]);
+function buildCoverIntervals(
+  nodes: readonly HTMLElement[],
+  scrollTop: number,
+): CoverInterval[] {
+  const intervals: CoverInterval[] = [];
+  for (const el of nodes) {
+    const rect = el.getBoundingClientRect();
+    const top = rect.top + scrollTop;
+    const bottom = rect.bottom + scrollTop;
+    if (bottom <= top) continue;
+    const style = getComputedStyle(el);
+    if (colorAlpha(style.backgroundColor) >= 0.95) {
+      intervals.push([top, bottom]);
+    } else if (style.backgroundImage.includes("gradient")) {
+      intervals.push([top + 140, bottom]);
     }
   }
+  return intervals;
+}
 
-  for (const [x, y] of points) {
-    let el: Element | null = document.elementFromPoint(x, y);
-    let covered = false;
-    while (el && el !== document.body && el !== document.documentElement) {
-      // The opening and tide layers are transient; keep drawing underneath them
-      // so the scene is ready when they fade away.
-      if (el.classList.contains("backdrop") || el.closest(".intro, .tide")) break;
-      const style = getComputedStyle(el);
-      if (colorAlpha(style.backgroundColor) >= 0.95) {
-        covered = true;
-        break;
-      }
-      if (
-        style.backgroundImage.includes("gradient") &&
-        el.matches("section, .site-footer")
-      ) {
-        const rect = el.getBoundingClientRect();
-        if (y - rect.top >= 140) {
-          covered = true;
-          break;
-        }
-      }
-      el = el.parentElement;
-    }
-    if (!covered) return false;
+function coveredAt(
+  docY: number,
+  intervals: readonly CoverInterval[],
+  tail: number,
+): boolean {
+  if (docY > tail) return true;
+  for (const [top, bottom] of intervals) {
+    if (docY >= top && docY <= bottom) return true;
   }
-  return true;
+  return false;
 }
 
 let booted = false;
@@ -170,6 +166,24 @@ export function initScene(): void {
   const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const calm = root?.classList.contains("backdrop--calm") ?? false;
 
+  // Phones include landscape iPhones (coarse pointer, short viewport height).
+  const phoneQuery = matchMedia(
+    "(max-width: 700px), (hover: none) and (pointer: coarse) and (max-height: 500px)",
+  );
+  const orientationQuery = matchMedia("(orientation: portrait)");
+
+  let phone = phoneQuery.matches;
+  let portrait = orientationQuery.matches;
+  let viewportWidth = window.innerWidth;
+  let cssW = 0;
+  let cssH = 0;
+  let bufW = 0;
+  let bufH = 0;
+  let octaves = phone ? 3 : 5;
+  let rippleSlots = phone ? 2 : 5;
+  let wakeSlots = phone ? 0 : 16;
+  let birdSlots = phone ? 3 : 5;
+
   let T = 18.2;
   let goal: number | null = null;
   let auto = !still;
@@ -177,16 +191,16 @@ export function initScene(): void {
 
   let draw: (ms?: number) => void = () => {};
   let ready = false;
+  let drawnFrames = 0;
 
   // Water ripples: up to five slots on desktop, two on phones.
   const RIP_SLOTS = 5;
   const rippleData = new Float32Array(RIP_SLOTS * 4);
   for (let i = 0; i < RIP_SLOTS; i++) rippleData[i * 4 + 3] = -1e6;
   let ripNext = 0;
-  const rippleCount = (): number => (window.innerWidth <= 700 ? 2 : RIP_SLOTS);
 
   // Hover stroke: a ring buffer of points along the pointer path plus a soft
-  // local ripple field around the cursor. The wake buffer is off at phone widths.
+  // local ripple field around the cursor. The wake buffer is off on phones.
   const WAKE_SLOTS = 16;
   const wakeData = new Float32Array(WAKE_SLOTS * 4);
   for (let i = 0; i < WAKE_SLOTS; i++) wakeData[i * 4 + 3] = -1e6;
@@ -195,10 +209,18 @@ export function initScene(): void {
   let hoverY = 0;
   let hoverAmt = 0;
   let hoverTarget = 0;
-  const wakeCount = (): number => (window.innerWidth <= 700 ? 0 : WAKE_SLOTS);
 
   // Scroll camera: eased towards the gate and darkens the water as the hero leaves.
   const scrollCam = !!document.querySelector("#work");
+  const hero = document.querySelector<HTMLElement>(".hero");
+  const coverNodes = Array.from(
+    document.querySelectorAll<HTMLElement>("section, .site-footer"),
+  );
+  let heroHeight = 0;
+  let docHeight = 0;
+  let coverIntervals: CoverInterval[] = [];
+  let coverTail = 0;
+  let scrollYCache = 0;
   let cam = 0;
   let dark = 0;
   let camTarget = 0;
@@ -214,15 +236,13 @@ export function initScene(): void {
       darkTarget = 0;
       return;
     }
-    const hero = document.querySelector<HTMLElement>(".hero");
-    const heroH = hero?.offsetHeight ?? innerHeight * 0.88;
-    const p = Math.min(1, Math.max(0, scrollY / Math.max(1, heroH * 0.9)));
+    const p = Math.min(
+      1,
+      Math.max(0, scrollYCache / Math.max(1, heroHeight * 0.9)),
+    );
     camTarget = smoothstep(0, 1, p);
     darkTarget = smoothstep(0.15, 1, p);
   };
-  updateScroll();
-  cam = camTarget;
-  dark = darkTarget;
 
   if (gl) {
     const pr = gl.createProgram();
@@ -284,6 +304,7 @@ export function initScene(): void {
         "birdCount",
         "cam",
         "dark",
+        "oct",
       ] as const) {
         U[k] = gl.getUniformLocation(pr, k);
       }
@@ -305,14 +326,7 @@ export function initScene(): void {
 
     if (ready) {
       draw = (ms?: number): void => {
-        const k = Math.min(devicePixelRatio, 1.5);
-        const W = (innerWidth * k) | 0;
-        const Ht = (innerHeight * k) | 0;
-        if (canvas.width !== W || canvas.height !== Ht) {
-          canvas.width = W;
-          canvas.height = Ht;
-          gl.viewport(0, 0, W, Ht);
-        }
+        drawnFrames++;
         if (auto) T = (T + (calm ? 0.0007 : 0.0025)) % 24;
         else if (goal !== null) {
           const d = ((goal - T + 36) % 24) - 12;
@@ -344,11 +358,11 @@ export function initScene(): void {
         }
         gl.uniform1f(U.cam ?? null, still ? 0 : cam);
         gl.uniform1f(U.dark ?? null, still ? 0 : dark);
-        gl.uniform1f(U.hoverAmt ?? null, still ? 0 : hoverAmt);
+        gl.uniform1f(U.hoverAmt ?? null, still || phone ? 0 : hoverAmt);
         gl.uniform2f(U.hover ?? null, hoverX, hoverY);
-        gl.uniform1f(U.wakeCount ?? null, still ? 0 : wakeCount());
+        gl.uniform1f(U.wakeCount ?? null, still ? 0 : wakeSlots);
         gl.uniform4fv(U.wake ?? null, wakeData);
-        const asp = W / Ht;
+        const asp = bufW / bufH;
         const pos = (p: number): [number, number] => [
           asp * (asp < 1 ? 0.05 + 0.4 * p : -0.05 + 0.5 * p),
           Math.sin(p * Math.PI) * (asp < 1 ? 0.27 : 0.42) - 0.04,
@@ -357,7 +371,7 @@ export function initScene(): void {
         const mp = ((T - 17.5 + 24) % 24) / 13;
         gl.uniform2fv(U.sun ?? null, sp > 0 && sp < 1 ? pos(sp) : [9, 9]);
         gl.uniform2fv(U.moon ?? null, mp < 1 ? pos(mp) : [9, 9]);
-        gl.uniform2f(U.R ?? null, W, Ht);
+        gl.uniform2f(U.R ?? null, bufW, bufH);
         gl.uniform1f(U.t ?? null, (ms || 0) / 1000);
         gl.uniform1f(
           U.n ?? null,
@@ -381,9 +395,10 @@ export function initScene(): void {
           ? 0
           : Math.max(bump(T, 5.1, 5.9, 6.7, 7.6), bump(T, 17.0, 17.8, 18.6, 19.4));
         gl.uniform1f(U.bird ?? null, birds);
-        gl.uniform1f(U.birdCount ?? null, window.innerWidth <= 700 ? 3 : 5);
-        gl.uniform1f(U.ripCount ?? null, rippleCount());
+        gl.uniform1f(U.birdCount ?? null, birdSlots);
+        gl.uniform1f(U.ripCount ?? null, rippleSlots);
         gl.uniform4fv(U.rip ?? null, rippleData);
+        gl.uniform1f(U.oct ?? null, octaves);
         gl.drawArrays(4, 0, 3);
       };
     }
@@ -391,6 +406,51 @@ export function initScene(): void {
     root?.setAttribute("data-scene", "fallback");
     canvas.hidden = true;
   }
+
+  // Layout reads happen only on init, width/orientation changes, and font or
+  // content load; the draw loop and scroll handler use these cached values.
+  const measureAndResize = (): void => {
+    scrollYCache = window.scrollY;
+    cssW = Math.max(1, window.innerWidth);
+    const measuredH = canvas.clientHeight || window.innerHeight;
+    cssH = Math.max(1, measuredH);
+    docHeight = Math.max(
+      document.documentElement.scrollHeight,
+      Math.round(measuredH),
+    );
+    heroHeight = hero?.offsetHeight ?? Math.round(cssH * 0.88);
+    coverIntervals = buildCoverIntervals(coverNodes, scrollYCache);
+    coverTail = coverIntervals.length
+      ? coverIntervals.reduce(
+          (max, [, bottom]) => Math.max(max, bottom),
+          -Infinity,
+        )
+      : Infinity;
+    const dpr = Math.min(window.devicePixelRatio || 1, phone ? 1 : 1.5);
+    bufW = Math.max(1, Math.floor(cssW * dpr));
+    bufH = Math.max(1, Math.floor(cssH * dpr));
+    if (gl && ready && (canvas.width !== bufW || canvas.height !== bufH)) {
+      canvas.width = bufW;
+      canvas.height = bufH;
+      gl.viewport(0, 0, bufW, bufH);
+    }
+    updateScroll();
+  };
+
+  measureAndResize();
+  cam = camTarget;
+  dark = darkTarget;
+
+  const isCoveredNow = (): boolean => {
+    if (cssW <= 0 || cssH <= 0) return true;
+    for (const y of [1, cssH / 2, cssH - 1]) {
+      let docY = scrollYCache + y;
+      if (docY < 0) docY = 0;
+      else if (docY > docHeight - 1) docY = Math.max(0, docHeight - 1);
+      if (!coveredAt(docY, coverIntervals, coverTail)) return false;
+    }
+    return true;
+  };
 
   const btns = [...document.querySelectorAll<HTMLButtonElement>("button")];
   const A = document.querySelector<HTMLButtonElement>("#auto");
@@ -425,11 +485,16 @@ export function initScene(): void {
   let raf = 0;
   let intersecting = true;
   let covered = false;
+  let lastDrawMs = -Infinity;
 
   const frame = (ms: number): void => {
     raf = 0;
     if (!active) return;
-    draw(ms);
+    // Phones render at up to 30fps; desktop keeps every frame.
+    if (!phone || ms - lastDrawMs >= 1000 / 30 - 2) {
+      lastDrawMs = ms;
+      draw(ms);
+    }
     raf = requestAnimationFrame(frame);
   };
 
@@ -442,7 +507,9 @@ export function initScene(): void {
     if (next === active) return;
     active = next;
     if (active) {
-      draw(performance.now());
+      const now = performance.now();
+      lastDrawMs = now;
+      draw(now);
       if (!raf) raf = requestAnimationFrame(frame);
     } else {
       if (raf) {
@@ -458,9 +525,10 @@ export function initScene(): void {
   if (still) {
     draw(0);
   } else {
-    covered = computeCovered();
+    covered = isCoveredNow();
     if (shouldRun()) {
       active = true;
+      lastDrawMs = performance.now();
       draw(0);
       raf = requestAnimationFrame(frame);
     }
@@ -481,25 +549,11 @@ export function initScene(): void {
     observer.observe(canvas);
   }
 
-  let coverageQueued = false;
-  const queueCoverageCheck = (): void => {
-    if (coverageQueued) return;
-    coverageQueued = true;
-    requestAnimationFrame(() => {
-      coverageQueued = false;
-      const next = computeCovered();
-      if (next !== covered) {
-        covered = next;
-        sync();
-      }
-    });
-  };
-
   // Clicks/taps drop a large ripple; pointer strokes leave a soft wake trail.
   if (!still) {
     const seaPoint = (x: number, y: number): [number, number] | null => {
-      const W = innerWidth;
-      const H = innerHeight;
+      const W = cssW;
+      const H = cssH;
       if (W <= 0 || H <= 0) return null;
       const ux0 = (x - W * 0.5) / H;
       const uy0 = 0.6 - y / H;
@@ -521,7 +575,7 @@ export function initScene(): void {
     const spawnRipple = (x: number, y: number, strength: number): boolean => {
       const p = seaPoint(x, y);
       if (!p) return false;
-      const count = rippleCount();
+      const count = rippleSlots;
       const slot = ripNext % count;
       ripNext++;
       const o = slot * 4;
@@ -552,7 +606,7 @@ export function initScene(): void {
       y: number,
       now: number,
     ): void => {
-      const count = wakeCount();
+      const count = wakeSlots;
       if (count <= 0) return;
       const slot = wakeNext % count;
       wakeNext++;
@@ -570,6 +624,10 @@ export function initScene(): void {
       "pointermove",
       (e) => {
         if (e.pointerType !== "mouse") return;
+        if (phone) {
+          hoverTarget = 0;
+          return;
+        }
         if (covered || overUi(e.target)) {
           hoverTarget = 0;
           return;
@@ -603,16 +661,98 @@ export function initScene(): void {
     "scroll",
     () => {
       hoverTarget = 0;
+      scrollYCache = window.scrollY;
       updateScroll();
-      queueCoverageCheck();
+      if (!still) {
+        const next = isCoveredNow();
+        if (next !== covered) {
+          covered = next;
+          sync();
+        }
+      }
     },
     { passive: true },
   );
-  window.addEventListener("resize", () => {
+
+  const onViewportResize = (): void => {
+    const nextWidth = window.innerWidth;
+    const nextPortrait = orientationQuery.matches;
+    const nextPhone = phoneQuery.matches;
+    if (
+      nextWidth === viewportWidth &&
+      nextPortrait === portrait &&
+      nextPhone === phone
+    ) {
+      // Toolbar collapse only changes height; the 100lvh canvas and buffer stay put.
+      return;
+    }
+    viewportWidth = nextWidth;
+    portrait = nextPortrait;
+    phone = nextPhone;
+    octaves = phone ? 3 : 5;
+    rippleSlots = phone ? 2 : 5;
+    wakeSlots = phone ? 0 : 16;
+    birdSlots = phone ? 3 : 5;
     hoverAmt = 0;
     hoverTarget = 0;
-    updateScroll();
-    if (still) draw(0);
-    queueCoverageCheck();
+    measureAndResize();
+    if (still) {
+      draw(0);
+    } else {
+      const next = isCoveredNow();
+      if (next !== covered) {
+        covered = next;
+        sync();
+      }
+    }
+  };
+  window.addEventListener("resize", onViewportResize, { passive: true });
+  window.addEventListener("orientationchange", onViewportResize, {
+    passive: true,
   });
+  orientationQuery.addEventListener("change", onViewportResize);
+
+  const refreshContentLayout = (): void => {
+    measureAndResize();
+    if (still) {
+      draw(0);
+    } else {
+      const next = isCoveredNow();
+      if (next !== covered) {
+        covered = next;
+        sync();
+      }
+    }
+  };
+  window.addEventListener("load", refreshContentLayout, { once: true });
+  if (document.fonts?.ready) {
+    void document.fonts.ready.then(refreshContentLayout);
+  }
+
+  // Opt-in device frame meter: open the site with ?fps on the phone.
+  if (new URLSearchParams(location.search).has("fps")) {
+    const meter = document.createElement("div");
+    meter.className = "scene-fps";
+    meter.setAttribute("aria-hidden", "true");
+    meter.style.cssText =
+      "position:fixed;top:8px;left:8px;z-index:101;padding:4px 8px;border:1px solid #f4efe633;border-radius:4px;background:#060b15cc;color:#e9a178;font:12px/1.4 ui-monospace,monospace;pointer-events:none;white-space:pre";
+    document.body.append(meter);
+    let ticks = 0;
+    let since = performance.now();
+    drawnFrames = 0;
+    const tick = (now: number): void => {
+      ticks++;
+      if (now - since >= 500) {
+        const drawFps = Math.round((drawnFrames * 1000) / (now - since));
+        const rafFps = Math.round((ticks * 1000) / (now - since));
+        const scale = Math.min(window.devicePixelRatio || 1, phone ? 1 : 1.5);
+        meter.textContent = `${drawFps} fps scene · ${rafFps} rAF\n${phone ? "phone" : "desktop"} ${bufW}×${bufH} @${scale.toFixed(2)}x`;
+        drawnFrames = 0;
+        ticks = 0;
+        since = now;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
 }
