@@ -2,6 +2,7 @@
 import type { Project } from "../data/site";
 import { labels } from "../data/site";
 import SwapLabel from "./SwapLabel.astro";
+import WaveLine from "./WaveLine.astro";
 
 interface Props {
   projects: readonly Project[];
@@ -11,57 +12,83 @@ const { projects } = Astro.props;
 ---
 
 <section class="section projects" id="work" aria-labelledby="work-title">
+  <WaveLine />
   <h2 id="work-title"><SwapLabel {...labels.selectedWork} /></h2>
 
-  {
-    projects.map((project, index) => {
-      const number = String(index + 1).padStart(2, "0");
-      const detail = project.stack?.length
-        ? project.stack.join(" · ")
-        : (project.status ?? "");
-      const links = project.links ?? [];
-      const pageHref = project.slug ? `/projects/${project.slug}/` : null;
+  <div class="project-list">
+    {
+      projects.map((project, index) => {
+        const number = String(index + 1).padStart(2, "0");
+        const detail = project.stack?.length
+          ? project.stack.join(" · ")
+          : (project.status ?? "");
+        const links = project.links ?? [];
+        const pageHref = project.slug ? `/projects/${project.slug}/` : null;
+        const isUpcoming = !pageHref && links.length === 0;
 
-      return (
-        <div class={`row project-row${pageHref ? " project-row--linked" : " project-row--upcoming"}`}>
-          <span>{number}</span>
-          <h3>
-            {pageHref ? (
-              <a class="project-title-link" href={pageHref}>
-                {project.title}
-              </a>
-            ) : (
-              project.title
-            )}
-          </h3>
-          <div>{project.summary}{detail && <small>{detail}</small>}</div>
-          {(pageHref || links.length > 0) && (
-            <div class="project-links">
-              {pageHref && (
-                <a
-                  class="project-doc-link"
-                  href={pageHref}
-                  aria-label={`${project.title} — documentation`}
-                >
-                  Docs
-                  <span class="row-arrow" aria-hidden="true">↗</span>
-                </a>
-              )}
-              {links.map((link) => (
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.title} — ${link.label} (opens in a new tab)`}
-                >
-                  {link.label}
-                  <span class="row-arrow" aria-hidden="true">↗</span>
-                </a>
-              ))}
+        return (
+          <article
+            class={`project-row${isUpcoming ? " project-row--upcoming" : " project-row--linked"}`}
+            data-reveal
+          >
+            <div class="project-main">
+              <span class="project-index">{number}</span>
+              <div class="project-body">
+                <h3 class="project-title">
+                  {pageHref ? (
+                    <a class="project-title-link" href={pageHref}>
+                      {project.title}
+                    </a>
+                  ) : (
+                    project.title
+                  )}
+                </h3>
+                <p class="project-summary">{project.summary}</p>
+                {detail && <small>{detail}</small>}
+                {(pageHref || links.length > 0) && (
+                  <div class="project-links">
+                    {pageHref && (
+                      <a
+                        class="project-doc-link"
+                        href={pageHref}
+                        aria-label={`${project.title} — documentation`}
+                      >
+                        Docs
+                        <span class="row-arrow" aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                    {links.map((link) => (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.title} — ${link.label} (opens in a new tab)`}
+                      >
+                        {link.label}
+                        <span class="row-arrow" aria-hidden="true">↗</span>
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
-          )}
-        </div>
-      );
-    })
-  }
+
+            <div class="project-preview" aria-hidden="true">
+              <span class="project-preview__number">{number}</span>
+              <span class="project-preview__name">{project.title}</span>
+              {isUpcoming ? (
+                <span class="project-preview__status">Coming next</span>
+              ) : (
+                <ul class="project-preview__chips">
+                  {(project.stack ?? []).slice(0, 4).map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
 </section>

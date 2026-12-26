@@ -1,13 +1,15 @@
 ---
 import { about, labels } from "../data/site";
 import SwapLabel from "./SwapLabel.astro";
+import WaveLine from "./WaveLine.astro";
 ---
 
 <section class="section about" id="about" aria-labelledby="about-title">
+  <WaveLine />
   <h2 id="about-title"><SwapLabel {...labels.about} /></h2>
 
   <div class="about-layout">
-    <div class="about-portrait">
+    <figure class="about-portrait" data-reveal>
       <div class="about-portrait__frame">
         <img
           class="about-portrait__image"
@@ -15,27 +17,27 @@ import SwapLabel from "./SwapLabel.astro";
           alt="Portrait of Tanvin Adnan Turag"
           width="1280"
           height="1280"
-          loading="lazy"
+          loading="eager"
           decoding="async"
+          fetchpriority="high"
         />
       </div>
-    </div>
+    </figure>
 
-    <div class="about-list">
-      <div class="row about-row">
-        <span>01</span>
+    <div class="about-copy">
+      <div class="about-item" data-reveal>
         <h3>{about.degree}</h3>
-        <div class="about-detail">
-          {about.school}
-          <small>Major · {about.major} · Minor · {about.minor}</small>
-          <small>Expected graduation · {about.graduation}</small>
-        </div>
+        <p class="about-school">{about.school}</p>
+        <ul class="about-meta">
+          <li><span>Major</span> {about.major}</li>
+          <li><span>Minor</span> {about.minor}</li>
+          <li><span>Expected graduation</span> {about.graduation}</li>
+        </ul>
       </div>
 
-      <div class="row about-row">
-        <span>02</span>
+      <div class="about-item about-item--current" data-reveal>
         <h3>Currently</h3>
-        <div class="about-detail">{about.current}</div>
+        <p>{about.current}</p>
       </div>
     </div>
   </div>

@@ -1,56 +1,11 @@
-/* Resume keeps the Selected work editorial row language and points at the
-   fixed public/resume/cv.pdf path. */
+/* Resume uses the shared closing-panel button styles in contact.css. */
 
-.resume-row {
-  grid-template-columns: 60px minmax(0, 1fr) minmax(0, 1fr) auto;
-}
-
-.resume-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px 20px;
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.resume-view {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 16px;
-  border: 1px solid var(--accent);
-  border-radius: 99px;
-  color: var(--accent);
-  white-space: nowrap;
-  transition: background 0.3s, color 0.3s;
-}
-
-.resume-view:hover {
-  background: var(--accent);
-  color: var(--ink);
-}
-
-.resume-download {
-  border-bottom: 1px solid var(--link-underline);
-  white-space: nowrap;
-  transition: color 0.3s, border-color 0.3s;
-}
-
-.resume-download:hover {
-  color: var(--accent);
-  border-color: var(--link-underline);
+.closing-actions--resume .closing-btn {
+  min-height: clamp(68px, 6.4vw, 84px);
 }
 
 @media (max-width: 700px) {
-  .resume-row {
-    grid-template-columns: 36px 1fr;
-  }
-
-  .resume-actions {
-    grid-column: 2;
-    justify-content: flex-start;
+  .closing-actions--resume .closing-btn {
+    min-height: 56px;
   }
 }

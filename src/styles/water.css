@@ -1,0 +1,203 @@
+/* Deep-water section backgrounds tinted by the live time-of-day accent,
+   slow light ripples, and thin wave dividers between sections. */
+
+.section,
+.closing-band,
+.closing-panel {
+  position: relative;
+  isolation: isolate;
+  background-color: #050c17;
+  background-image: linear-gradient(180deg, #081829 0%, #050d19 46%, #040a14 100%);
+  background-image:
+    radial-gradient(
+      110% 70% at 12% 0%,
+      color-mix(in srgb, var(--accent) 17%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      90% 60% at 88% 100%,
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent 68%
+    ),
+    linear-gradient(
+      180deg,
+      #081829 0%,
+      color-mix(in srgb, var(--accent) 6%, #050d19) 46%,
+      #040a14 100%
+    );
+}
+
+.section {
+  padding-block: clamp(84px, 7.6vw, 116px) clamp(72px, 6.8vw, 100px);
+}
+
+/* Keep direct children above the water layers without outranking the
+   sticky-heading position rules in headings.css. */
+.section > :where(:not(.wave-line)),
+.closing-band > :where(:not(.wave-line)) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Slow drifting light pools. Animates only transform and opacity. */
+.section::before,
+.closing-band::before,
+.closing-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      46% 26% at 22% 24%,
+      color-mix(in srgb, var(--accent) 20%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      38% 22% at 78% 58%,
+      color-mix(in srgb, var(--accent) 15%, transparent),
+      transparent 74%
+    );
+  opacity: 0.5;
+  animation: water-light 26s ease-in-out infinite alternate;
+}
+
+/* Static fine ripple lines layered over the gradient. */
+.section::after,
+.closing-band::after,
+.closing-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 46px,
+    color-mix(in srgb, var(--accent) 6%, transparent) 47px,
+    transparent 48px 94px
+  );
+  opacity: 0.4;
+}
+
+@keyframes water-light {
+  from {
+    transform: translate3d(-2%, 0, 0);
+    opacity: 0.36;
+  }
+  to {
+    transform: translate3d(2%, 0, 0);
+    opacity: 0.68;
+  }
+}
+
+.wave-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 14px;
+  color: var(--accent);
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.wave-line svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Contact and Resume share one closing panel on a water band. */
+.closing-band {
+  padding: clamp(24px, 4vw, 44px) 7vw clamp(44px, 5vw, 64px);
+}
+
+.closing-panel {
+  margin: 0;
+  padding: clamp(28px, 4.5vw, 60px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.closing-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.closing-panel .section {
+  padding: 0;
+  background: none;
+}
+
+.closing-panel .section::before,
+.closing-panel .section::after {
+  display: none;
+}
+
+/* The panel border replaces the first section's top wave; the Resume wave
+   sits between the two sections instead of crossing its heading. */
+.closing-panel .section:first-of-type > .wave-line {
+  display: none;
+}
+
+.closing-panel .section ~ .section {
+  margin-top: clamp(26px, 3.6vw, 44px);
+  padding-top: clamp(26px, 3.6vw, 44px);
+}
+
+@media (max-width: 700px) {
+  .section {
+    padding-block: 72px 60px;
+  }
+
+  h2 {
+    font-size: 1.65rem;
+    margin-bottom: 20px;
+  }
+
+  .closing-band {
+    padding: 24px 7vw 48px;
+  }
+
+  .closing-panel {
+    padding: 24px 20px 26px;
+    border-radius: 14px;
+  }
+
+  .closing-panel .section ~ .section {
+    margin-top: 26px;
+    padding-top: 26px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding-block: 58px 48px;
+  }
+
+  h2 {
+    margin-bottom: 18px;
+  }
+
+  .closing-band {
+    padding: 20px 7vw 42px;
+  }
+
+  .closing-panel {
+    padding: 20px 16px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section::before,
+  .closing-band::before,
+  .closing-panel::before {
+    animation: none;
+    opacity: 0.36;
+  }
+}

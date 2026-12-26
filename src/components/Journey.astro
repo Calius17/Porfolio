@@ -1,58 +1,37 @@
 ---
 import { labels, milestones } from "../data/site";
 import SwapLabel from "./SwapLabel.astro";
+import WaveLine from "./WaveLine.astro";
 ---
 
 <section class="section journey" id="journey" aria-labelledby="journey-title">
+  <WaveLine />
   <h2 id="journey-title"><SwapLabel {...labels.journey} /></h2>
 
-  <ol class="journey-list" data-journey-list>
-    {
-      milestones.map((milestone, index) => (
-        <li class="row journey-item" data-journey-item>
-          <span>{String(index + 1).padStart(2, "0")}</span>
-          <h3>{milestone.role}</h3>
-          <div class="journey-detail">
-            {milestone.organization}
-            <small class="journey-dates">
-              <time datetime={milestone.startDateTime}>{milestone.start}</time>
-              {" – "}
-              <time datetime={milestone.endDateTime}>{milestone.end}</time>
-            </small>
-          </div>
-        </li>
-      ))
-    }
-  </ol>
+  <div class="journey-wrap" data-journey-wrap>
+    <span class="journey-line" aria-hidden="true">
+      <span class="journey-line__fill"></span>
+    </span>
+
+    <ol class="journey-list" data-journey-list>
+      {
+        milestones.map((milestone) => (
+          <li class="journey-item" data-journey-item data-reveal>
+            <span class="journey-node" aria-hidden="true"></span>
+            <div class="journey-card">
+              <div class="journey-head">
+                <h3>{milestone.role}</h3>
+                <p class="journey-date">
+                  <time datetime={milestone.startDateTime}>{milestone.start}</time>
+                  {" – "}
+                  <time datetime={milestone.endDateTime}>{milestone.end}</time>
+                </p>
+              </div>
+              <p class="journey-org">{milestone.organization}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
 </section>
-
-<script is:inline>
-  (() => {
-    const list = document.querySelector("[data-journey-list]");
-    const items = list
-      ? Array.from(list.querySelectorAll("[data-journey-item]"))
-      : [];
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (!list || items.length === 0 || reduce || !("IntersectionObserver" in window)) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
-    );
-
-    list.classList.add("journey-list--reveal");
-    items.forEach((item, index) => {
-      item.style.setProperty("--journey-delay", `${index * 70}ms`);
-      observer.observe(item);
-    });
-  })();
-</script>

@@ -1,120 +1,64 @@
 ---
 import { contact, labels, site } from "../data/site";
 import SwapLabel from "./SwapLabel.astro";
+import WaveLine from "./WaveLine.astro";
 ---
 
 <section class="section contact" id="contact" aria-labelledby="contact-title">
+  <WaveLine />
   <h2 id="contact-title"><SwapLabel {...labels.contact} /></h2>
 
-  <div class="row contact-row contact-row--email">
-    <span>01</span>
-    <h3><a href={`mailto:${contact.email}`}>Email</a></h3>
-    <div class="contact-detail">
-      <a href={`mailto:${contact.email}`}>{contact.email}</a>
-      <small>Opens your mail app</small>
-    </div>
+  <div class="closing-actions">
+    <a
+      class="closing-btn closing-btn--primary"
+      href={`mailto:${contact.email}`}
+      data-reveal
+    >
+      <span class="closing-btn__label">Email</span>
+      <span class="closing-btn__value">{contact.email}</span>
+    </a>
+
     <button
-      class="copy-email"
+      class="closing-btn"
       type="button"
       data-copy-email={contact.email}
       aria-label={`Copy email address ${contact.email}`}
+      data-reveal
     >
-      Copy email
+      <span class="closing-btn__label">Copy email</span>
+      <span class="closing-btn__value" data-copy-label>Copy to clipboard</span>
     </button>
+
+    <a
+      class="closing-btn"
+      href={contact.linkedin}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`LinkedIn — ${contact.linkedinLabel} (opens in a new tab)`}
+      data-reveal
+    >
+      <span class="closing-btn__label">LinkedIn</span>
+      <span class="closing-btn__value">
+        {contact.linkedinLabel}
+        <span aria-hidden="true">↗</span>
+      </span>
+    </a>
+
+    <a
+      class="closing-btn"
+      href={site.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`GitHub — ${site.githubLabel} (opens in a new tab)`}
+      data-reveal
+    >
+      <span class="closing-btn__label">GitHub</span>
+      <span class="closing-btn__value">
+        {site.githubLabel}
+        <span aria-hidden="true">↗</span>
+      </span>
+    </a>
   </div>
-
-  <a
-    class="row"
-    href={contact.linkedin}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label={`LinkedIn — ${contact.linkedinLabel} (opens in a new tab)`}
-  >
-    <span>02</span>
-    <h3>LinkedIn</h3>
-    <div>
-      {contact.linkedinLabel}
-      <small>Profile</small>
-    </div>
-    <span aria-hidden="true">↗</span>
-  </a>
-
-  <a
-    class="row"
-    href={site.github}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label={`GitHub — ${site.githubLabel} (opens in a new tab)`}
-  >
-    <span>03</span>
-    <h3>GitHub</h3>
-    <div>
-      {site.githubLabel}
-      <small>Profile</small>
-    </div>
-    <span aria-hidden="true">↗</span>
-  </a>
 
   <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
 </section>
-
-<script>
-  const copyButton = document.querySelector<HTMLButtonElement>("[data-copy-email]");
-  const copyStatus = document.querySelector<HTMLElement>("[data-copy-status]");
-
-  const copyText = async (text: string): Promise<boolean> => {
-    if (navigator.clipboard?.writeText) {
-      try {
-        await navigator.clipboard.writeText(text);
-        return true;
-      } catch {
-        // Fall back to a temporary textarea below.
-      }
-    }
-
-    const field = document.createElement("textarea");
-    field.value = text;
-    field.setAttribute("readonly", "");
-    field.style.position = "fixed";
-    field.style.opacity = "0";
-    document.body.append(field);
-    field.select();
-
-    let copied = false;
-    try {
-      const legacyDocument = document as unknown as {
-        execCommand?: (commandId: string) => boolean;
-      };
-      copied = legacyDocument.execCommand?.("copy") ?? false;
-    } catch {
-      copied = false;
-    }
-    field.remove();
-    return copied;
-  };
-
-  if (copyButton) {
-    const email = copyButton.dataset.copyEmail ?? "";
-    let resetTimer: ReturnType<typeof setTimeout> | undefined;
-
-    copyButton.addEventListener("click", async () => {
-      const copied = await copyText(email);
-      copyButton.textContent = copied ? "Copied" : "Copy failed";
-      if (copyStatus) {
-        copyStatus.textContent = copied
-          ? `Copied ${email} to the clipboard.`
-          : `Could not copy ${email}.`;
-      }
-
-      if (resetTimer !== undefined) {
-        clearTimeout(resetTimer);
-      }
-      resetTimer = setTimeout(() => {
-        copyButton.textContent = "Copy email";
-        if (copyStatus) {
-          copyStatus.textContent = "";
-        }
-      }, 2000);
-    });
-  }
-</script>

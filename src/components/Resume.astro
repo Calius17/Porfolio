@@ -1,35 +1,36 @@
 ---
 import { labels, resume } from "../data/site";
 import SwapLabel from "./SwapLabel.astro";
+import WaveLine from "./WaveLine.astro";
 ---
 
 <section class="section resume" id="resume" aria-labelledby="resume-title">
+  <WaveLine />
   <h2 id="resume-title"><SwapLabel {...labels.resume} /></h2>
 
-  <div class="row resume-row">
-    <span>01</span>
-    <h3>Curriculum Vitae</h3>
-    <div class="resume-detail">
-      <small>PDF document</small>
-    </div>
-    <div class="resume-actions">
-      <a
-        class="resume-view"
-        href={resume.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="View resume — PDF (opens in a new tab)"
-      >
-        View resume <span aria-hidden="true">↗</span>
-      </a>
-      <a
-        class="resume-download"
-        href={resume.href}
-        download
-        aria-label="Download resume — PDF"
-      >
-        Download
-      </a>
-    </div>
+  <div class="closing-actions closing-actions--resume">
+    <a
+      class="closing-btn closing-btn--primary"
+      href={resume.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="View resume — PDF (opens in a new tab)"
+      data-reveal
+    >
+      <span class="closing-btn__label">View resume</span>
+      <span class="closing-btn__value">
+        PDF document <span aria-hidden="true">↗</span>
+      </span>
+    </a>
+    <a
+      class="closing-btn"
+      href={resume.href}
+      download
+      aria-label="Download resume — PDF"
+      data-reveal
+    >
+      <span class="closing-btn__label">Download</span>
+      <span class="closing-btn__value">PDF document</span>
+    </a>
   </div>
 </section>

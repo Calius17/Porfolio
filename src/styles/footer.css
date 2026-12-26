@@ -1,9 +1,20 @@
-/* Footer */
+/* Footer closes the page on the same deep-water gradient. */
 
 .site-footer {
   position: relative;
-  padding: 120px 7vw 34px;
-  background: linear-gradient(transparent, #060b15f2 140px);
+  isolation: isolate;
+  padding: clamp(64px, 7vw, 96px) 7vw calc(84px + env(safe-area-inset-bottom, 0px));
+  background-color: #040a14;
+  background-image: linear-gradient(180deg, #071424 0%, #040a14 72%);
+}
+
+.site-footer > :not(.wave-line) {
+  position: relative;
+  z-index: 1;
+}
+
+.site-footer .wave-line {
+  top: 0;
 }
 
 .site-footer__bottom {
@@ -25,6 +36,10 @@
 }
 
 @media (max-width: 640px) {
+  .site-footer {
+    padding: 48px 7vw calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+
   .site-footer__bottom {
     flex-direction: column;
     align-items: flex-start;

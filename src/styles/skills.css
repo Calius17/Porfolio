@@ -1,17 +1,83 @@
-/* Skills keeps the owner-confirmed groups in the Selected work editorial
-   layout: shared section dark fade, serif headings, thin top rules, and
-   generous spacing. */
+/* Skills: compact chips that drift in one after another. */
 
-.skills-list {
+.skills-groups {
   display: grid;
+  gap: clamp(22px, 3vw, 34px);
 }
 
-.skill-row h3 {
-  text-wrap: balance;
+.skill-group {
+  display: grid;
+  grid-template-columns: minmax(120px, 180px) minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 28px);
+  align-items: start;
+  padding-top: clamp(16px, 2vw, 22px);
+  border-top: 1px solid var(--line);
 }
 
-.skill-items {
-  max-width: 48ch;
-  line-height: 1.8;
-  letter-spacing: 0.02em;
+.skill-group__label {
+  padding-top: 10px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--accent) 6%, #071120);
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+.skill-chip.reveal-ready {
+  transform: translate3d(0, 14px, 0);
+}
+
+.skill-chip.reveal-ready.is-visible {
+  transform: translate3d(0, 0, 0);
+}
+
+@media (max-width: 700px) {
+  .skills-groups {
+    gap: 18px;
+  }
+
+  .skill-group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding-top: 14px;
+  }
+
+  .skill-group__label {
+    padding-top: 0;
+  }
+
+  .skill-chips {
+    gap: 8px;
+  }
+
+  .skill-chip {
+    padding: 8px 14px;
+    font-size: 0.86rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-chip.reveal-ready {
+    transform: none;
+  }
 }

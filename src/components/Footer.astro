@@ -1,10 +1,12 @@
 ---
 import { site } from "../data/site";
+import WaveLine from "./WaveLine.astro";
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
+  <WaveLine />
   <div class="site-footer__bottom">
     <p>© {year} {site.name}</p>
     <p>{site.location} · {site.availability}</p>

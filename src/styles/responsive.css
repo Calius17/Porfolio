@@ -1,7 +1,13 @@
-/* Shared responsive adjustments */
+/* Shared responsive adjustments: tighten vertical rhythm on phones. */
 
 @media (max-width: 700px) {
-  section {
-    padding-block: 130px 110px;
+  .section {
+    padding-block: 72px 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding-block: 58px 48px;
   }
 }

@@ -1,33 +1,77 @@
-/* Contact rows use the shared editorial row styles in base.css. */
+/* Closing panel actions shared by Contact and Resume: large clear buttons
+   with a soft transform-only press. */
 
-.contact-row {
-  transition: padding 0.5s, border-color 0.5s;
+.closing-panel .section > h2 {
+  margin-bottom: clamp(18px, 2.4vw, 28px);
 }
 
-.contact-row:hover {
-  border-color: var(--accent);
+.closing-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 16px);
 }
 
-.contact-row--email:hover {
-  padding-left: 18px;
-}
-
-.contact-row h3 a:hover,
-.contact-detail a:hover {
-  color: var(--accent);
-}
-
-.copy-email {
-  justify-self: end;
-  align-self: center;
+.closing-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-height: clamp(64px, 6vw, 78px);
+  padding: clamp(14px, 1.6vw, 20px) clamp(16px, 2vw, 24px);
   border: 1px solid var(--line);
-  white-space: nowrap;
-  transition: border-color 0.25s, color 0.25s;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 6%, #071120);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 300;
+  letter-spacing: normal;
+  line-height: 1.4;
+  text-align: left;
+  text-transform: none;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    opacity 0.18s ease;
 }
 
-.copy-email:hover {
-  border-color: var(--accent);
+.closing-btn__label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
   color: var(--accent);
+}
+
+.closing-btn__value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.closing-btn--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.closing-btn--primary .closing-btn__label {
+  color: var(--ink);
+  opacity: 0.72;
+}
+
+@media (hover: hover) {
+  .closing-btn:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+.closing-btn:active {
+  transform: scale(0.97);
 }
 
 .sr-only {
@@ -43,8 +87,25 @@
 }
 
 @media (max-width: 700px) {
-  .contact-row > button {
-    grid-column: 2;
-    justify-self: start;
+  .closing-actions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .closing-btn {
+    min-height: 56px;
+    padding: 12px 16px;
+    border-radius: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closing-btn {
+    transition: none;
+  }
+
+  .closing-btn:hover,
+  .closing-btn:active {
+    transform: none;
   }
 }

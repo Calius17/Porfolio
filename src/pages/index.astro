@@ -10,13 +10,14 @@ import Skills from "../components/Skills.astro";
 import Contact from "../components/Contact.astro";
 import Resume from "../components/Resume.astro";
 import Footer from "../components/Footer.astro";
+import WaveLine from "../components/WaveLine.astro";
 import { projects, site } from "../data/site";
 
 const title = `${site.name} — ${site.role}`;
 const description = `${site.name} is a ${site.role.toLowerCase()} in ${site.location}, ${site.availability.toLowerCase()}.`;
 ---
 
-<BaseLayout title={title} description={description} intro>
+<BaseLayout title={title} description={description} intro portrait>
   <Intro />
   <Backdrop />
 
@@ -27,8 +28,13 @@ const description = `${site.name} is a ${site.role.toLowerCase()} in ${site.loca
       <About />
       <Journey />
       <Skills />
-      <Contact />
-      <Resume />
+      <div class="closing-band">
+        <WaveLine />
+        <div class="closing-panel">
+          <Contact />
+          <Resume />
+        </div>
+      </div>
     </main>
 
     <Footer />

@@ -9,9 +9,10 @@ Static Astro portfolio for Tanvin Adnan Turag ("Taturag"), deployed to GitHub Pa
 calm sea, mountain haze, rippling reflections, a day/night cycle, and an editorial project
 list.
 
-Match `design/taturag-sea-shrine.html` exactly. The approved design is committed at
-`design/taturag-sea-shrine.html`; treat it as the source of truth for layout, typography,
-colour, spacing, the time controls, and the WebGL scene.
+Match `design/taturag-sea-shrine.html` exactly for the hero, navigation, time controls,
+and WebGL scene. Sections below the hero keep the same sea/sky language on deep-water
+gradients tinted by the live time-of-day accent, with slow light pools, thin wave
+dividers, and staggered motion (see below).
 
 ## Workflow rules
 
@@ -102,31 +103,35 @@ src/
     Backdrop.astro        fixed single-canvas scene, CSS gradient fallback, time controls
     Intro.astro           once-per-session opening overlay (home only)
     Tide.astro            wave layer for home ↔ project transitions
+    WaveLine.astro        shared thin wave-line SVG used as section dividers
     Hero.astro            navigation, hero copy, rotating role
     SwapLabel.astro       English/Japanese label pair with hidden Japanese
-    Projects.astro        Selected work numbered editorial rows with labelled project links
+    Projects.astro        numbered work rows with decorative hover preview panels
     ProjectTop.astro      project page nav, title, summary, stack/status and external links
     ProjectSections.astro published Problem/Design/Architecture/Learning/Next rows
-    About.astro           framed portrait, education facts + current JLPT N3 study
-    Journey.astro         newest-first vertical list with dates and scroll fade-in
-    Skills.astro          owner-confirmed skill groups in editorial rows
-    Contact.astro         email with copy-email button, LinkedIn, and GitHub links
-    Resume.astro          last section: View resume (new tab) + Download for /resume/cv.pdf
-    Footer.astro          copyright, meta, back-to-top
+    About.astro           framed portrait beside education facts + current JLPT N3 study
+    Journey.astro         newest-first timeline with scroll progress fill and lit dates
+    Skills.astro          owner-confirmed skill groups rendered as compact chips
+    Contact.astro         closing-panel email, copy-email, LinkedIn, GitHub action buttons
+    Resume.astro          closing-panel View resume (new tab) + Download for /resume/cv.pdf
+    Footer.astro          water-gradient footer, wave divider, copyright, meta, back-to-top
   scripts/
     scene.ts              WebGL shader, time-of-day cycle, pause/resume, reduced motion,
                           ripples, birds, scroll camera
-    headings.ts           desktop sticky section headings (reveal + stuck state)
+    contact.ts            copy-email button, clipboard fallback, polite live status
+    reveal.ts             staggered [data-reveal] observer + Journey timeline fill/date lighting
+    headings.ts           line-by-line heading reveal + desktop sticky heading state
     tide.ts               home ↔ project tide transition
   pages/index.astro       page composition in the required order
   pages/projects/[slug].astro  static project detail pages, rendered sections only
   styles/
     global.css            import order
     fonts.css             @font-face declarations
-    base.css              design tokens, reset, shared editorial rows/typography
+    base.css              design tokens, reset, shared editorial rows/typography, reveal states
+    water.css             deep-water section backgrounds, light drift, wave lines, closing panel/band
     scene.css             fixed canvas, CSS fallback, calm dimmed scrim, time controls
     intro.css             opening overlay line/scene/name reveal
-    headings.css          desktop sticky heading reveal, mask and stuck state
+    headings.css          heading line reveal, desktop sticky heading mask and stuck state
     tide.css              home ↔ project wave transition
     hero.css              navigation, hero, rotating role
     projects.css, project-page.css, about.css, journey.css, skills.css, contact.css, resume.css, footer.css
@@ -144,31 +149,55 @@ public/
 
 `src/pages/index.astro` renders `<Backdrop />` as a fixed aria-hidden scene and the time
 controls, then the site content: navigation and hero header, followed by `<main>` with
-`Projects`, `About`, `Journey`, `Skills`, `Contact`, `Resume`, and ending with `Footer`.
-Resume is the last section before the footer. Projects uses
-the editorial `Selected work` row list from the approved design (numbered rows with thin
-top rules, no cards). Project data lives in `src/data/site.ts`: EWU AI Assistant shows both
-its `Live` and `Code` links, DualKey shows a visible `Code` link to its repository, and
-NeedsAI and Kanji Sky are unlinked rows labelled `Coming next` with no detail page. Works
-without a live site show a labelled repository link rather than a bare arrow.
+`Projects`, `About`, `Journey`, `Skills`, a `.closing-band` wrapping `.closing-panel` with
+`Contact` and `Resume`, and ending with `Footer`. Resume is the last section before the
+footer. Every section starts with a thin `WaveLine` divider; the closing band and footer
+each carry one too, and Resume's wave line acts as the divider inside the closing panel
+(Contact's is hidden because the panel border replaces it). The hero is unchanged.
+
+Projects uses the editorial `Selected work` row list from the approved design (numbered
+rows with thin top rules, no cards). Project data lives in `src/data/site.ts`: EWU AI
+Assistant shows both its `Live` and `Code` links, DualKey shows a visible `Code` link to
+its repository, and NeedsAI and Kanji Sky are unlinked rows labelled `Coming next` with no
+detail page. Works without a live site show a labelled repository link rather than a bare
+arrow. Linked rows use larger type and a decorative, `aria-hidden` preview panel built
+from existing project data (number, title, up to four stack chips) that glides and fades
+in on hover/focus-within on desktop, is hidden at rest, and stays visible stacked under
+the row text on phones, no-hover pointers, and under reduced motion. `Coming next` rows
+are quieter dashed outlines with a dashed decorative panel and their title in the summary
+line instead of chips.
 
 Project detail pages render `<Backdrop calm />`: the same WebGL scene and time controls,
 covered by a dark scrim (`.backdrop--calm::after`) with the Auto time-of-day drift slowed
 for a calmer background. They keep the shared nav, editorial hero, Shippori Mincho
-headings, thin rules, section dark fades, footer, and only publish `status: "published"`
-sections with items. Project titles in Selected work link to their detail page when one
-exists; projects without a page stay unlinked and show their `Coming next` label.
+headings, thin rules, wave dividers, footer, and only publish `status: "published"`
+sections with items (still water backgrounds on their section rows). Project titles in
+Selected work link to their detail page when one exists; projects without a page stay
+unlinked and show their `Coming next` label.
 
-About, Journey, Skills, Contact, and Resume share the Selected work editorial language: the
-same dark section fade, Shippori Mincho headings, thin top rules, and generous spacing.
-About pairs its two fact rows with `public/portrait.jpg` in a simple thin-lined frame; no
-moon overlay or reveal animation is used. Journey is a simple vertical list, newest first,
-preserving its `<time datetime="YYYY-MM">` dates, with a soft fade-in on scroll. Skills
-renders the current groups from `src/data/site.ts`. Contact lists email (`01`), LinkedIn (`02`),
-and GitHub (`03`); the email row has a working copy-email button with an accessible live
-status, while the email address itself remains a `mailto:` link without JavaScript. Resume
-is one editorial row with a `View resume` link to `/resume/cv.pdf` (new tab) and a
-`Download` link to the same fixed path.
+Below the hero, all sections share the same sea/sky language: deep-water gradient
+backgrounds tinted by the live `--accent` (`.section`, `.closing-band`, `.closing-panel`
+in `water.css`), slow drifting light pools (`::before`, `transform`/`opacity` only), fine
+static ripple lines (`::after`), thin wave dividers, Shippori Mincho headings, and
+tightened vertical rhythm.
+
+- **About:** framed portrait (`public/portrait.jpg`) beside the education facts and
+  current JLPT N3 study on desktop; stacked on phones. Both the figure and rows use
+  staggered reveals. No moon overlay or hover animation.
+- **Journey:** newest-first vertical timeline keeping every `<time datetime="YYYY-MM">`
+  date. A track line fills with scroll progress (`--journey-progress`, `scaleY` only) and
+  each date/entry lights up as it enters the reading band; without JS or under reduced
+  motion the line is static and every entry/date is fully legible.
+- **Skills:** compact chips in minimal editorial groups. Chips drift in with a small
+  stagger after JS arms the reveal; content is visible without JS or reduced motion.
+- **Closing panel:** Contact (email `mailto:` + copy-email button, LinkedIn, GitHub) and
+  Resume (View resume, Download) share one bordered panel on a water band, with large
+  clear action buttons (primary accent fill for the email and View resume actions) in a
+  two-column grid on desktop and a single column on phones. Contact keeps the
+  copy-email button, clipboard fallback, and polite `role="status"` live region; Resume
+  keeps `/resume/cv.pdf` links, new-tab View resume, and `download` on Download.
+- **Footer:** closes on the same water gradient with a wave line, copyright, location
+  meta, and back-to-top; padding clears the fixed time pill at the bottom of the page.
 
 Bilingual swap labels (owner-supplied pairs in `src/data/site.ts`, rendered through
 `SwapLabel.astro`) apply only to the nav links (Work, About, Contact, Resume), section
@@ -233,22 +262,50 @@ self-hosted from `public/fonts/`.
   Fonts and weights match the design: Zen Kaku Gothic New 300 body/labels and Shippori
   Mincho 400 display/role, with the time pill following the same styling and ≤700px
   centred phone layout.
-- **About, Journey, Skills:** match the Selected work editorial section styling: the shared
-  dark fade, serif headings, thin lines, and generous space. Journey stays a simple
-  newest-first vertical list with a soft fade-in on scroll. Hidden reveal states apply only
-  after JavaScript enhances the list, so content stays visible without JavaScript, and
-  reduced motion disables the fade.
+- **Below-hero sea/sky design:** sections use deep-water gradients tinted by the live
+  `--accent` (`water.css`) with slow drifting light pools and fine ripple lines, thin
+  `WaveLine` dividers between sections, tighter vertical rhythm, and no flat black or
+  empty sections. About pairs the portrait beside the facts; Work previews glide in on
+  hover and stack under text on phones; Coming next rows are quiet dashed outlines;
+  Journey fills a timeline on scroll and lights dates; Skills uses compact drifting chips;
+  Contact + Resume share the closing panel with large action buttons.
+- **Motion system:** animate only `transform` and `opacity`, use `IntersectionObserver`
+  and small local scripts, and keep hidden initial states gated behind JavaScript classes
+  (`.reveal-ready`, `.heading-lines`, `.journey-wrap--animated`) so all content is visible
+  without JS or under reduced motion. Section headings split into lines and rise line by
+  line on entry; content items rise/fade with a small stagger (`reveal.ts`, `base.css`);
+  buttons get a soft press (`:active` scale) and hover lift where hover is supported.
 - **Performance:** one canvas and one animation loop. Stop drawing when the browser tab is
   hidden or the canvas is fully covered by opaque content, and resume automatically when it
   becomes visible again. Handle `visibilitychange`, intersection, and scroll coverage.
+  `scene.ts` `coverNodes` includes `.section`, `.closing-band`, `.closing-panel`, and
+  `.site-footer`, and time-button clicks still apply the theme while the scene is covered.
 - **WebGL fallback:** if WebGL is unavailable or shader setup fails, show a CSS gradient
   behind the content. The page must remain usable and readable with no WebGL and no
   JavaScript.
 - **Reduced motion:** honor `prefers-reduced-motion: reduce`. Draw a single still frame,
   keep Auto off, and redraw that still frame when any time button is pressed. Ripples,
-  birds, scroll camera/dimming, the opening overlay, row motion, sticky heading motion and
-  the tide transition are all off or static under reduced motion.
+  birds, scroll camera/dimming, the opening overlay, water light drift, section/heading/
+  chip/timeline reveals, timeline fill animation, preview glide, the tide transition, and
+  button press/lift motion are all off, static, or immediately visible under reduced
+  motion; Work previews stay visible.
 - **Approved motion touches (subtle; base look unchanged when idle):**
+  - Water backgrounds (`water.css`): slow 26s alternating drift of soft light pools over
+    the deep-water gradient using only `transform` and `opacity`; static ripple lines and
+    wave dividers stay still.
+  - Section reveals (`reveal.ts`, `base.css`): `[data-reveal]` items rise/fade in with up
+    to 70ms stagger per sibling (capped at 6) once intersecting; unarmed without JS or
+    IntersectionObserver.
+  - Heading lines (`headings.ts`, `headings.css`): section `h2`s split into measured lines
+    with staggered masked rises on entry and re-split after fonts load/resize. Desktop
+    stickiness (≥900px) is unchanged for sections outside the closing panel.
+  - Work previews (`Projects.astro`, `projects.css`): linked rows show larger type and
+    glide a decorative preview panel in on hover/focus-within while shifting the row and
+    drawing a top accent line; phones/reduced motion show the panel statically.
+  - Journey timeline (`reveal.ts`, `journey.css`): scroll progress scales the accent fill
+    vertically and lights dates/entries in the reading band.
+  - Closing buttons (`contact.css`): soft press scale on `:active` and a -2px hover lift
+    under `@media (hover: hover)`.
   - Ripples: click/tap on the sea spawns a soft multi-ring distortion and shimmer lasting
     ~3s. With a mouse, stroking across the sea leaves a trailing wake of expanding ripple
     rings (~0.7s, fewer on ≤700px) and a small concentric shimmer under the cursor; touch
@@ -262,11 +319,9 @@ self-hosted from `public/fonts/`.
     `sessionStorage("taturag-intro")`; a head script marks `data-intro="pending"` before
     paint; a horizon line draws, veil fades, and name lines rise over ~1.1s. Skippable by
     pointer, key, wheel or Tab; content stays visible without JS; not run on tide arrivals.
-  - Work rows (`Projects.astro`, `projects.css`): linked project rows draw a top accent line
-    from the left and glide their arrows on hover/focus-within.
-  - Sticky headings (`headings.ts`, `headings.css`): at ≥900px section `h2`s stick at 28px
-    with an opaque ink mask once stuck and reveal with a masked rise on entry; mobile and
-    reduced motion leave them static and fully visible.
+  - Sticky headings (`headings.ts`, `headings.css`, desktop ≥900px): section `h2`s also
+    stick at 28px with an opaque water-toned mask once stuck; mobile and reduced motion
+    leave them static and fully visible.
   - Tide transition (`Tide.astro`, `tide.ts`, `tide.css`): home ↔ project navigations play
     a 0.36s water-colour rise on depart and a 0.36s fall on arrival; flag
     `sessionStorage("taturag-tide")`, cleared on arrival; bfcache restores clear the layer;
@@ -289,15 +344,17 @@ self-hosted from `public/fonts/`.
 
 Responsive notes:
 
-- Design breakpoint: at ≤700px the editorial rows collapse to `36px 1fr`, the row detail
-  and trailing cell (including project `Live`/`Code` links) move to column 2, and the time
-  pill centres with tighter button padding.
-- Navigation, header, and sections use the design's `7vw` inline padding; the header is at
-  least `88vh` tall with `9vh` top padding; sections use `170px 150px` block padding and
-  the transparent-to-ink gradient over the first `140px`.
+- Design breakpoint: at ≤700px editorial rows collapse to one column where needed, project
+  preview panels move under the row text, and closing actions stack to one column. At
+  ≤700px/≤480px, section padding tightens to `72px 60px` / `58px 48px` via `water.css`,
+  headings shrink, and closing-band/panel margins tighten. The time pill centres at ≤700px.
+- Navigation, header, and sections keep the design's `7vw` inline padding; the header is at
+  least `88vh` tall with `9vh` top padding. Desktop sections use
+  `clamp(84px, 7.6vw, 116px)` top / `clamp(72px, 6.8vw, 100px)` bottom padding on the
+  deep-water background (hero remains unchanged over the live scene).
 - Footer bottom row stacks cleanly on narrow screens; project/contact/resume rows keep
-  their `aria-labelledby` and external link labels, and Contact/Resume trailing controls
-  move to column 2 at ≤700px.
+  their `aria-labelledby` and external link labels, and Contact/Resume action buttons
+  stack to one column at ≤700px.
 - Test at 320px and wider for horizontal overflow before finishing.
 
 ## Font subsets — caveat

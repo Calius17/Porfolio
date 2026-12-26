@@ -287,7 +287,9 @@ export function initScene(): void {
   const scrollCam = !!document.querySelector("#work");
   const hero = document.querySelector<HTMLElement>(".hero");
   const coverNodes = Array.from(
-    document.querySelectorAll<HTMLElement>("section, .site-footer"),
+    document.querySelectorAll<HTMLElement>(
+      "section, .closing-band, .closing-panel, .site-footer",
+    ),
   );
   let heroHeight = 0;
   let docHeight = 0;

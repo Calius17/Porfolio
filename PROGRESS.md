@@ -6,7 +6,9 @@ Last updated: 2026-12-26
 
 The portfolio was redesigned around the approved sea-shrine design in
 `design/taturag-sea-shrine.html`. The old backdrop, motion script, their styles, and the
-GSAP/Lenis dependencies were removed.
+GSAP/Lenis dependencies were removed. The area below the hero was then redesigned in the
+same sea/sky language (hero, scene, and time controls unchanged); see the latest entries
+at the end of Current state and the start of Verified.
 
 - **Design source of truth**: `design/taturag-sea-shrine.html` (`AGENTS.md` references the
   approved design and requires matching it exactly).
@@ -159,8 +161,139 @@ GSAP/Lenis dependencies were removed.
   regenerated files were verified to contain every current bilingual label glyph.
 - **Docs**: `AGENTS.md` rewritten for the sea-shrine design (content, accessibility, and
   deployment rules kept; old visual direction rules removed); README updated.
+- **Below-hero sea/sky redesign (2026-12-26)**:
+  - **Water language (`WaveLine.astro`, `water.css`)**: every section below the hero,
+    the closing band, and the footer now sit on deep-water gradients tinted by the live
+    `--accent` (`radial-gradient` + `linear-gradient` with `color-mix`), with slow 26s
+    drifting light pools (`::before`, `transform`/`opacity` only), fine static ripple
+    lines (`::after`), and thin wave-line dividers. Flat-black section backgrounds were
+    replaced and vertical spacing tightened: desktop sections `clamp(84px, 7.6vw, 116px)`
+    top / `clamp(72px, 6.8vw, 100px)` bottom, phones 72/60 at ≤700px and 58/48 at ≤480px;
+    the hero remains unchanged. `water.css` is imported by `global.css` after `base.css`.
+  - **Work (`Projects.astro`, `projects.css`)**: larger linked rows
+    (`minmax(0, 1fr) minmax(250px, 340px)` grid, titles up to `2.7rem`) with a
+    decorative `aria-hidden` preview panel built from existing project data (number,
+    title, up to four stack chips — no new facts) that is hidden at rest and glides/fades
+    in on hover and keyboard focus-within on desktop. The panel stays visible and stacked
+    under the row text on phones, no-hover pointers, and under reduced motion. `Coming
+    next` rows are quieter dashed outlines with a dashed decorative panel.
+  - **About / Journey / Skills**: About pairs `public/portrait.jpg` beside the education
+    facts and current JLPT N3 study on desktop (stacked on phones); the homepage now
+    passes `portrait` to `BaseLayout` to preload `/portrait.jpg`, and the image uses
+    `loading="eager"` + `fetchpriority="high"`. Journey is a newest-first timeline with
+    an accent track line that fills with scroll progress (`--journey-progress`, `scaleY`
+    only) and lights each entry/date as it enters the reading band; all four entries,
+    order, and `<time datetime="YYYY-MM">` values are preserved. Skills renders the
+    owner-confirmed Backend (Python, Flask) and Web (Full Stack Web Development, Frontend
+    Development) groups as compact chips that drift in with a small stagger.
+  - **Closing panel (`index.astro`, `Contact.astro`, `Resume.astro`, `contact.css`,
+    `resume.css`, `contact.ts`)**: Contact and Resume share one `.closing-band` >
+    `.closing-panel` bordered panel on a water band with large action buttons in a
+    two-column desktop / single-column phone grid. Contact keeps email `mailto:`
+    (accent primary), copy-email button with clipboard fallback and polite live status,
+    LinkedIn, and GitHub; Resume keeps `View resume` (`target="_blank"`,
+    `rel="noopener noreferrer"`, primary) and `Download` (`download`) at the fixed
+    `/resume/cv.pdf` path. The copy logic moved to `src/scripts/contact.ts` and is
+    initialized from `BaseLayout`. The closing band carries its own `WaveLine`;
+    Contact's inner wave line is hidden (the panel border replaces it) and Resume's wave
+    line is the divider inside the panel, above the Resume heading.
+  - **Footer**: closes on the water gradient with a wave line, and bottom padding clears
+    the fixed time pill at the end of the page.
+  - **Motion (`reveal.ts`, `headings.ts`, CSS)**: section headings split into measured
+    lines (via `.heading-word` measurement, preserving original text in
+    `dataset.headingText` and re-splitting after fonts/resize) and rise line by line with
+    a masked stagger on entry. `[data-reveal]` items rise/fade with up to 70ms sibling
+    stagger (capped at 6) once intersecting. Closing buttons soft-press on `:active` and
+    lift 2px on hover under `@media (hover: hover)`. Hidden initial states are armed only
+    by JS classes (`.reveal-ready`, `.heading-lines`, `.journey-wrap--animated`), so
+    content is fully visible without JS or under reduced motion. Only `transform` and
+    `opacity` animate; no new libraries. Desktop sticky headings (≥900px) still apply to
+    sections outside the closing panel; closing-panel headings stay static.
+  - **Scene coverage (`scene.ts`)**: `coverNodes` now includes `.section`,
+    `.closing-band`, `.closing-panel`, and `.site-footer`; with opaque section
+    backgrounds the scene pauses when covered and time-button clicks still apply the
+    active button/theme while covered.
+  - **Content integrity**: `src/data/site.ts` was not changed. Owner-confirmed facts,
+    project links/summaries, newest-first Journey dates, Backend/Web skill groups, contact
+    links, copy-email behavior, and resume links are preserved; TODO project sections
+    remain unpublished and NeedsAI/Kanji Sky remain unlinked `Coming next` rows.
+  - **Docs**: `AGENTS.md` updated for `WaveLine.astro`, `water.css`, `reveal.ts`,
+    `contact.ts`, the closing panel, water backgrounds, new motion/reduced-motion rules,
+    and responsive spacing.
 
 ## Verified
+
+- Below-hero sea/sky redesign verification (headless Chromium against the local dev server
+  on `127.0.0.1:4321`, 2026-12-26; launched with `--use-angle=swiftshader
+  --enable-unsafe-swiftshader`): `npm run check` passed (0 errors, 0 warnings, 0 hints)
+  and `npm run build` succeeded (3 static routes: home plus both project pages). No page
+  errors and no console errors beyond headless GPU `ReadPixels` stall warnings during
+  screenshots.
+  - **Assets**: `/portrait.jpg` HTTP 200 `image/jpeg` (206,040 bytes; `naturalWidth`
+    1280 desktop and phone, also loaded with JS disabled) with a `<link rel="preload"
+    as="image" href="/portrait.jpg">` on the home page; `/resume/cv.pdf` HTTP 200
+    `application/pdf` starting `%PDF-`.
+  - **Water backgrounds / dividers**: 8 `.wave-line` elements on home, 7 visible
+    (Contact's inner wave hidden inside the closing panel; Resume's wave sits 30px above
+    the Resume heading with no overlap). Section background is `rgb(5, 12, 23)` with
+    accent-tinted gradient images; `::before` uses the 26s `water-light` animation
+    (transform/opacity only); reduced motion sets it to `animation: none`, opacity 0.36.
+    Section padding measured `109.44px / 97.92px` at 1440px, `58px / 48px` at 390px.
+  - **Headings**: all six home section headings split into `.heading-line` wrappers
+    (single line each at 1440px); on scroll the line inner transitions from offset to
+    `translate3d(0,0,0)`/opacity 1; desktop `h2` is `position: sticky`, top 28px, adds
+    `is-stuck` with opaque water-toned `::before` backing while scrolling, and closing
+    panel headings remain static. Both project pages reveal all three published section
+    headings on entry.
+  - **Work**: linked rows use the large two-column layout (title 43.2px at 1440px);
+    upcoming rows have dashed borders. Clean hover check: preview opacity `0` /
+    `translate3d(30px,0,0)` at rest → opacity `1` / `translate3d(0,0,0)` on hover, row
+    content shifts 12px, arrows move `4px -4px`, and preview returns to hidden after the
+    pointer leaves. Keyboard focus-within on the second project also reveals its preview.
+    Phone 390px: single-column rows, preview opacity 1 and stacked under the text, upcoming
+    rows dashed; no overflow.
+  - **About / Journey / Skills**: portrait 298×298px beside the About copy on desktop
+    (grid `320px 846px`), single column on phone, loaded with `loading="eager"`,
+    `fetchpriority="high"`. Journey has 4 newest-first items with start/end `datetime`
+    values (`2026-01`…`2019-03`), scroll fill `scaleY` 0.70 → 1.0, and dates lighting from
+    opacity 0.72 → 1 as entries enter the reading band. Skills renders only Backend
+    (`Python`, `Flask`) and Web (`Full Stack Web Development`, `Frontend Development`)
+    with staggered reveal delays (0ms/70ms).
+  - **Closing panel**: 6 large action buttons with correct accessible labels and
+    attributes — Email (`mailto:turag17@gmail.com`), Copy email button, LinkedIn
+    (`target="_blank" rel="noopener noreferrer"`), GitHub (`_blank` + `noopener
+    noreferrer`), View resume (`/resume/cv.pdf`, `_blank` + `noopener noreferrer`), and
+    Download (`/resume/cv.pdf`, `download`). `role="status" aria-live="polite"` is
+    visually hidden and live. Copy-email wrote `turag17@gmail.com` to the clipboard,
+    showed “Copied” + “Copied turag17@gmail.com to the clipboard.”, and reset to “Copy to
+    clipboard” with empty status after ~2s. Footer does not overlap the time pill at the
+    bottom on desktop or phone. Anchor navigation (`#about`) scrolls to the section.
+  - **Reduced motion**: no `.reveal-ready`, no heading lines, previews visible with no
+    transform, water animation off, Journey not animated with full static line, headings
+    static/relative, intro hidden; all content opacity 1. Clicking Dawn redrew one still
+    frame (draw count 3 → 4) and applied `#f4b8b4`; scrolling did not redraw.
+  - **No JS (390px phone)**: no `.reveal-ready`/`.heading-line`, 0 hidden reveal items,
+    all section headings visible, portrait loaded (`naturalWidth` 1280), previews visible,
+    Journey line full, WebGL fallback layer displayed, 6 closing buttons and all
+    contact/resume links present, no horizontal overflow, no errors.
+  - **Scene pause/resume**: normal motion draw counts advanced in the hero (5 draws over
+    0.5s), stopped completely while a covered water section occupied the viewport
+    (delta 0 over 0.5s), and resumed after scrolling back to the top (2 draws over 0.4s).
+  - **Project pages**: `/projects/ewu-ai-assistant/` and `/projects/dualkey/` show correct
+    `h1`, only published Problem / Design decisions / Architecture sections (each with
+    wave line and visible heading after scroll), calm dimmed backdrop, 4 wave lines, note
+    rows revealed, no `TODO` text, and 0 horizontal overflow. Heading lines for
+    “Design decisions” wrap/reveal as one line at 320px and all lines end at identity
+    transform after scroll.
+  - **Overflow sweep**: home and project pages at 320, 360, 390, 480, 600, 700, 701, 768,
+    900, 1024, 1280, 1440, and 1920px (plus 320px project page) all report 0 horizontal
+    overflow and 0 nav overflow. Phone time pill is centred and footer clears it.
+  - **Visual review**: desktop and 390px phone screenshots reviewed for hero, Work
+    (including hover preview), About, Journey, Skills, closing panel, footer, reduced
+    motion, no-JS, and both project pages; water gradients, wave dividers, closing panel
+    actions, timeline fill, and stacked phone layouts render as intended. (Headless
+    screenshots showed the dev-only Astro toolbar artifact, not site UI; production
+    preview does not include it.)
 
 - Time-of-day accent palette (headless Chromium with production preview, 2026-12-26):
   `npm run check` passed (0 errors, 0 warnings, 0 hints) and `npm run build` succeeded
@@ -300,16 +433,13 @@ GSAP/Lenis dependencies were removed.
     drafts for EWU and DualKey before treating them as final personal narrative.
 - **NeedsAI and Kanji Sky detail pages:** not built yet; they have no links or page until
   the owner supplies details. Do not describe them as finished or list skills from them.
-- **Broader browser QA not yet run for the rest of the sea-shrine scene.** Bilingual swap,
-  touch first-tap, overflow, reduced-motion label checks, and the motion touches above were
-  verified in headless Chromium; still verify WebGL rendering/fallback, hidden-tab and
-  covered-canvas pause/resume, reduced-motion still frames for the scene, copy-email
-  behavior, portrait frame, resume links, contrast, and full keyboard navigation across the
-  page (and cross-browser Safari/Firefox).
-- **Optional `portrait-moon.jpg` reveal was explicitly dropped** at the owner's request
-  ("avoid the moon reveal animation"); only `public/portrait.jpg` is used.
-- **Live deployment not yet updated.** The previous moonlit redesign is still what is live;
-  the new design has not been committed/pushed or deployed.
+- **Live deployment not yet updated.** The new sea-shrine design and the below-hero
+  redesign are still uncommitted/unpushed locally; the previously deployed site has not
+  been updated.
+- **Real-device / cross-browser QA still pending.** All recent checks ran in headless
+  Chromium (with SwiftShader WebGL); real iPhone/Safari, Firefox, and live GitHub Pages
+  behavior (fonts, WebGL performance, clipboard, smooth anchor scrolling, bfcache/tide
+  transitions) still need a final pass on physical devices and the deployed URL.
 - **Skills list:** the owner was asked which technologies belong in Skills; Payments was
   removed and Study and Operations were dropped pending the answer. Current groups are
   Backend and Web only. Any additions still need the owner to name the exact technologies.

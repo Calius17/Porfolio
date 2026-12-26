@@ -1,18 +1,25 @@
 ---
 import { labels, skillGroups } from "../data/site";
 import SwapLabel from "./SwapLabel.astro";
+import WaveLine from "./WaveLine.astro";
 ---
 
 <section class="section skills" id="skills" aria-labelledby="skills-title">
+  <WaveLine />
   <h2 id="skills-title"><SwapLabel {...labels.skills} /></h2>
 
-  <div class="skills-list">
+  <div class="skills-groups">
     {
-      skillGroups.map((group, index) => (
-        <div class="row skill-row">
-          <span>{String(index + 1).padStart(2, "0")}</span>
-          <h3>{group.label}</h3>
-          <div class="skill-items">{group.items.join(" · ")}</div>
+      skillGroups.map((group) => (
+        <div class="skill-group">
+          <h3 class="skill-group__label">{group.label}</h3>
+          <ul class="skill-chips">
+            {group.items.map((item) => (
+              <li class="skill-chip" data-reveal>
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       ))
     }

@@ -1,6 +1,30 @@
-/* Desktop sticky section headings: each heading rests while its section
-   content scrolls beneath, gains a quiet ink backing once stuck, and reveals
-   down its lines when it enters view. Mobile and reduced motion opt out. */
+/* Section headings reveal line by line (transform + opacity only) and stick
+   on desktop with a quiet water-toned backing once stuck. Mobile and reduced
+   motion leave headings static and fully visible. */
+
+.heading-line {
+  display: block;
+  overflow: hidden;
+  padding-block-end: 0.09em;
+  margin-block-end: -0.09em;
+}
+
+.heading-line__inner {
+  display: block;
+}
+
+.heading-lines .heading-line__inner {
+  opacity: 0;
+  transform: translate3d(0, 110%, 0);
+  transition:
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--line-delay, 0ms),
+    opacity 0.5s ease var(--line-delay, 0ms);
+}
+
+.heading-lines.is-visible .heading-line__inner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
 
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
   .section > h2 {
@@ -18,7 +42,8 @@
     z-index: -1;
     width: calc(100vw - 14vw + 22px);
     border-radius: 2px;
-    background: #060b15;
+    background: #050c17;
+    background: color-mix(in srgb, var(--accent) 5%, #050c17);
     opacity: 0;
     transition: opacity 0.28s ease;
     pointer-events: none;
@@ -28,34 +53,20 @@
     opacity: 1;
   }
 
-  /* No clip-path in the hidden state: IntersectionObserver treats a fully
-     clipped target as not intersecting, so it would never reveal. */
-  .section > h2.heading-reveal {
-    opacity: 0;
-    translate: 0 0.35em;
+  .closing-panel .section > h2 {
+    position: static;
+    width: auto;
   }
 
-  .section > h2.heading-reveal.is-visible {
-    animation: heading-reveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .section > h2.heading-reveal.is-revealed {
-    clip-path: none;
-    opacity: 1;
-    translate: none;
-    animation: none;
+  .closing-panel .section > h2::before {
+    display: none;
   }
 }
 
-@keyframes heading-reveal {
-  from {
-    clip-path: inset(0 0 100% 0);
-    opacity: 0;
-    translate: 0 0.35em;
-  }
-  to {
-    clip-path: inset(0 0 -14% 0);
-    opacity: 1;
-    translate: 0 0;
+@media (prefers-reduced-motion: reduce) {
+  .heading-lines .heading-line__inner {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }

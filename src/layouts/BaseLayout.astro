@@ -6,9 +6,10 @@ interface Props {
   title: string;
   description: string;
   intro?: boolean;
+  portrait?: boolean;
 }
 
-const { title, description, intro = false } = Astro.props;
+const { title, description, intro = false, portrait = false } = Astro.props;
 const site = Astro.site ?? new URL("https://taturag.me");
 const canonical = new URL(Astro.url.pathname, site);
 ---
@@ -22,6 +23,7 @@ const canonical = new URL(Astro.url.pathname, site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {portrait && <link rel="preload" as="image" href="/portrait.jpg" fetchpriority="high" />}
     <meta name="theme-color" content="#060b15" />
     <meta name="color-scheme" content="dark" />
     <meta property="og:type" content="website" />
@@ -73,10 +75,15 @@ const canonical = new URL(Astro.url.pathname, site);
     <slot />
     <Tide />
     <script>
+      import { initContact } from "../scripts/contact";
       import { initHeadings } from "../scripts/headings";
+      import { initJourney, initReveal } from "../scripts/reveal";
       import { initTide } from "../scripts/tide";
 
+      initContact();
       initHeadings();
+      initReveal();
+      initJourney();
       initTide();
     </script>
   </body>

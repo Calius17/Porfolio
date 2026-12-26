@@ -256,15 +256,16 @@ button:focus-visible .swap .swap__ja {
 }
 
 section {
-  background: linear-gradient(transparent, #060b15f2 140px);
-  padding-block: 170px 150px;
+  padding-inline: 7vw;
 }
 
 h2 {
   font-size: 1.9rem;
-  margin-bottom: 40px;
+  margin-bottom: clamp(26px, 3.2vw, 44px);
+  text-wrap: balance;
 }
 
+/* Shared editorial row used by project detail notes. */
 .row {
   display: grid;
   grid-template-columns: 60px 1fr 1fr 30px;
@@ -272,16 +273,11 @@ h2 {
   align-items: baseline;
   padding: 34px 0;
   border-top: 1px solid var(--line);
-  transition: padding 0.5s, border-color 0.5s;
-}
-
-a.row:hover {
-  padding-left: 18px;
-  border-color: var(--accent);
 }
 
 h3 {
   font-size: 1.8rem;
+  text-wrap: balance;
 }
 
 small {
@@ -316,4 +312,26 @@ button {
 button[aria-pressed="true"] {
   background: var(--accent);
   color: var(--ink);
+}
+
+/* Content rises and fades in only after JavaScript arms it. */
+.reveal-ready {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal-ready.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

@@ -1,0 +1,18 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["wave-line", className]} aria-hidden="true">
+  <svg viewBox="0 0 1200 14" preserveAspectRatio="none" focusable="false">
+    <path
+      d="M0 7 C 100 0 200 14 300 7 S 500 0 600 7 S 800 14 900 7 S 1100 0 1200 7"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1"
+      vector-effect="non-scaling-stroke"></path>
+  </svg>
+</div>
