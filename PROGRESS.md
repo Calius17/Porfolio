@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-26
+Last updated: 2026-12-30
 
 ## Current state
 
@@ -10,6 +10,35 @@ GSAP/Lenis dependencies were removed. The area below the hero was then redesigne
 same sea/sky language (hero, scene, and time controls unchanged); see the latest entries
 at the end of Current state and the start of Verified.
 
+- **InvoiceProof, Skills expansion, Resume/cleanup, OG image, 404 page, DualKey summary (2026-12-30)**:
+  - **InvoiceProof (`src/data/site.ts`)**: added as project `01` (`slug: "invoiceproof"`)
+    ahead of EWU AI Assistant (`02`), DualKey (`03`), NeedsAI (`04`), and Kanji Sky (`05`).
+    Includes the owner-supplied summary, 10-item stack in exact order (`FastAPI`,
+    `PostgreSQL/pgvector`, `Redis/RQ`, `Gemini API`, `Python`, `Tesseract`, `OpenCV`,
+    `React`, `TypeScript`, `Docker`), `Demo` and `Code` links, and published `Problem`,
+    `Design decisions`, and `Architecture` sections drafted strictly from
+    `github.com/Calius17/invoiceproof` (incorporating the 186 passing / 1 skipped tests,
+    99.81% header-field accuracy and 13/13 planted errors on a synthetic, non-held-out
+    evaluation set, and ~22 ms median file validation in a 5,000-record test database).
+    `What I learned` and `Next steps` remain `status: "todo"` and are not rendered.
+  - **DualKey summary (`src/data/site.ts`)**: updated to `"Payment authorization prototype
+    with two-person approval, TOTP, signed single-use tokens, anomaly flags and a
+    hash-chained audit log."`
+  - **Skills (`src/data/site.ts`)**: added `C++`, `Java`, `Rust` (Languages); `FastAPI`,
+    `SQLAlchemy`, `Alembic`, `Redis`, `RQ`, `Nginx` (Backend); `pgvector` (Data); and
+    `Claude API`, `OpenAI API`, `RAG`, `structured LLM output`, `prompt-injection defense`,
+    `semantic search`, `Tesseract OCR`, `OpenCV` (AI). No SignalSlip references added.
+  - **Resume & cleanup**: `public/resume/cv.pdf` was already replaced with the updated
+    PDF (39,476 bytes, valid `%PDF-`) and `public/resume/temp.md` was already deleted in
+    the working tree; no duplicate CV file remained in the project root.
+  - **Social preview image (`public/og-image.png`, `src/layouts/BaseLayout.astro`)**:
+    captured a clean 1200×630 dusk hero screenshot (`public/og-image.png`) and added
+    `og:image` (absolute URL `https://taturag.me/og-image.png`), `og:image:width`,
+    `og:image:height`, `og:image:alt`, `twitter:card="summary_large_image"`, and
+    corresponding Twitter title/description/image/alt tags in `BaseLayout.astro`.
+  - **404 page (`src/pages/404.astro`)**: added in the same sea-shrine editorial style
+    with `<Backdrop calm />`, shared nav/phone menu, footer, and a `← Back home` link.
+  - **Docs**: updated `AGENTS.md`, `README.md`, and `PROGRESS.md` to match.
 - **Manual pause feature removed (2026-12-26)**:
   - Removed the fixed pause-motion button from `Backdrop.astro` and all manual pause
     logic: `scene.ts` no longer tracks `paused`, toggles `motion-paused` or button state,
@@ -354,6 +383,17 @@ at the end of Current state and the start of Verified.
 
 ## Verified
 
+- InvoiceProof, Skills, OG image, 404, DualKey update verification (headless Chromium /
+  Brave with SwiftShader against production `dist/`, 2026-12-30): `npm run check` passed
+  (0 errors, 0 warnings, 0 hints) and `npm run build` succeeded (5 static routes: `/`,
+  `/projects/invoiceproof/`, `/projects/ewu-ai-assistant/`, `/projects/dualkey/`, and
+  `/404.html`). Verified across 320px, 390px, and 1440px viewports on all 5 routes: 0
+  runtime errors, 0 horizontal overflow, 0 nav overflow, exact project order (`01`
+  InvoiceProof → `05` Kanji Sky), `og:image` (`https://taturag.me/og-image.png`),
+  `og:image:alt`, `twitter:card="summary_large_image"`, no `TODO` text, no `SignalSlip`
+  references, and `public/resume/temp.md` absent from `public/` and `dist/`. Visually
+  inspected `public/og-image.png` (1200×630, no scrollbar), `/projects/invoiceproof/`,
+  `/404.html`, and 320px mobile hero. No push/deploy made (waiting on owner review).
 - Manual pause removal verification (2026-12-26): `npm run check` passed (0 errors, 0
   warnings, 0 hints) and `npm run build` succeeded (3 static pages). Grep of `src/` and
   built output found no `motion-toggle`, `motion-paused`, `Pause motion`, `Resume motion`,

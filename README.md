@@ -52,13 +52,17 @@ All facts live in `src/data/site.ts`:
   Engineer, Backend Engineer).
 - Navigation: T · A · T, Work, About, Contact, Resume, GitHub
   (`https://github.com/Calius17`).
-- **Projects:** EWU AI Assistant (answers university questions in Bengali, Banglish, and
-  English; React, TypeScript, Gemini API), DualKey (payment authorization prototype;
-  Python, Flask, scikit-learn, pytest; `github.com/Calius17/Dualkey`), NeedsAI (coming next; compares simple rules with an AI
-  model and advises whether to replace, keep, or combine both), and Kanji Sky (coming next;
-  every kanji learned becomes a star, with stroke order, review cards, and spaced
-  repetition). The first two have detail pages; NeedsAI and Kanji Sky have no links or
-  detail pages yet.
+- **Projects:** InvoiceProof (AI document intelligence for invoices and receipts; FastAPI,
+  PostgreSQL/pgvector, Redis/RQ, Gemini API, Python, Tesseract, OpenCV, React, TypeScript,
+  Docker; Demo + `github.com/Calius17/invoiceproof`), EWU AI Assistant (answers university
+  questions in Bengali, Banglish, and English, with a tuition fee calculator; React,
+  TypeScript, Gemini API), DualKey (payment authorization prototype with two-person
+  approval, TOTP, signed single-use tokens, anomaly flags and a hash-chained audit log;
+  Python, Flask, scikit-learn, pytest; `github.com/Calius17/Dualkey`), NeedsAI (coming
+  next; compares simple rules with an AI model and advises whether to replace, keep, or
+  combine both), and Kanji Sky (coming next; every kanji learned becomes a star, with
+  stroke order, review cards, and spaced repetition). The first three have detail pages;
+  NeedsAI and Kanji Sky have no links or detail pages yet.
 - **About:** BSc. in Computer Science & Engineering at East West University; Software
   Engineering major, AI minor; expected graduation Sep 2027; studying for JLPT N3.
 - **Journey:** four roles, newest first, each with month/year dates.
@@ -92,9 +96,11 @@ src/scripts/scene.ts      WebGL sea-shrine shader, time controls, persistence, r
 src/scripts/menu.ts       Phone navigation menu
 src/layouts/              HTML shell, meta, font preloads, skip link
 src/pages/index.astro     page composition
+src/pages/404.astro       styled 404 page with link back home
+src/pages/projects/       static project detail pages
 src/styles/               plain CSS, design tokens, scene, sections, responsive rules
 design/                   approved sea-shrine design source of truth
-public/                   CNAME, favicon, portrait.jpg, resume/cv.pdf, subset fonts + OFL licenses
+public/                   CNAME, favicon, og-image.png, portrait.jpg, resume/cv.pdf, subset fonts + OFL licenses
 ```
 
 ## Fonts

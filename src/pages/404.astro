@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Backdrop from "../components/Backdrop.astro";
+import Footer from "../components/Footer.astro";
+import SwapLabel from "../components/SwapLabel.astro";
+import { labels, site } from "../data/site";
+
+const title = `Page not found — ${site.name}`;
+const description = `The requested page could not be found on ${site.shortName}.`;
+---
+
+<BaseLayout title={title} description={description}>
+  <Backdrop calm />
+
+  <div class="site">
+    <main id="main" tabindex="-1">
+      <nav aria-label="Primary">
+        <a
+          class="nav-mark"
+          href="/"
+          aria-label={`${site.shortName} home — T · A · T`}
+        >
+          T · A · T
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-links"
+          aria-label="Open navigation menu"
+        >
+          <span class="nav-toggle__bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="/#work"><SwapLabel {...labels.work} /></a>
+          <a href="/#about"><SwapLabel {...labels.about} /></a>
+          <a href="/#contact"><SwapLabel {...labels.contact} /></a>
+          <a href="/#resume"><SwapLabel {...labels.resume} /></a>
+          <a
+            href={site.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`GitHub — ${site.githubLabel} (opens in a new tab)`}
+          >
+            GitHub
+          </a>
+        </div>
+      </nav>
+
+      <header class="hero project-hero" id="top">
+        <p class="eye">404</p>
+        <h1>Page not found</h1>
+        <p class="project-lede">That path does not exist on this site.</p>
+        <p class="project-back">
+          <a href="/"><span aria-hidden="true">←</span> Back home</a>
+        </p>
+      </header>
+    </main>
+
+    <Footer />
+  </div>
+</BaseLayout>

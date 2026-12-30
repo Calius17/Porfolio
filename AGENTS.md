@@ -34,19 +34,33 @@ dividers, and staggered motion (see below).
     `AI Engineer · Full Stack & Backend`, Dhaka, open to remote work. The rotating
     hero roles are `Full Stack Engineer`, `AI Engineer`, and `Backend Engineer` (these
     replace the role labels in the design file).
-  - Projects: EWU AI Assistant (an educational web app answering questions about East
-    West University in Bengali, Banglish and English, with a tuition fee calculator;
-    React, TypeScript, Vite, Tailwind CSS, Node.js, Express, Vercel Functions, Google
-    Gemini API; Live `https://ewu-ai-assistant.vercel.app` and Code
-    `https://github.com/Calius17/ewu-ai-assistant`) and DualKey (Python/Flask payment
-    authorization prototype; stack lists Python, Flask, scikit-learn and pytest; Code
-    `github.com/Calius17/Dualkey`). Two projects are
-    listed as "Coming next" with no stack, links, or project page yet: NeedsAI ("Do you
-    really need AI for this task? Compares simple rules with an AI model on your own
-    examples and advises whether to replace the AI, keep it or combine both") and Kanji
-    Sky ("Every kanji you learn becomes a star, with stroke order, review cards and
-    spaced repetition"). Do not describe either as finished or list skills from them.
-  - Project detail pages (`/projects/ewu-ai-assistant/`, `/projects/dualkey/`) are linked
+  - Projects (in order):
+    1. InvoiceProof (`invoiceproof`): AI document intelligence for invoices and receipts.
+       Extracts data from PDFs, images and spreadsheets, checks the arithmetic, finds
+       duplicates and sends doubtful records to human review. Stack: FastAPI,
+       PostgreSQL/pgvector, Redis/RQ, Gemini API, Python, Tesseract, OpenCV, React,
+       TypeScript, Docker. Links: Demo
+       `https://drive.google.com/file/d/11mVdCYch2aT3KEKl3cPb-43QYe-9C2nT/view?usp=drive_link`
+       and Code `https://github.com/Calius17/invoiceproof`. Facts: 186 automated tests
+       passing (1 skipped); 99.81% header-field accuracy and 13/13 planted errors detected
+       on a synthetic, non-held-out evaluation set; median file validation about 22 ms in a
+       5,000-record test database (always keep the "synthetic" qualifier).
+    2. EWU AI Assistant (`ewu-ai-assistant`): an educational web app answering questions
+       about East West University in Bengali, Banglish and English, with a tuition fee
+       calculator; React, TypeScript, Vite, Tailwind CSS, Node.js, Express, Vercel
+       Functions, Google Gemini API; Live `https://ewu-ai-assistant.vercel.app` and Code
+       `https://github.com/Calius17/ewu-ai-assistant`.
+    3. DualKey (`dualkey`): payment authorization prototype with two-person approval, TOTP,
+       signed single-use tokens, anomaly flags and a hash-chained audit log; stack lists
+       Python, Flask, scikit-learn and pytest; Code `https://github.com/Calius17/Dualkey`.
+    4. NeedsAI and 5. Kanji Sky: listed as "Coming next" with no stack, links, or project
+       page yet — NeedsAI ("Do you really need AI for this task? Compares simple rules with
+       an AI model on your own examples and advises whether to replace the AI, keep it or
+       combine both") and Kanji Sky ("Every kanji you learn becomes a star, with stroke
+       order, review cards and spaced repetition"). Do not describe either as finished or
+       list skills from them.
+  - Project detail pages (`/projects/invoiceproof/`, `/projects/ewu-ai-assistant/`,
+    `/projects/dualkey/`) are linked
     from project titles and have five section slots: Problem, Design decisions,
     Architecture, What I learned, Next steps. Draft text only from the public repos' code
     and docs. Sections not yet confirmed by the owner stay `status: "todo"` in
@@ -125,6 +139,7 @@ src/
     headings.ts           line-by-line heading reveal + desktop sticky heading state
     tide.ts               home ↔ project tide transition
   pages/index.astro       page composition in the required order
+  pages/404.astro         styled 404 page with calm backdrop and link back home
   pages/projects/[slug].astro  static project detail pages, rendered sections only
   styles/
     global.css            import order
@@ -141,6 +156,7 @@ src/
 public/
   CNAME                   taturag.me
   favicon.svg
+  og-image.png            1200×630 hero social preview (og:image / twitter:card)
   portrait.jpg            About portrait
   resume/cv.pdf           resume PDF at the fixed path /resume/cv.pdf
   fonts/                  subset woff2 files + OFL licenses
@@ -158,8 +174,9 @@ each carry one too, and Resume's wave line acts as the divider inside the closin
 (Contact's is hidden because the panel border replaces it). The hero is unchanged.
 
 Projects uses the editorial `Selected work` row list from the approved design (numbered
-rows with thin top rules, no cards). Project data lives in `src/data/site.ts`: EWU AI
-Assistant shows both its `Live` and `Code` links, DualKey shows a visible `Code` link to
+rows with thin top rules, no cards). Project data lives in `src/data/site.ts`: InvoiceProof
+shows its `Demo` and `Code` links, EWU AI Assistant shows both its `Live` and `Code` links,
+DualKey shows a visible `Code` link to
 its repository, and NeedsAI and Kanji Sky are unlinked rows labelled `Coming next` with no
 detail page. Works without a live site show a labelled repository link rather than a bare
 arrow. Linked rows use larger type and a decorative, `aria-hidden` preview panel built

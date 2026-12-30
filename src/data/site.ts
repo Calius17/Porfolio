@@ -108,6 +108,95 @@ export const about = {
 
 export const projects: readonly Project[] = [
   {
+    slug: "invoiceproof",
+    title: "InvoiceProof",
+    summary:
+      "AI document intelligence for invoices and receipts. Extracts data from PDFs, images and spreadsheets, checks the arithmetic, finds duplicates and sends doubtful records to human review.",
+    stack: [
+      "FastAPI",
+      "PostgreSQL/pgvector",
+      "Redis/RQ",
+      "Gemini API",
+      "Python",
+      "Tesseract",
+      "OpenCV",
+      "React",
+      "TypeScript",
+      "Docker",
+    ],
+    links: [
+      {
+        label: "Demo",
+        href: "https://drive.google.com/file/d/11mVdCYch2aT3KEKl3cPb-43QYe-9C2nT/view?usp=drive_link",
+      },
+      {
+        label: "Code",
+        href: "https://github.com/Calius17/invoiceproof",
+      },
+    ],
+    sections: [
+      {
+        id: "problem",
+        title: "Problem",
+        status: "published",
+        items: [
+          {
+            heading: "Extracting and verifying invoices across formats",
+            body: "InvoiceProof is an AI document intelligence system for business invoices and receipts. It accepts PDF, JPG, PNG, TIFF, XLSX, XLS and CSV uploads, extracts structured data (with OCR and capped Gemini vision fallback for poor scans), checks financial arithmetic in exact Decimal, detects duplicates and PDF-to-PDF or PDF-to-Excel discrepancies, and sends doubtful records to human review with keyword and pgvector semantic search.",
+          },
+        ],
+      },
+      {
+        id: "design-decisions",
+        title: "Design decisions",
+        status: "published",
+        items: [
+          {
+            heading: "Deterministic Decimal validation",
+            body: "Code, never the model, validates required fields, calendar dates, ISO 4217 currency codes, line-item math, line sums, total arithmetic, source-text grounding, duplicate invoices, and PDF-to-PDF / PDF-to-Excel cross-checks. Records are classified as invoice or receipt so a receipt without an invoice number or customer name is not flagged as an error.",
+          },
+          {
+            heading: "Local OCR with capped vision fallback",
+            body: "Digital PDFs parse in 25-page pdfplumber windows (pdfplumber and pypdfium2 avoid PyMuPDF's AGPL license). Scanned pages, images and multi-frame TIFFs run OpenCV preprocessing and Tesseract OCR locally, escalating only low-confidence pages to Gemini vision up to a per-job cap (25 pages). Multi-sheet XLSX, XLS and CSV ledgers map deterministically with zero LLM calls per row.",
+          },
+          {
+            heading: "Prompt-injection and upload hardening",
+            body: "Extraction calls Google Gemini once per invoice with system_instruction separated from <document>-wrapped untrusted text (neutralizing embedded <document> tags). Uploads validate real magic bytes, file sizes, page counts, spreadsheet row limits and XLSX ZIP expansion guards, with defusedxml enabled for openpyxl.",
+          },
+          {
+            heading: "PostgreSQL for SQL, full-text and vectors",
+            body: "PostgreSQL 16 stores NUMERIC(18, 4) financial columns, full-text search (search_tsv), pg_trgm trigram indexes, indexed cross-check candidate lookups, and 768-dimension pgvector HNSW cosine similarity blended via Reciprocal Rank Fusion (RRF), keeping filters and search in one ACID database without syncing a separate vector store.",
+          },
+          {
+            heading: "Scoped local auth and evaluation caveats",
+            body: "All endpoints except GET /health require a fail-fast X-API-Key verified with constant-time comparison, and Docker Compose binds services to 127.0.0.1 only. The README notes that production deployment requires user authentication and RBAC behind TLS, and that the evaluation data is synthetic and not held out.",
+          },
+        ],
+      },
+      {
+        id: "architecture",
+        title: "Architecture",
+        status: "published",
+        items: [
+          {
+            heading: "Five-service Docker Compose stack",
+            body: "Docker Compose runs PostgreSQL 16 (with pgvector and pg_trgm), Redis 7, a FastAPI API (app/api, running Alembic migrations on startup), an RQ background worker (app/worker), and a React + Vite + TypeScript UI served by Nginx. REST routes mount at root and /api/v1 for uploads, status, results, PNG page previews, safe downloads, reprocessing, manual PATCH edits with record_revisions audit trails, and hybrid search.",
+          },
+          {
+            heading: "Streaming ingestion and background pipeline",
+            body: "Uploads stream to disk, check SHA-256 deduplication and enqueue RQ jobs. The worker checkpoints per-page, frame or sheet text in file_units, splits multi-invoice PDFs and TIFFs deterministically, paces and retries Gemini extraction and batched embeddings, and writes records, record_line_items, validation_issues, cross_checks and processing_events. Manual edits trigger synchronous re-validation, cross-checking and re-embedding.",
+          },
+          {
+            heading: "Tests and benchmarks",
+            body: "The offline pytest suite has 186 automated tests passing (1 skipped, using FakeGenAIClient with no live Gemini calls). On a synthetic, non-held-out evaluation set, live runs recorded 99.81% header-field accuracy (527/528) and 13/13 planted errors detected. In a 5,000-record test database using indexed candidate lookups with zero sequential scans on records, median file validation took about 22 ms (21.86 ms).",
+          },
+        ],
+      },
+      { id: "what-i-learned", title: "What I learned", status: "todo", items: [] },
+      { id: "next-steps", title: "Next steps", status: "todo", items: [] },
+    ],
+  },
+  {
     slug: "ewu-ai-assistant",
     title: "EWU AI Assistant",
     summary:
@@ -198,7 +287,8 @@ export const projects: readonly Project[] = [
   {
     slug: "dualkey",
     title: "DualKey",
-    summary: "Payment authorization prototype.",
+    summary:
+      "Payment authorization prototype with two-person approval, TOTP, signed single-use tokens, anomaly flags and a hash-chained audit log.",
     stack: ["Python", "Flask", "scikit-learn", "pytest"],
     links: [{ label: "Code", href: "https://github.com/Calius17/Dualkey" }],
     sections: [
@@ -330,7 +420,17 @@ export const milestones: readonly Milestone[] = [
 export const skillGroups: readonly SkillGroup[] = [
   {
     label: "Languages",
-    items: ["TypeScript", "JavaScript", "Python", "SQL", "HTML", "CSS"],
+    items: [
+      "TypeScript",
+      "JavaScript",
+      "Python",
+      "SQL",
+      "HTML",
+      "CSS",
+      "C++",
+      "Java",
+      "Rust",
+    ],
   },
   {
     label: "Frontend",
@@ -345,11 +445,29 @@ export const skillGroups: readonly SkillGroup[] = [
   },
   {
     label: "Backend",
-    items: ["Node.js", "Express", "Flask", "REST APIs"],
+    items: [
+      "Node.js",
+      "Express",
+      "Flask",
+      "FastAPI",
+      "SQLAlchemy",
+      "Alembic",
+      "Redis",
+      "RQ",
+      "Nginx",
+      "REST APIs",
+    ],
   },
   {
     label: "Data",
-    items: ["PostgreSQL", "Supabase", "Prisma", "MongoDB", "SQLite"],
+    items: [
+      "PostgreSQL",
+      "pgvector",
+      "Supabase",
+      "Prisma",
+      "MongoDB",
+      "SQLite",
+    ],
   },
   {
     label: "Cloud & Tools",
@@ -365,7 +483,19 @@ export const skillGroups: readonly SkillGroup[] = [
   },
   {
     label: "AI",
-    items: ["scikit-learn", "Gemini API", "anomaly detection"],
+    items: [
+      "scikit-learn",
+      "Gemini API",
+      "Claude API",
+      "OpenAI API",
+      "RAG",
+      "structured LLM output",
+      "prompt-injection defense",
+      "semantic search",
+      "Tesseract OCR",
+      "OpenCV",
+      "anomaly detection",
+    ],
   },
   {
     label: "Testing & Security",
